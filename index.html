@@ -1,231 +1,816 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Responsive Garments ERP production command center dashboard UI.">
-<title>ST ERP · Production Command Center</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
-<link href="assets/css/style.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Responsive Garments ERP production command center dashboard UI.">
+    <title>ST ERP · Production Command Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body data-theme="indigo">
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand-row"><div class="brand-mark">ST<span>ERP</span></div><div class="brand-caption">GARMENTS ERP SUITE</div><button class="sidebar-close d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
-    <div class="sidebar-scroll">
-      <div class="nav-section-label">WORKSPACE</div>
-      <nav class="main-nav" aria-label="Main navigation"><a class="nav-link module-link" href="#" data-module="Dashboard" data-icon="fa-gauge-high"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a><a class="nav-link module-link" href="#" data-module="Hourly Dashboard" data-icon="fa-clock"><i class="fa-solid fa-clock"></i><span>Hourly Dashboard</span></a><a class="nav-link module-link" href="#" data-module="TV Dashboard" data-icon="fa-tv"><i class="fa-solid fa-tv"></i><span>TV Dashboard</span></a><a class="nav-link module-link" href="#" data-module="Approval Center" data-icon="fa-circle-check"><i class="fa-solid fa-circle-check"></i><span>Approval Center</span></a>
-        <section class="nav-module" data-nav-module="Production Planning">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Production Planning">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-row"><img src="assets/images/logo.png" alt="ST ERP Garments ERP Suite" class="brand-logo"><button class="sidebar-close d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="sidebar-scroll">
+                <div class="nav-section-label">WORKSPACE</div>
+                <nav class="main-nav" aria-label="Main navigation"><a class="nav-link module-link active" href="#" data-module="Dashboard" data-icon="fa-gauge-high"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+                    <a class="nav-link module-link" href="#" data-module="Hourly Dashboard" data-icon="fa-clock"><i class="fa-solid fa-clock"></i><span>Hourly Dashboard</span></a>
+                    <a class="nav-link module-link" href="#" data-module="TV Dashboard" data-icon="fa-tv"><i class="fa-solid fa-tv"></i><span>TV Dashboard</span></a>
+                    <a class="nav-link module-link" href="#" data-module="Approval Center" data-icon="fa-circle-check"><i class="fa-solid fa-circle-check"></i><span>Approval Center</span></a>
+                    <section class="nav-module" data-nav-module="Production Planning">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Production Planning">
             <i class="fa-solid fa-calendar-days"></i><span>Production Planning</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Planning</div><a class="sub-link" href="#" data-module="Production Planning" data-page="Order Status"><span class="sub-dot"></span>Order Status</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Production Month & Unit"><span class="sub-dot"></span>Production Month & Unit</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Capacity Setup"><span class="sub-dot"></span>Capacity Setup</a><div class="submenu-heading">Cutting</div><a class="sub-link" href="#" data-module="Production Planning" data-page="Cut Entry"><span class="sub-dot"></span>Cut Entry</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Cutting Register"><span class="sub-dot"></span>Cutting Register</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Bundle Cards"><span class="sub-dot"></span>Bundle Cards</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Bundle Register"><span class="sub-dot"></span>Bundle Register</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Print & Embroidery"><span class="sub-dot"></span>Print & Embroidery</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Bundle to Line"><span class="sub-dot"></span>Bundle to Line</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Cut Plan (optional)"><span class="sub-dot"></span>Cut Plan (optional)</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Markers"><span class="sub-dot"></span>Markers</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Plan Approval"><span class="sub-dot"></span>Plan Approval</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Cutting Reports"><span class="sub-dot"></span>Cutting Reports</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Remnants"><span class="sub-dot"></span>Remnants</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Cutting Closing"><span class="sub-dot"></span>Cutting Closing</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Fabric Status"><span class="sub-dot"></span>Fabric Status</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Merchandising">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Merchandising">
+                        <div class="submenu">
+                            <div class="submenu-heading">Planning</div><a class="sub-link" href="#" data-module="Production Planning" data-page="Order Status"><span class="sub-dot"></span>Order Status</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Production Month & Unit"><span class="sub-dot"></span>Production Month & Unit</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Capacity Setup"><span class="sub-dot"></span>Capacity Setup</a>
+                            <div class="submenu-heading">Cutting</div><a class="sub-link" href="#" data-module="Production Planning" data-page="Cut Entry"><span class="sub-dot"></span>Cut Entry</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Cutting Register"><span class="sub-dot"></span>Cutting Register</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Bundle Cards"><span class="sub-dot"></span>Bundle Cards</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Bundle Register"><span class="sub-dot"></span>Bundle Register</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Print & Embroidery"><span class="sub-dot"></span>Print & Embroidery</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Bundle to Line"><span class="sub-dot"></span>Bundle to Line</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Cut Plan (optional)"><span class="sub-dot"></span>Cut Plan (optional)</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Markers"><span class="sub-dot"></span>Markers</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Plan Approval"><span class="sub-dot"></span>Plan Approval</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Cutting Reports"><span class="sub-dot"></span>Cutting Reports</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Remnants"><span class="sub-dot"></span>Remnants</a><a class="sub-link" href="#" data-module="Production Planning" data-page="Cutting Closing"><span class="sub-dot"></span>Cutting Closing</a>
+                            <a class="sub-link" href="#" data-module="Production Planning" data-page="Fabric Status"><span class="sub-dot"></span>Fabric Status</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Merchandising">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Merchandising">
             <i class="fa-solid fa-shirt"></i><span>Merchandising</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Merchandising</div><a class="sub-link" href="#" data-module="Merchandising" data-page="Order Entry"><span class="sub-dot"></span>Order Entry</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Quotation Entry"><span class="sub-dot"></span>Quotation Entry</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Quotation Register"><span class="sub-dot"></span>Quotation Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Quotation Fabric & Acc."><span class="sub-dot"></span>Quotation Fabric & Acc.</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Order Projection"><span class="sub-dot"></span>Order Projection</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Order Register (Job No)"><span class="sub-dot"></span>Order Register (Job No)</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Budget"><span class="sub-dot"></span>Budget</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Amendment"><span class="sub-dot"></span>Budget Amendment</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Approval Register"><span class="sub-dot"></span>Budget Approval Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Final Approval"><span class="sub-dot"></span>Budget Final Approval</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Reconciliation"><span class="sub-dot"></span>Budget Reconciliation</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Financial Target"><span class="sub-dot"></span>Financial Target</a><a class="sub-link" href="#" data-module="Merchandising" data-page="TNA Register"><span class="sub-dot"></span>TNA Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="TnA Details Register"><span class="sub-dot"></span>TnA Details Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Plan Status Register"><span class="sub-dot"></span>Plan Status Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Fabric Estimation"><span class="sub-dot"></span>Fabric Estimation</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Accessories Estimation"><span class="sub-dot"></span>Accessories Estimation</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Fabric Est. Approve Register"><span class="sub-dot"></span>Fabric Est. Approve Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Acc. Est. Approve Register"><span class="sub-dot"></span>Acc. Est. Approve Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Fabric Booking"><span class="sub-dot"></span>Fabric Booking</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Accessories Booking"><span class="sub-dot"></span>Accessories Booking</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Booking Register"><span class="sub-dot"></span>Booking Register</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Booking Schedule"><span class="sub-dot"></span>Booking Schedule</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Country-wise Booking"><span class="sub-dot"></span>Country-wise Booking</a><a class="sub-link" href="#" data-module="Merchandising" data-page="PI Desk"><span class="sub-dot"></span>PI Desk</a><a class="sub-link" href="#" data-module="Merchandising" data-page="PI"><span class="sub-dot"></span>PI</a><a class="sub-link" href="#" data-module="Merchandising" data-page="PI Approval"><span class="sub-dot"></span>PI Approval</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Service Bill"><span class="sub-dot"></span>Service Bill</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Internal PI"><span class="sub-dot"></span>Internal PI</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Local Document / Bill"><span class="sub-dot"></span>Local Document / Bill</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Purchase History"><span class="sub-dot"></span>Purchase History</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Approval Steps"><span class="sub-dot"></span>Approval Steps</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Sample & Setup">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Sample & Setup">
+                        <div class="submenu">
+                            <div class="submenu-heading">Merchandising</div><a class="sub-link" href="#" data-module="Merchandising" data-page="Order Entry"><span class="sub-dot"></span>Order Entry</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Quotation Entry"><span class="sub-dot"></span>Quotation Entry</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Quotation Register"><span class="sub-dot"></span>Quotation Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Quotation Fabric & Acc."><span class="sub-dot"></span>Quotation Fabric & Acc.</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Order Projection"><span class="sub-dot"></span>Order Projection</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Order Register (Job No)"><span class="sub-dot"></span>Order Register (Job No)</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Budget"><span class="sub-dot"></span>Budget</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Amendment"><span class="sub-dot"></span>Budget Amendment</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Approval Register"><span class="sub-dot"></span>Budget Approval Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Final Approval"><span class="sub-dot"></span>Budget Final Approval</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Budget Reconciliation"><span class="sub-dot"></span>Budget Reconciliation</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Financial Target"><span class="sub-dot"></span>Financial Target</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="TNA Register"><span class="sub-dot"></span>TNA Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="TnA Details Register"><span class="sub-dot"></span>TnA Details Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Plan Status Register"><span class="sub-dot"></span>Plan Status Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Fabric Estimation"><span class="sub-dot"></span>Fabric Estimation</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Accessories Estimation"><span class="sub-dot"></span>Accessories Estimation</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Fabric Est. Approve Register"><span class="sub-dot"></span>Fabric Est. Approve Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Acc. Est. Approve Register"><span class="sub-dot"></span>Acc. Est. Approve Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Fabric Booking"><span class="sub-dot"></span>Fabric Booking</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Accessories Booking"><span class="sub-dot"></span>Accessories Booking</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Booking Register"><span class="sub-dot"></span>Booking Register</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Booking Schedule"><span class="sub-dot"></span>Booking Schedule</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Country-wise Booking"><span class="sub-dot"></span>Country-wise Booking</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="PI Desk"><span class="sub-dot"></span>PI Desk</a><a class="sub-link" href="#" data-module="Merchandising" data-page="PI"><span class="sub-dot"></span>PI</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="PI Approval"><span class="sub-dot"></span>PI Approval</a><a class="sub-link" href="#" data-module="Merchandising" data-page="Service Bill"><span class="sub-dot"></span>Service Bill</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Internal PI"><span class="sub-dot"></span>Internal PI</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Local Document / Bill"><span class="sub-dot"></span>Local Document / Bill</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Purchase History"><span class="sub-dot"></span>Purchase History</a>
+                            <a class="sub-link" href="#" data-module="Merchandising" data-page="Approval Steps"><span class="sub-dot"></span>Approval Steps</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Sample & Setup">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Sample & Setup">
             <i class="fa-solid fa-flask"></i><span>Sample & Setup</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Sample & Setup</div><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Requisition"><span class="sub-dot"></span>Sample Requisition</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Receive"><span class="sub-dot"></span>Sample Receive</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Production"><span class="sub-dot"></span>Sample Production</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample QC"><span class="sub-dot"></span>Sample QC</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Status"><span class="sub-dot"></span>Sample Status</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Buyer Approval Result"><span class="sub-dot"></span>Buyer Approval Result</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Mini Marker"><span class="sub-dot"></span>Mini Marker</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample History"><span class="sub-dot"></span>Sample History</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Daily Sample Report"><span class="sub-dot"></span>Daily Sample Report</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Monthly Sample Report"><span class="sub-dot"></span>Monthly Sample Report</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Merchandising Setup"><span class="sub-dot"></span>Merchandising Setup</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Material Procurement">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Material Procurement">
+                        <div class="submenu">
+                            <div class="submenu-heading">Sample & Setup</div><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Requisition"><span class="sub-dot"></span>Sample Requisition</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Receive"><span class="sub-dot"></span>Sample Receive</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Production"><span class="sub-dot"></span>Sample Production</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample QC"><span class="sub-dot"></span>Sample QC</a><a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample Status"><span class="sub-dot"></span>Sample Status</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Buyer Approval Result"><span class="sub-dot"></span>Buyer Approval Result</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Mini Marker"><span class="sub-dot"></span>Mini Marker</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Sample History"><span class="sub-dot"></span>Sample History</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Daily Sample Report"><span class="sub-dot"></span>Daily Sample Report</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Monthly Sample Report"><span class="sub-dot"></span>Monthly Sample Report</a>
+                            <a class="sub-link" href="#" data-module="Sample & Setup" data-page="Merchandising Setup"><span class="sub-dot"></span>Merchandising Setup</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Material Procurement">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Material Procurement">
             <i class="fa-solid fa-boxes-stacked"></i><span>Material Procurement</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Material Procurement</div><a class="sub-link" href="#" data-module="Material Procurement" data-page="Procurement Board"><span class="sub-dot"></span>Procurement Board</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Booking to Receive"><span class="sub-dot"></span>Booking to Receive</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Material Requirement"><span class="sub-dot"></span>Material Requirement</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Supplier-wise Pending"><span class="sub-dot"></span>Supplier-wise Pending</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Purchase Requisition"><span class="sub-dot"></span>Purchase Requisition</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Work Order"><span class="sub-dot"></span>Work Order</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Purchase Bill"><span class="sub-dot"></span>Purchase Bill</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Audit">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Audit">
+                        <div class="submenu">
+                            <div class="submenu-heading">Material Procurement</div><a class="sub-link" href="#" data-module="Material Procurement" data-page="Procurement Board"><span class="sub-dot"></span>Procurement Board</a><a class="sub-link" href="#" data-module="Material Procurement"
+                                data-page="Booking to Receive"><span class="sub-dot"></span>Booking to Receive</a><a class="sub-link" href="#" data-module="Material Procurement" data-page="Material Requirement"><span class="sub-dot"></span>Material Requirement</a>
+                            <a class="sub-link" href="#" data-module="Material Procurement" data-page="Supplier-wise Pending"><span class="sub-dot"></span>Supplier-wise Pending</a>
+                            <a class="sub-link" href="#" data-module="Material Procurement" data-page="Purchase Requisition"><span class="sub-dot"></span>Purchase Requisition</a>
+                            <a class="sub-link" href="#" data-module="Material Procurement" data-page="Work Order"><span class="sub-dot"></span>Work Order</a>
+                            <a class="sub-link" href="#" data-module="Material Procurement" data-page="Purchase Bill"><span class="sub-dot"></span>Purchase Bill</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Audit">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Audit">
             <i class="fa-solid fa-clipboard-check"></i><span>Audit</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Audit</div><a class="sub-link" href="#" data-module="Audit" data-page="Budget Audit Register"><span class="sub-dot"></span>Budget Audit Register</a><a class="sub-link" href="#" data-module="Audit" data-page="Quotation Audit"><span class="sub-dot"></span>Quotation Audit</a><a class="sub-link" href="#" data-module="Audit" data-page="PI / Bill Register"><span class="sub-dot"></span>PI / Bill Register</a><a class="sub-link" href="#" data-module="Audit" data-page="PI vs Budget"><span class="sub-dot"></span>PI vs Budget</a><a class="sub-link" href="#" data-module="Audit" data-page="BBLC, Receive & Bill Match"><span class="sub-dot"></span>BBLC, Receive & Bill Match</a><a class="sub-link" href="#" data-module="Audit" data-page="Work Order & Bill Match"><span class="sub-dot"></span>Work Order & Bill Match</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Management & MIS">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Management & MIS">
+                        <div class="submenu">
+                            <div class="submenu-heading">Audit</div><a class="sub-link" href="#" data-module="Audit" data-page="Budget Audit Register"><span class="sub-dot"></span>Budget Audit Register</a>
+                            <a class="sub-link" href="#" data-module="Audit" data-page="Quotation Audit"><span class="sub-dot"></span>Quotation Audit</a><a class="sub-link" href="#" data-module="Audit" data-page="PI / Bill Register"><span class="sub-dot"></span>PI / Bill Register</a>
+                            <a class="sub-link" href="#" data-module="Audit" data-page="PI vs Budget"><span class="sub-dot"></span>PI vs Budget</a><a class="sub-link" href="#" data-module="Audit" data-page="BBLC, Receive & Bill Match"><span class="sub-dot"></span>BBLC, Receive & Bill Match</a>
+                            <a class="sub-link" href="#" data-module="Audit" data-page="Work Order & Bill Match"><span class="sub-dot"></span>Work Order & Bill Match</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Management & MIS">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Management & MIS">
             <i class="fa-solid fa-chart-line"></i><span>Management & MIS</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Management & MIS</div><a class="sub-link" href="#" data-module="Management & MIS" data-page="Management Dashboard"><span class="sub-dot"></span>Management Dashboard</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Approval Limits"><span class="sub-dot"></span>Approval Limits</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Job / Style Balance"><span class="sub-dot"></span>Job / Style Balance</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Order Reconciliation"><span class="sub-dot"></span>Order Reconciliation</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Job No on Production"><span class="sub-dot"></span>Job No on Production</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="BTB Use by File"><span class="sub-dot"></span>BTB Use by File</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="BBLC Payable"><span class="sub-dot"></span>BBLC Payable</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Export vs Realisation"><span class="sub-dot"></span>Export vs Realisation</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Exception Report"><span class="sub-dot"></span>Exception Report</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Budget vs Booking"><span class="sub-dot"></span>Budget vs Booking</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Production MIS"><span class="sub-dot"></span>Production MIS</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Accounts">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Accounts">
+                        <div class="submenu">
+                            <div class="submenu-heading">Management & MIS</div><a class="sub-link" href="#" data-module="Management & MIS" data-page="Management Dashboard"><span class="sub-dot"></span>Management Dashboard</a><a class="sub-link" href="#" data-module="Management & MIS"
+                                data-page="Approval Limits"><span class="sub-dot"></span>Approval Limits</a><a class="sub-link" href="#" data-module="Management & MIS" data-page="Job / Style Balance"><span class="sub-dot"></span>Job / Style Balance</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="Order Reconciliation"><span class="sub-dot"></span>Order Reconciliation</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="Job No on Production"><span class="sub-dot"></span>Job No on Production</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="BTB Use by File"><span class="sub-dot"></span>BTB Use by File</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="BBLC Payable"><span class="sub-dot"></span>BBLC Payable</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="Export vs Realisation"><span class="sub-dot"></span>Export vs Realisation</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="Exception Report"><span class="sub-dot"></span>Exception Report</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="Budget vs Booking"><span class="sub-dot"></span>Budget vs Booking</a>
+                            <a class="sub-link" href="#" data-module="Management & MIS" data-page="Production MIS"><span class="sub-dot"></span>Production MIS</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Accounts">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Accounts">
             <i class="fa-solid fa-calculator"></i><span>Accounts</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Accounts</div><a class="sub-link" href="#" data-module="Accounts" data-page="Vouchers"><span class="sub-dot"></span>Vouchers</a><a class="sub-link" href="#" data-module="Accounts" data-page="Auto Vouchers"><span class="sub-dot"></span>Auto Vouchers</a><a class="sub-link" href="#" data-module="Accounts" data-page="Opening Balance (Excel)"><span class="sub-dot"></span>Opening Balance (Excel)</a><a class="sub-link" href="#" data-module="Accounts" data-page="Trial Balance & Ledger"><span class="sub-dot"></span>Trial Balance & Ledger</a><a class="sub-link" href="#" data-module="Accounts" data-page="Profit & Loss"><span class="sub-dot"></span>Profit & Loss</a><a class="sub-link" href="#" data-module="Accounts" data-page="Cash Flow"><span class="sub-dot"></span>Cash Flow</a><a class="sub-link" href="#" data-module="Accounts" data-page="Payment Advice"><span class="sub-dot"></span>Payment Advice</a><a class="sub-link" href="#" data-module="Accounts" data-page="Balance Sheet"><span class="sub-dot"></span>Balance Sheet</a><a class="sub-link" href="#" data-module="Accounts" data-page="Chart of Accounts"><span class="sub-dot"></span>Chart of Accounts</a><a class="sub-link" href="#" data-module="Accounts" data-page="Periods & Lock"><span class="sub-dot"></span>Periods & Lock</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Commercial">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Commercial">
+                        <div class="submenu">
+                            <div class="submenu-heading">Accounts</div><a class="sub-link" href="#" data-module="Accounts" data-page="Vouchers"><span class="sub-dot"></span>Vouchers</a><a class="sub-link" href="#" data-module="Accounts" data-page="Auto Vouchers"><span class="sub-dot"></span>Auto Vouchers</a>
+                            <a class="sub-link" href="#" data-module="Accounts" data-page="Opening Balance (Excel)"><span class="sub-dot"></span>Opening Balance (Excel)</a>
+                            <a class="sub-link" href="#" data-module="Accounts" data-page="Trial Balance & Ledger"><span class="sub-dot"></span>Trial Balance & Ledger</a>
+                            <a class="sub-link" href="#" data-module="Accounts" data-page="Profit & Loss"><span class="sub-dot"></span>Profit & Loss</a><a class="sub-link" href="#" data-module="Accounts" data-page="Cash Flow"><span class="sub-dot"></span>Cash Flow</a>
+                            <a class="sub-link" href="#" data-module="Accounts" data-page="Payment Advice"><span class="sub-dot"></span>Payment Advice</a><a class="sub-link" href="#" data-module="Accounts" data-page="Balance Sheet"><span class="sub-dot"></span>Balance Sheet</a>
+                            <a class="sub-link" href="#" data-module="Accounts" data-page="Chart of Accounts"><span class="sub-dot"></span>Chart of Accounts</a><a class="sub-link" href="#" data-module="Accounts" data-page="Periods & Lock"><span class="sub-dot"></span>Periods & Lock</a></div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Commercial">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Commercial">
             <i class="fa-solid fa-ship"></i><span>Commercial</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Commercial</div><a class="sub-link" href="#" data-module="Commercial" data-page="Commercial Desk"><span class="sub-dot"></span>Commercial Desk</a><a class="sub-link" href="#" data-module="Commercial" data-page="LC File Status"><span class="sub-dot"></span>LC File Status</a><a class="sub-link" href="#" data-module="Commercial" data-page="Export LC / SC"><span class="sub-dot"></span>Export LC / SC</a><a class="sub-link" href="#" data-module="Commercial" data-page="BBLC (Back-to-Back LC)"><span class="sub-dot"></span>BBLC (Back-to-Back LC)</a><a class="sub-link" href="#" data-module="Commercial" data-page="Local Document / Bill"><span class="sub-dot"></span>Local Document / Bill</a><a class="sub-link" href="#" data-module="Commercial" data-page="Shipment Register (FOB / CM)"><span class="sub-dot"></span>Shipment Register (FOB / CM)</a><a class="sub-link" href="#" data-module="Commercial" data-page="Maturity Calendar"><span class="sub-dot"></span>Maturity Calendar</a><a class="sub-link" href="#" data-module="Commercial" data-page="Export Invoice"><span class="sub-dot"></span>Export Invoice</a><a class="sub-link" href="#" data-module="Commercial" data-page="Bank Submission"><span class="sub-dot"></span>Bank Submission</a><a class="sub-link" href="#" data-module="Commercial" data-page="Realisation"><span class="sub-dot"></span>Realisation</a><a class="sub-link" href="#" data-module="Commercial" data-page="Outstanding Realisation"><span class="sub-dot"></span>Outstanding Realisation</a><a class="sub-link" href="#" data-module="Commercial" data-page="Export Files & BTB Limit"><span class="sub-dot"></span>Export Files & BTB Limit</a><a class="sub-link" href="#" data-module="Commercial" data-page="Commercial Settings"><span class="sub-dot"></span>Commercial Settings</a><a class="sub-link" href="#" data-module="Commercial" data-page="Commercial Masters"><span class="sub-dot"></span>Commercial Masters</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Store">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Store">
+                        <div class="submenu">
+                            <div class="submenu-heading">Commercial</div><a class="sub-link" href="#" data-module="Commercial" data-page="Commercial Desk"><span class="sub-dot"></span>Commercial Desk</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="LC File Status"><span class="sub-dot"></span>LC File Status</a><a class="sub-link" href="#" data-module="Commercial" data-page="Export LC / SC"><span class="sub-dot"></span>Export LC / SC</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="BBLC (Back-to-Back LC)"><span class="sub-dot"></span>BBLC (Back-to-Back LC)</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Local Document / Bill"><span class="sub-dot"></span>Local Document / Bill</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Shipment Register (FOB / CM)"><span class="sub-dot"></span>Shipment Register (FOB / CM)</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Maturity Calendar"><span class="sub-dot"></span>Maturity Calendar</a><a class="sub-link" href="#" data-module="Commercial" data-page="Export Invoice"><span class="sub-dot"></span>Export Invoice</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Bank Submission"><span class="sub-dot"></span>Bank Submission</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Realisation"><span class="sub-dot"></span>Realisation</a><a class="sub-link" href="#" data-module="Commercial" data-page="Outstanding Realisation"><span class="sub-dot"></span>Outstanding Realisation</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Export Files & BTB Limit"><span class="sub-dot"></span>Export Files & BTB Limit</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Commercial Settings"><span class="sub-dot"></span>Commercial Settings</a>
+                            <a class="sub-link" href="#" data-module="Commercial" data-page="Commercial Masters"><span class="sub-dot"></span>Commercial Masters</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Store">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Store">
             <i class="fa-solid fa-warehouse"></i><span>Store</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Store</div><a class="sub-link" href="#" data-module="Store" data-page="Store Desk"><span class="sub-dot"></span>Store Desk</a><a class="sub-link" href="#" data-module="Store" data-page="Receive (MRR)"><span class="sub-dot"></span>Receive (MRR)</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric Rolls & Stickers"><span class="sub-dot"></span>Fabric Rolls & Stickers</a><a class="sub-link" href="#" data-module="Store" data-page="Roll Inventory & QC"><span class="sub-dot"></span>Roll Inventory & QC</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric Status"><span class="sub-dot"></span>Fabric Status</a><a class="sub-link" href="#" data-module="Store" data-page="Bundles to Print & Embroidery"><span class="sub-dot"></span>Bundles to Print & Embroidery</a><a class="sub-link" href="#" data-module="Store" data-page="Cutting Closing (Store check)"><span class="sub-dot"></span>Cutting Closing (Store check)</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric Waiting for QC"><span class="sub-dot"></span>Fabric Waiting for QC</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric QC"><span class="sub-dot"></span>Fabric QC</a><a class="sub-link" href="#" data-module="Store" data-page="Purchase Return"><span class="sub-dot"></span>Purchase Return</a><a class="sub-link" href="#" data-module="Store" data-page="Delivery Challan"><span class="sub-dot"></span>Delivery Challan</a><a class="sub-link" href="#" data-module="Store" data-page="Finished Goods Receive"><span class="sub-dot"></span>Finished Goods Receive</a><a class="sub-link" href="#" data-module="Store" data-page="Shipment by Store"><span class="sub-dot"></span>Shipment by Store</a><a class="sub-link" href="#" data-module="Store" data-page="Shipment Register"><span class="sub-dot"></span>Shipment Register</a><a class="sub-link" href="#" data-module="Store" data-page="Opening Balance"><span class="sub-dot"></span>Opening Balance</a><a class="sub-link" href="#" data-module="Store" data-page="Requisition"><span class="sub-dot"></span>Requisition</a><a class="sub-link" href="#" data-module="Store" data-page="Issue"><span class="sub-dot"></span>Issue</a><a class="sub-link" href="#" data-module="Store" data-page="Stock Adjustment"><span class="sub-dot"></span>Stock Adjustment</a><a class="sub-link" href="#" data-module="Store" data-page="Store Transfer"><span class="sub-dot"></span>Store Transfer</a><a class="sub-link" href="#" data-module="Store" data-page="Inter-Company Transfer"><span class="sub-dot"></span>Inter-Company Transfer</a><a class="sub-link" href="#" data-module="Store" data-page="Return from Floor"><span class="sub-dot"></span>Return from Floor</a><a class="sub-link" href="#" data-module="Store" data-page="Material Loan"><span class="sub-dot"></span>Material Loan</a><a class="sub-link" href="#" data-module="Store" data-page="Loan Return"><span class="sub-dot"></span>Loan Return</a><a class="sub-link" href="#" data-module="Store" data-page="Loan Opening Balance"><span class="sub-dot"></span>Loan Opening Balance</a><a class="sub-link" href="#" data-module="Store" data-page="Item Conversion"><span class="sub-dot"></span>Item Conversion</a><a class="sub-link" href="#" data-module="Store" data-page="Requisitions Still to Issue"><span class="sub-dot"></span>Requisitions Still to Issue</a><a class="sub-link" href="#" data-module="Store" data-page="Negative Stock"><span class="sub-dot"></span>Negative Stock</a><a class="sub-link" href="#" data-module="Store" data-page="Received Without a Rate"><span class="sub-dot"></span>Received Without a Rate</a><a class="sub-link" href="#" data-module="Store" data-page="Rate Changed After Receive"><span class="sub-dot"></span>Rate Changed After Receive</a><a class="sub-link" href="#" data-module="Store" data-page="Rate Correction"><span class="sub-dot"></span>Rate Correction</a><a class="sub-link" href="#" data-module="Store" data-page="Store Location"><span class="sub-dot"></span>Store Location</a><a class="sub-link" href="#" data-module="Store" data-page="Item Location"><span class="sub-dot"></span>Item Location</a><a class="sub-link" href="#" data-module="Store" data-page="Movement"><span class="sub-dot"></span>Movement</a><a class="sub-link" href="#" data-module="Store" data-page="Stock"><span class="sub-dot"></span>Stock</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric Requisition"><span class="sub-dot"></span>Fabric Requisition</a><a class="sub-link" href="#" data-module="Store" data-page="Accessories Requisition"><span class="sub-dot"></span>Accessories Requisition</a><a class="sub-link" href="#" data-module="Store" data-page="Requisition Approval"><span class="sub-dot"></span>Requisition Approval</a><a class="sub-link" href="#" data-module="Store" data-page="Requisition Register (QC)"><span class="sub-dot"></span>Requisition Register (QC)</a><a class="sub-link" href="#" data-module="Store" data-page="Inventory Control"><span class="sub-dot"></span>Inventory Control</a><a class="sub-link" href="#" data-module="Store" data-page="Item Master"><span class="sub-dot"></span>Item Master</a><a class="sub-link" href="#" data-module="Store" data-page="Stores"><span class="sub-dot"></span>Stores</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Quality">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Quality">
+                        <div class="submenu">
+                            <div class="submenu-heading">Store</div><a class="sub-link" href="#" data-module="Store" data-page="Store Desk"><span class="sub-dot"></span>Store Desk</a><a class="sub-link" href="#" data-module="Store" data-page="Receive (MRR)"><span class="sub-dot"></span>Receive (MRR)</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Fabric Rolls & Stickers"><span class="sub-dot"></span>Fabric Rolls & Stickers</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Roll Inventory & QC"><span class="sub-dot"></span>Roll Inventory & QC</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric Status"><span class="sub-dot"></span>Fabric Status</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Bundles to Print & Embroidery"><span class="sub-dot"></span>Bundles to Print & Embroidery</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Cutting Closing (Store check)"><span class="sub-dot"></span>Cutting Closing (Store check)</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Fabric Waiting for QC"><span class="sub-dot"></span>Fabric Waiting for QC</a><a class="sub-link" href="#" data-module="Store" data-page="Fabric QC"><span class="sub-dot"></span>Fabric QC</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Purchase Return"><span class="sub-dot"></span>Purchase Return</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Delivery Challan"><span class="sub-dot"></span>Delivery Challan</a><a class="sub-link" href="#" data-module="Store" data-page="Finished Goods Receive"><span class="sub-dot"></span>Finished Goods Receive</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Shipment by Store"><span class="sub-dot"></span>Shipment by Store</a><a class="sub-link" href="#" data-module="Store" data-page="Shipment Register"><span class="sub-dot"></span>Shipment Register</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Opening Balance"><span class="sub-dot"></span>Opening Balance</a><a class="sub-link" href="#" data-module="Store" data-page="Requisition"><span class="sub-dot"></span>Requisition</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Issue"><span class="sub-dot"></span>Issue</a><a class="sub-link" href="#" data-module="Store" data-page="Stock Adjustment"><span class="sub-dot"></span>Stock Adjustment</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Store Transfer"><span class="sub-dot"></span>Store Transfer</a><a class="sub-link" href="#" data-module="Store" data-page="Inter-Company Transfer"><span class="sub-dot"></span>Inter-Company Transfer</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Return from Floor"><span class="sub-dot"></span>Return from Floor</a><a class="sub-link" href="#" data-module="Store" data-page="Material Loan"><span class="sub-dot"></span>Material Loan</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Loan Return"><span class="sub-dot"></span>Loan Return</a><a class="sub-link" href="#" data-module="Store" data-page="Loan Opening Balance"><span class="sub-dot"></span>Loan Opening Balance</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Item Conversion"><span class="sub-dot"></span>Item Conversion</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Requisitions Still to Issue"><span class="sub-dot"></span>Requisitions Still to Issue</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Negative Stock"><span class="sub-dot"></span>Negative Stock</a><a class="sub-link" href="#" data-module="Store" data-page="Received Without a Rate"><span class="sub-dot"></span>Received Without a Rate</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Rate Changed After Receive"><span class="sub-dot"></span>Rate Changed After Receive</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Rate Correction"><span class="sub-dot"></span>Rate Correction</a><a class="sub-link" href="#" data-module="Store" data-page="Store Location"><span class="sub-dot"></span>Store Location</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Item Location"><span class="sub-dot"></span>Item Location</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Movement"><span class="sub-dot"></span>Movement</a><a class="sub-link" href="#" data-module="Store" data-page="Stock"><span class="sub-dot"></span>Stock</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Fabric Requisition"><span class="sub-dot"></span>Fabric Requisition</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Accessories Requisition"><span class="sub-dot"></span>Accessories Requisition</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Requisition Approval"><span class="sub-dot"></span>Requisition Approval</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Requisition Register (QC)"><span class="sub-dot"></span>Requisition Register (QC)</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Inventory Control"><span class="sub-dot"></span>Inventory Control</a>
+                            <a class="sub-link" href="#" data-module="Store" data-page="Item Master"><span class="sub-dot"></span>Item Master</a><a class="sub-link" href="#" data-module="Store" data-page="Stores"><span class="sub-dot"></span>Stores</a></div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Quality">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Quality">
             <i class="fa-solid fa-award"></i><span>Quality</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Quality</div><a class="sub-link" href="#" data-module="Quality" data-page="Quality Desk"><span class="sub-dot"></span>Quality Desk</a><a class="sub-link" href="#" data-module="Quality" data-page="Final Inspection Register"><span class="sub-dot"></span>Final Inspection Register</a><a class="sub-link" href="#" data-module="Quality" data-page="Defect Analysis"><span class="sub-dot"></span>Defect Analysis</a><a class="sub-link" href="#" data-module="Quality" data-page="Defect List"><span class="sub-dot"></span>Defect List</a><a class="sub-link" href="#" data-module="Quality" data-page="AQL Setup"><span class="sub-dot"></span>AQL Setup</a><a class="sub-link" href="#" data-module="Quality" data-page="Line QC Report"><span class="sub-dot"></span>Line QC Report</a><a class="sub-link" href="#" data-module="Quality" data-page="Fabric QC"><span class="sub-dot"></span>Fabric QC</a><a class="sub-link" href="#" data-module="Quality" data-page="Sample QC"><span class="sub-dot"></span>Sample QC</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="HR & Payroll">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="HR & Payroll">
+                        <div class="submenu">
+                            <div class="submenu-heading">Quality</div><a class="sub-link" href="#" data-module="Quality" data-page="Quality Desk"><span class="sub-dot"></span>Quality Desk</a>
+                            <a class="sub-link" href="#" data-module="Quality" data-page="Final Inspection Register"><span class="sub-dot"></span>Final Inspection Register</a>
+                            <a class="sub-link" href="#" data-module="Quality" data-page="Defect Analysis"><span class="sub-dot"></span>Defect Analysis</a><a class="sub-link" href="#" data-module="Quality" data-page="Defect List"><span class="sub-dot"></span>Defect List</a>
+                            <a class="sub-link" href="#" data-module="Quality" data-page="AQL Setup"><span class="sub-dot"></span>AQL Setup</a><a class="sub-link" href="#" data-module="Quality" data-page="Line QC Report"><span class="sub-dot"></span>Line QC Report</a>
+                            <a class="sub-link" href="#" data-module="Quality" data-page="Fabric QC"><span class="sub-dot"></span>Fabric QC</a><a class="sub-link" href="#" data-module="Quality" data-page="Sample QC"><span class="sub-dot"></span>Sample QC</a></div>
+                    </section>
+                    <section class="nav-module" data-nav-module="HR & Payroll">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="HR & Payroll">
             <i class="fa-solid fa-users"></i><span>HR & Payroll</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">HR & Payroll</div><a class="sub-link" href="#" data-module="HR & Payroll" data-page="HR Setup"><span class="sub-dot"></span>HR Setup</a><a class="sub-link" href="#" data-module="HR & Payroll" data-page="Salary Rules"><span class="sub-dot"></span>Salary Rules</a><a class="sub-link" href="#" data-module="HR & Payroll" data-page="Manpower Budget"><span class="sub-dot"></span>Manpower Budget</a><a class="sub-link" href="#" data-module="HR & Payroll" data-page="Manpower Status"><span class="sub-dot"></span>Manpower Status</a><a class="sub-link" href="#" data-module="HR & Payroll" data-page="Employees"><span class="sub-dot"></span>Employees</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Gate Pass">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Gate Pass">
+                        <div class="submenu">
+                            <div class="submenu-heading">HR & Payroll</div><a class="sub-link" href="#" data-module="HR & Payroll" data-page="HR Setup"><span class="sub-dot"></span>HR Setup</a>
+                            <a class="sub-link" href="#" data-module="HR & Payroll" data-page="Salary Rules"><span class="sub-dot"></span>Salary Rules</a><a class="sub-link" href="#" data-module="HR & Payroll" data-page="Manpower Budget"><span class="sub-dot"></span>Manpower Budget</a>
+                            <a class="sub-link" href="#" data-module="HR & Payroll" data-page="Manpower Status"><span class="sub-dot"></span>Manpower Status</a><a class="sub-link" href="#" data-module="HR & Payroll" data-page="Employees"><span class="sub-dot"></span>Employees</a></div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Gate Pass">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Gate Pass">
             <i class="fa-solid fa-ticket"></i><span>Gate Pass</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Gate Pass</div><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Scan"><span class="sub-dot"></span>Gate Scan</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Receive"><span class="sub-dot"></span>Gate Pass Receive</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Goods Out (Return)"><span class="sub-dot"></span>Goods Out (Return)</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Register"><span class="sub-dot"></span>Gate Pass Register</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Approval"><span class="sub-dot"></span>Gate Pass Approval</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Returnable / Overdue"><span class="sub-dot"></span>Returnable / Overdue</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Types"><span class="sub-dot"></span>Gate Pass Types</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Data Entry">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Data Entry">
+                        <div class="submenu">
+                            <div class="submenu-heading">Gate Pass</div><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Scan"><span class="sub-dot"></span>Gate Scan</a><a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Receive"><span class="sub-dot"></span>Gate Pass Receive</a>
+                            <a class="sub-link" href="#" data-module="Gate Pass" data-page="Goods Out (Return)"><span class="sub-dot"></span>Goods Out (Return)</a>
+                            <a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Register"><span class="sub-dot"></span>Gate Pass Register</a>
+                            <a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Approval"><span class="sub-dot"></span>Gate Pass Approval</a>
+                            <a class="sub-link" href="#" data-module="Gate Pass" data-page="Returnable / Overdue"><span class="sub-dot"></span>Returnable / Overdue</a>
+                            <a class="sub-link" href="#" data-module="Gate Pass" data-page="Gate Pass Types"><span class="sub-dot"></span>Gate Pass Types</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Data Entry">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Data Entry">
             <i class="fa-solid fa-keyboard"></i><span>Data Entry</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Data Entry</div><a class="sub-link" href="#" data-module="Data Entry" data-page="Order Sheet"><span class="sub-dot"></span>Order Sheet</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Cutting"><span class="sub-dot"></span>Cutting</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Sewing Input"><span class="sub-dot"></span>Sewing Input</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Input"><span class="sub-dot"></span>Input</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Sewing Output"><span class="sub-dot"></span>Sewing Output</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Sewing"><span class="sub-dot"></span>Sewing</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Hourly Entry"><span class="sub-dot"></span>Hourly Entry</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Daily Manpower"><span class="sub-dot"></span>Daily Manpower</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Daily Target"><span class="sub-dot"></span>Daily Target</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Finishing by Size"><span class="sub-dot"></span>Finishing by Size</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Final Packing List"><span class="sub-dot"></span>Final Packing List</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Packing List Register"><span class="sub-dot"></span>Packing List Register</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Finishing"><span class="sub-dot"></span>Finishing</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Outsourcing Work"><span class="sub-dot"></span>Outsourcing Work</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Registers">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Registers">
+                        <div class="submenu">
+                            <div class="submenu-heading">Data Entry</div><a class="sub-link" href="#" data-module="Data Entry" data-page="Order Sheet"><span class="sub-dot"></span>Order Sheet</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Cutting"><span class="sub-dot"></span>Cutting</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Sewing Input"><span class="sub-dot"></span>Sewing Input</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Input"><span class="sub-dot"></span>Input</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Sewing Output"><span class="sub-dot"></span>Sewing Output</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Sewing"><span class="sub-dot"></span>Sewing</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Hourly Entry"><span class="sub-dot"></span>Hourly Entry</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Daily Manpower"><span class="sub-dot"></span>Daily Manpower</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Daily Target"><span class="sub-dot"></span>Daily Target</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Finishing by Size"><span class="sub-dot"></span>Finishing by Size</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Final Packing List"><span class="sub-dot"></span>Final Packing List</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Packing List Register"><span class="sub-dot"></span>Packing List Register</a>
+                            <a class="sub-link" href="#" data-module="Data Entry" data-page="Finishing"><span class="sub-dot"></span>Finishing</a><a class="sub-link" href="#" data-module="Data Entry" data-page="Outsourcing Work"><span class="sub-dot"></span>Outsourcing Work</a></div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Registers">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Registers">
             <i class="fa-solid fa-book"></i><span>Registers</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Registers</div><a class="sub-link" href="#" data-module="Registers" data-page="Cutting Register"><span class="sub-dot"></span>Cutting Register</a><a class="sub-link" href="#" data-module="Registers" data-page="Input Register"><span class="sub-dot"></span>Input Register</a><a class="sub-link" href="#" data-module="Registers" data-page="Sewing Register"><span class="sub-dot"></span>Sewing Register</a><a class="sub-link" href="#" data-module="Registers" data-page="Finishing Register"><span class="sub-dot"></span>Finishing Register</a><a class="sub-link" href="#" data-module="Registers" data-page="WIP / Balance Register"><span class="sub-dot"></span>WIP / Balance Register</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Reports">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Reports">
+                        <div class="submenu">
+                            <div class="submenu-heading">Registers</div><a class="sub-link" href="#" data-module="Registers" data-page="Cutting Register"><span class="sub-dot"></span>Cutting Register</a>
+                            <a class="sub-link" href="#" data-module="Registers" data-page="Input Register"><span class="sub-dot"></span>Input Register</a><a class="sub-link" href="#" data-module="Registers" data-page="Sewing Register"><span class="sub-dot"></span>Sewing Register</a>
+                            <a class="sub-link" href="#" data-module="Registers" data-page="Finishing Register"><span class="sub-dot"></span>Finishing Register</a>
+                            <a class="sub-link" href="#" data-module="Registers" data-page="WIP / Balance Register"><span class="sub-dot"></span>WIP / Balance Register</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Reports">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Reports">
             <i class="fa-solid fa-file-chart-column"></i><span>Reports</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Reports</div><a class="sub-link" href="#" data-module="Reports" data-page="Efficiency Report"><span class="sub-dot"></span>Efficiency Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Daily Target Report"><span class="sub-dot"></span>Daily Target Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Cutting Report"><span class="sub-dot"></span>Cutting Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Input Report"><span class="sub-dot"></span>Input Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Sewing Report"><span class="sub-dot"></span>Sewing Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Finishing Report"><span class="sub-dot"></span>Finishing Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Style Wise Report"><span class="sub-dot"></span>Style Wise Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Style Wise Profit / Loss"><span class="sub-dot"></span>Style Wise Profit / Loss</a><a class="sub-link" href="#" data-module="Reports" data-page="Style Summary"><span class="sub-dot"></span>Style Summary</a><a class="sub-link" href="#" data-module="Reports" data-page="Monthly Summary"><span class="sub-dot"></span>Monthly Summary</a><a class="sub-link" href="#" data-module="Reports" data-page="Buyer-wise Sewing"><span class="sub-dot"></span>Buyer-wise Sewing</a><a class="sub-link" href="#" data-module="Reports" data-page="Yearly Summary"><span class="sub-dot"></span>Yearly Summary</a><a class="sub-link" href="#" data-module="Reports" data-page="Hourly Production"><span class="sub-dot"></span>Hourly Production</a><a class="sub-link" href="#" data-module="Reports" data-page="Quality Report (QC)"><span class="sub-dot"></span>Quality Report (QC)</a><a class="sub-link" href="#" data-module="Reports" data-page="Tech Pack & Measurement"><span class="sub-dot"></span>Tech Pack & Measurement</a><a class="sub-link" href="#" data-module="Reports" data-page="Shipment Alert"><span class="sub-dot"></span>Shipment Alert</a><a class="sub-link" href="#" data-module="Reports" data-page="Mechanic Calls"><span class="sub-dot"></span>Mechanic Calls</a><a class="sub-link" href="#" data-module="Reports" data-page="Capacity Study (IE)"><span class="sub-dot"></span>Capacity Study (IE)</a><a class="sub-link" href="#" data-module="Reports" data-page="Production Study (IE)"><span class="sub-dot"></span>Production Study (IE)</a><a class="sub-link" href="#" data-module="Reports" data-page="Operator Assessment (IE)"><span class="sub-dot"></span>Operator Assessment (IE)</a><a class="sub-link" href="#" data-module="Reports" data-page="Profit / Loss"><span class="sub-dot"></span>Profit / Loss</a><a class="sub-link" href="#" data-module="Reports" data-page="Style & Line P/L"><span class="sub-dot"></span>Style & Line P/L</a><a class="sub-link" href="#" data-module="Reports" data-page="Data Check & Fix"><span class="sub-dot"></span>Data Check & Fix</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Efficiency">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Efficiency">
+                        <div class="submenu">
+                            <div class="submenu-heading">Reports</div><a class="sub-link" href="#" data-module="Reports" data-page="Efficiency Report"><span class="sub-dot"></span>Efficiency Report</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Daily Target Report"><span class="sub-dot"></span>Daily Target Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Cutting Report"><span class="sub-dot"></span>Cutting Report</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Input Report"><span class="sub-dot"></span>Input Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Sewing Report"><span class="sub-dot"></span>Sewing Report</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Finishing Report"><span class="sub-dot"></span>Finishing Report</a><a class="sub-link" href="#" data-module="Reports" data-page="Style Wise Report"><span class="sub-dot"></span>Style Wise Report</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Style Wise Profit / Loss"><span class="sub-dot"></span>Style Wise Profit / Loss</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Style Summary"><span class="sub-dot"></span>Style Summary</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Monthly Summary"><span class="sub-dot"></span>Monthly Summary</a><a class="sub-link" href="#" data-module="Reports" data-page="Buyer-wise Sewing"><span class="sub-dot"></span>Buyer-wise Sewing</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Yearly Summary"><span class="sub-dot"></span>Yearly Summary</a><a class="sub-link" href="#" data-module="Reports" data-page="Hourly Production"><span class="sub-dot"></span>Hourly Production</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Quality Report (QC)"><span class="sub-dot"></span>Quality Report (QC)</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Tech Pack & Measurement"><span class="sub-dot"></span>Tech Pack & Measurement</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Shipment Alert"><span class="sub-dot"></span>Shipment Alert</a><a class="sub-link" href="#" data-module="Reports" data-page="Mechanic Calls"><span class="sub-dot"></span>Mechanic Calls</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Capacity Study (IE)"><span class="sub-dot"></span>Capacity Study (IE)</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Production Study (IE)"><span class="sub-dot"></span>Production Study (IE)</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Operator Assessment (IE)"><span class="sub-dot"></span>Operator Assessment (IE)</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Profit / Loss"><span class="sub-dot"></span>Profit / Loss</a><a class="sub-link" href="#" data-module="Reports" data-page="Style & Line P/L"><span class="sub-dot"></span>Style & Line P/L</a>
+                            <a class="sub-link" href="#" data-module="Reports" data-page="Data Check & Fix"><span class="sub-dot"></span>Data Check & Fix</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Efficiency">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Efficiency">
             <i class="fa-solid fa-bullseye"></i><span>Efficiency</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Efficiency</div><a class="sub-link" href="#" data-module="Efficiency" data-page="Line-wise"><span class="sub-dot"></span>Line-wise</a><a class="sub-link" href="#" data-module="Efficiency" data-page="Floor-wise"><span class="sub-dot"></span>Floor-wise</a><a class="sub-link" href="#" data-module="Efficiency" data-page="Line Ranking"><span class="sub-dot"></span>Line Ranking</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="IE & SAM">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="IE & SAM">
+                        <div class="submenu">
+                            <div class="submenu-heading">Efficiency</div><a class="sub-link" href="#" data-module="Efficiency" data-page="Line-wise"><span class="sub-dot"></span>Line-wise</a><a class="sub-link" href="#" data-module="Efficiency" data-page="Floor-wise"><span class="sub-dot"></span>Floor-wise</a>
+                            <a class="sub-link" href="#" data-module="Efficiency" data-page="Line Ranking"><span class="sub-dot"></span>Line Ranking</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="IE & SAM">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="IE & SAM">
             <i class="fa-solid fa-stopwatch"></i><span>IE & SAM</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">IE & SAM</div><a class="sub-link" href="#" data-module="IE & SAM" data-page="IE Home"><span class="sub-dot"></span>IE Home</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Operation Bulletin"><span class="sub-dot"></span>Operation Bulletin</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="SMV & Bulletin Builder"><span class="sub-dot"></span>SMV & Bulletin Builder</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Machine Register"><span class="sub-dot"></span>Machine Register</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Thread Consumption"><span class="sub-dot"></span>Thread Consumption</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Critical Operation"><span class="sub-dot"></span>Critical Operation</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Layout Manpower"><span class="sub-dot"></span>Layout Manpower</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Capacity Study"><span class="sub-dot"></span>Capacity Study</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Production Study"><span class="sub-dot"></span>Production Study</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Operator Assessment"><span class="sub-dot"></span>Operator Assessment</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Skill Matrix"><span class="sub-dot"></span>Skill Matrix</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Master Data Setup">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Master Data Setup">
+                        <div class="submenu">
+                            <div class="submenu-heading">IE & SAM</div><a class="sub-link" href="#" data-module="IE & SAM" data-page="IE Home"><span class="sub-dot"></span>IE Home</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Operation Bulletin"><span class="sub-dot"></span>Operation Bulletin</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="SMV & Bulletin Builder"><span class="sub-dot"></span>SMV & Bulletin Builder</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="Machine Register"><span class="sub-dot"></span>Machine Register</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Thread Consumption"><span class="sub-dot"></span>Thread Consumption</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="Critical Operation"><span class="sub-dot"></span>Critical Operation</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="Layout Manpower"><span class="sub-dot"></span>Layout Manpower</a><a class="sub-link" href="#" data-module="IE & SAM" data-page="Capacity Study"><span class="sub-dot"></span>Capacity Study</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="Production Study"><span class="sub-dot"></span>Production Study</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="Operator Assessment"><span class="sub-dot"></span>Operator Assessment</a>
+                            <a class="sub-link" href="#" data-module="IE & SAM" data-page="Skill Matrix"><span class="sub-dot"></span>Skill Matrix</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Master Data Setup">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Master Data Setup">
             <i class="fa-solid fa-sliders"></i><span>Master Data Setup</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Master Data Setup</div><a class="sub-link" href="#" data-module="Master Data Setup" data-page="Setup Guide"><span class="sub-dot"></span>Setup Guide</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="1 · Company / Factory"><span class="sub-dot"></span>1 · Company / Factory</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="2 · Floors"><span class="sub-dot"></span>2 · Floors</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="3 · PM / Supervisor"><span class="sub-dot"></span>3 · PM / Supervisor</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="4 · Sewing Lines"><span class="sub-dot"></span>4 · Sewing Lines</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="5 · Buyers"><span class="sub-dot"></span>5 · Buyers</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="6 · Items"><span class="sub-dot"></span>6 · Items</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="7 · Merchandisers"><span class="sub-dot"></span>7 · Merchandisers</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="8 · CPM & Working Hour"><span class="sub-dot"></span>8 · CPM & Working Hour</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="9 · Production Defaults"><span class="sub-dot"></span>9 · Production Defaults</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="10 · Manpower (Employees)"><span class="sub-dot"></span>10 · Manpower (Employees)</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="11 · Line QR Codes"><span class="sub-dot"></span>11 · Line QR Codes</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Merchandising Masters">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Merchandising Masters">
+                        <div class="submenu">
+                            <div class="submenu-heading">Master Data Setup</div><a class="sub-link" href="#" data-module="Master Data Setup" data-page="Setup Guide"><span class="sub-dot"></span>Setup Guide</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="1 · Company / Factory"><span class="sub-dot"></span>1 · Company / Factory</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="2 · Floors"><span class="sub-dot"></span>2 · Floors</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="3 · PM / Supervisor"><span class="sub-dot"></span>3 · PM / Supervisor</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="4 · Sewing Lines"><span class="sub-dot"></span>4 · Sewing Lines</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="5 · Buyers"><span class="sub-dot"></span>5 · Buyers</a><a class="sub-link" href="#" data-module="Master Data Setup" data-page="6 · Items"><span class="sub-dot"></span>6 · Items</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="7 · Merchandisers"><span class="sub-dot"></span>7 · Merchandisers</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="8 · CPM & Working Hour"><span class="sub-dot"></span>8 · CPM & Working Hour</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="9 · Production Defaults"><span class="sub-dot"></span>9 · Production Defaults</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="10 · Manpower (Employees)"><span class="sub-dot"></span>10 · Manpower (Employees)</a>
+                            <a class="sub-link" href="#" data-module="Master Data Setup" data-page="11 · Line QR Codes"><span class="sub-dot"></span>11 · Line QR Codes</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Merchandising Masters">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Merchandising Masters">
             <i class="fa-solid fa-layer-group"></i><span>Merchandising Masters</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Merchandising Masters</div><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M1 · Company"><span class="sub-dot"></span>M1 · Company</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M2 · Buyer List (Master)"><span class="sub-dot"></span>M2 · Buyer List (Master)</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M3 · Buyer Dept."><span class="sub-dot"></span>M3 · Buyer Dept.</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M4 · Season"><span class="sub-dot"></span>M4 · Season</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M5 · Season Year"><span class="sub-dot"></span>M5 · Season Year</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M6 · A/C Holder"><span class="sub-dot"></span>M6 · A/C Holder</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M7 · GMT Item"><span class="sub-dot"></span>M7 · GMT Item</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M8 · Pay Term"><span class="sub-dot"></span>M8 · Pay Term</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M9 · Pack Type"><span class="sub-dot"></span>M9 · Pack Type</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M10 · Unit (UOM)"><span class="sub-dot"></span>M10 · Unit (UOM)</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M11 · Currency"><span class="sub-dot"></span>M11 · Currency</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M12 · Local Agent"><span class="sub-dot"></span>M12 · Local Agent</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M13 · Order Type"><span class="sub-dot"></span>M13 · Order Type</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M14 · Order Process"><span class="sub-dot"></span>M14 · Order Process</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M15 · Wash Process"><span class="sub-dot"></span>M15 · Wash Process</a></div>
-        </section>
-        <section class="nav-module" data-nav-module="Admin Panel">
-          <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Admin Panel">
+                        <div class="submenu">
+                            <div class="submenu-heading">Merchandising Masters</div><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M1 · Company"><span class="sub-dot"></span>M1 · Company</a><a class="sub-link" href="#" data-module="Merchandising Masters"
+                                data-page="M2 · Buyer List (Master)"><span class="sub-dot"></span>M2 · Buyer List (Master)</a><a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M3 · Buyer Dept."><span class="sub-dot"></span>M3 · Buyer Dept.</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M4 · Season"><span class="sub-dot"></span>M4 · Season</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M5 · Season Year"><span class="sub-dot"></span>M5 · Season Year</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M6 · A/C Holder"><span class="sub-dot"></span>M6 · A/C Holder</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M7 · GMT Item"><span class="sub-dot"></span>M7 · GMT Item</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M8 · Pay Term"><span class="sub-dot"></span>M8 · Pay Term</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M9 · Pack Type"><span class="sub-dot"></span>M9 · Pack Type</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M10 · Unit (UOM)"><span class="sub-dot"></span>M10 · Unit (UOM)</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M11 · Currency"><span class="sub-dot"></span>M11 · Currency</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M12 · Local Agent"><span class="sub-dot"></span>M12 · Local Agent</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M13 · Order Type"><span class="sub-dot"></span>M13 · Order Type</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M14 · Order Process"><span class="sub-dot"></span>M14 · Order Process</a>
+                            <a class="sub-link" href="#" data-module="Merchandising Masters" data-page="M15 · Wash Process"><span class="sub-dot"></span>M15 · Wash Process</a>
+                        </div>
+                    </section>
+                    <section class="nav-module" data-nav-module="Admin Panel">
+                        <button class="nav-link module-toggle" type="button" aria-expanded="false" data-module="Admin Panel">
             <i class="fa-solid fa-user-shield"></i><span>Admin Panel</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
           </button>
-          <div class="submenu"><div class="submenu-heading">Admin Panel</div><a class="sub-link" href="#" data-module="Admin Panel" data-page="Users"><span class="sub-dot"></span>Users</a><a class="sub-link" href="#" data-module="Admin Panel" data-page="Roles & Access"><span class="sub-dot"></span>Roles & Access</a><a class="sub-link" href="#" data-module="Admin Panel" data-page="Company, Backup & Audit"><span class="sub-dot"></span>Company, Backup & Audit</a><a class="sub-link" href="#" data-module="Admin Panel" data-page="Formula Check"><span class="sub-dot"></span>Formula Check</a><a class="sub-link" href="#" data-module="Admin Panel" data-page="Data Archive"><span class="sub-dot"></span>Data Archive</a></div>
-        </section></nav>
+                        <div class="submenu">
+                            <div class="submenu-heading">Admin Panel</div><a class="sub-link" href="#" data-module="Admin Panel" data-page="Users"><span class="sub-dot"></span>Users</a><a class="sub-link" href="#" data-module="Admin Panel" data-page="Roles & Access"><span class="sub-dot"></span>Roles & Access</a>
+                            <a class="sub-link" href="#" data-module="Admin Panel" data-page="Company, Backup & Audit"><span class="sub-dot"></span>Company, Backup & Audit</a>
+                            <a class="sub-link" href="#" data-module="Admin Panel" data-page="Formula Check"><span class="sub-dot"></span>Formula Check</a><a class="sub-link" href="#" data-module="Admin Panel" data-page="Data Archive"><span class="sub-dot"></span>Data Archive</a></div>
+                    </section>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-avatar">SA</div>
+                <div class="user-meta"><strong>System Administrator</strong><small>Administrator</small></div><button class="icon-btn sidebar-collapse d-none d-lg-inline-flex" id="sidebarCollapse" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button></div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <main class="main-area">
+            <div class="print-header" id="printHeader">
+                <div class="ph-top">
+                    <div class="ph-brand">
+                        <img src="assets/images/logo.png" alt="ST ERP" class="ph-logo" onerror="this.style.display='none'">
+                        <div class="ph-company">
+                            <b>ST ERP</b>
+                            <span>Level-2, 25/2 Lake Circus Road, Kalabagan, Dhanmondi, Dhaka 1205</span>
+                            <h4>Production Command Center</h4>
+                            <small id="phRange"></small>
+                        </div>
+                    </div>
+                    <div class="ph-meta"><span id="phPrinted"></span><span id="phUser">by System Administrator</span></div>
+                </div>
+                <div class="ph-filter" id="phFilter"></div>
+            </div>
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <div class="page-badge"><i class="fa-solid fa-table-columns"></i></div>
+                    <div class="topbar-title">
+                        <h1 id="pageTitle">Production Command Center</h1>
+                        <small id="pageSub">01-Oct-2026 → 20-Dec-2026 · 39 days with data</small>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <div class="theme-picker" aria-label="Choose dashboard theme">
+                        <button class="theme-dot active" data-theme-choice="indigo" title="Indigo"></button><button class="theme-dot" data-theme-choice="blue" title="Ocean blue"></button><button class="theme-dot" data-theme-choice="teal" title="Teal"></button>
+                        <button class="theme-dot" data-theme-choice="emerald" title="Emerald"></button><button class="theme-dot" data-theme-choice="violet" title="Violet"></button><button class="theme-dot" data-theme-choice="rose" title="Rose"></button>
+                        <button class="theme-dot" data-theme-choice="slate" title="Slate"></button>
+                    </div>
+                    <button class="search-btn" id="searchBtn" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+                    <div class="user-chip"><span class="user-avatar">SY</span><span class="user-text"><b>System Administrator</b><small>Admin</small></span></div>
+                    <button class="btn btn-outline-light btn-sm action-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket me-1"></i><span>Logout</span></button>
+                    <button class="btn btn-light btn-sm action-btn" id="printBtn"><i class="fa-solid fa-print me-1"></i><span>Print</span></button>
+                    <button class="btn btn-success btn-sm action-btn" id="exportBtn"><i class="fa-solid fa-file-excel me-1"></i><span>Export Excel</span></button>
+                </div>
+            </header>
+            <div class="content-wrap">
+                <section class="welcome-strip">
+                    <div class="welcome-left">
+                        <div class="eyebrow">ST ERP · LIVE PRODUCTION</div>
+                        <h2>01-Oct-2026 <span>→</span> 20-Dec-2026</h2>
+                        <div class="chip-row"><span class="chip">All floors</span><span class="chip">All lines</span><span class="chip chip-soft">vs 12-Jul — 30-Sep</span></div>
+                    </div>
+                    <div class="welcome-right">
+                        <div class="clock-box"><span id="liveClock">16:22</span></div>
+                        <label class="auto-refresh"><input type="checkbox" id="autoRefresh"> Auto-refresh 5 min</label>
+                    </div>
+                </section>
+                <section class="filter-card">
+                    <div class="filter-controls">
+                        <div class="filter-field date-field"><span>From</span>
+                            <button class="date-step" type="button" data-step="-1" data-target="dateFrom" aria-label="Previous day"><i class="fa-solid fa-angle-left"></i></button>
+                            <input id="dateFrom" class="form-control form-control-sm date-input" value="10/01/2026">
+                            <button class="date-step" type="button" data-step="1" data-target="dateFrom" aria-label="Next day"><i class="fa-solid fa-angle-right"></i></button>
+                            <button class="mini-today" type="button" data-today="dateFrom">Today</button>
+                        </div>
+                        <div class="filter-field date-field"><span>To</span>
+                            <button class="date-step" type="button" data-step="-1" data-target="dateTo" aria-label="Previous day"><i class="fa-solid fa-angle-left"></i></button>
+                            <input id="dateTo" class="form-control form-control-sm date-input" value="12/20/2026">
+                            <button class="date-step" type="button" data-step="1" data-target="dateTo" aria-label="Next day"><i class="fa-solid fa-angle-right"></i></button>
+                            <button class="mini-today" type="button" data-today="dateTo">Today</button>
+                        </div>
+                        <label class="filter-field"><span>Factory</span><select id="factoryFilter" class="form-select form-select-sm"><option>All Factories</option><option>Shangyu Apparels Ltd.</option><option>ST Fashion Wear</option></select></label>
+                        <label class="filter-field"><span>Floor</span><select id="floorFilter" class="form-select form-select-sm"><option>All floors</option><option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select></label>
+                        <label class="filter-field"><span>Line</span><select id="lineFilter" class="form-select form-select-sm"><option>All lines</option><option>2F-9</option><option>2F-7</option><option>2F-12</option><option>2F-3</option><option>1F-12</option><option>1F-5</option></select></label>
+                        <label class="filter-field"><span>Shift</span><select id="shiftFilter" class="form-select form-select-sm"><option>All shifts</option><option>Day</option><option>Night</option></select></label>
+                        <button class="btn btn-primary btn-sm apply-btn" id="applyFilters"><i class="fa-solid fa-check me-1"></i>Apply</button>
+                        <div class="range-pills" role="group" aria-label="Quick date ranges"><button class="range-pill active" data-range="Today">Today</button><button class="range-pill" data-range="Yesterday">Yesterday</button><button class="range-pill" data-range="7D">7D</button><button class="range-pill" data-range="30D">30D</button>
+                            <button class="range-pill" data-range="MTD">MTD</button><button class="range-pill" data-range="Last month">Last month</button></div>
+                    </div>
+                    <div class="filter-foot"><span class="filter-kept"><i class="fa-solid fa-thumbtack"></i> Filter kept · <button id="clearFilters" type="button">Clear</button></span></div>
+                </section>
+                <div class="filter-status" id="filterStatus" aria-live="polite">Showing production data for all factories, floors and lines.</div>
+
+                <section class="kpi-grid" aria-label="Production KPIs">
+                    <article class="kpi-card" data-kpi="output">
+                        <div class="kpi-head"><span>Output</span><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <div class="kpi-value">1,097,034</div>
+                        <div class="kpi-foot"><span class="trend positive">+4.7%</span><span>vs last period</span></div>
+                        <div class="sparkline" data-values="8,12,10,17,14,20,18,24,21,29,26,34"></div>
+                    </article>
+                    <article class="kpi-card" data-kpi="target">
+                        <div class="kpi-head"><span>Target</span><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="kpi-value">1,505,866</div>
+                        <div class="kpi-foot"><span class="trend positive">+6.0%</span><span>planned output</span></div>
+                        <div class="sparkline" data-values="12,15,13,18,17,21,20,24,22,28,26,32"></div>
+                    </article>
+                    <article class="kpi-card accent-orange" data-kpi="achievement">
+                        <div class="kpi-head"><span>Achievement</span><i class="fa-solid fa-chart-column"></i></div>
+                        <div class="kpi-value">72.8%</div>
+                        <div class="kpi-foot"><span class="trend negative">−3.9%</span><span>vs target</span></div>
+                        <div class="sparkline" data-values="30,28,31,25,27,22,24,20,23,18,20,16"></div>
+                    </article>
+                    <article class="kpi-card accent-teal" data-kpi="efficiency">
+                        <div class="kpi-head"><span>Efficiency</span><i class="fa-solid fa-gauge-high"></i></div>
+                        <div class="kpi-value">56.3%</div>
+                        <div class="kpi-foot"><span class="trend positive">+10.8%</span><span>factory average</span></div>
+                        <div class="sparkline" data-values="10,13,12,18,16,22,20,25,24,30,29,35"></div>
+                    </article>
+                    <article class="kpi-card accent-violet" data-kpi="cm">
+                        <div class="kpi-head"><span>CM Earned</span><i class="fa-solid fa-sack-dollar"></i></div>
+                        <div class="kpi-value">$1,184,494</div>
+                        <div class="kpi-foot"><span class="trend negative">−0.9%</span><span>earned CM</span></div>
+                        <div class="sparkline" data-values="15,14,18,17,22,20,25,24,28,26,31,30"></div>
+                    </article>
+                    <article class="kpi-card" data-kpi="cost">
+                        <div class="kpi-head"><span>Cost</span><i class="fa-solid fa-coins"></i></div>
+                        <div class="kpi-value">$945,703</div>
+                        <div class="kpi-foot"><span class="trend positive">+3.5%</span><span>total cost</span></div>
+                        <div class="sparkline" data-values="25,22,24,20,23,19,21,17,20,16,18,14"></div>
+                    </article>
+                    <article class="kpi-card accent-green" data-kpi="profit">
+                        <div class="kpi-head"><span>Profit / Loss</span><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <div class="kpi-value">$238,791</div>
+                        <div class="kpi-foot"><span class="trend positive">+19.1%</span><span>CM earned − cost</span></div>
+                        <div class="sparkline" data-values="5,8,7,13,12,18,16,23,22,28,27,35"></div>
+                    </article>
+                    <article class="kpi-card" data-kpi="manpower">
+                        <div class="kpi-head"><span>Avg Manpower</span><i class="fa-solid fa-people-group"></i></div>
+                        <div class="kpi-value">42</div>
+                        <div class="kpi-foot"><span class="trend neutral">per day</span><span>active workers</span></div>
+                        <div class="sparkline" data-values="20,18,22,19,24,21,25,22,26,24,28,26"></div>
+                    </article>
+                </section>
+
+                <section class="panel pipeline-panel">
+                    <div class="panel-heading">
+                        <h3><span class="heading-mark"></span>Production pipeline</h3><small>Work in range · cumulative balance as of 20-Dec-2026</small></div>
+                    <div class="pipeline-flow">
+                        <div class="pipeline-step blue-step">
+                            <div class="step-label">CUTTING</div><strong>1,305,117</strong><small>100% of cutting</small>
+                            <div class="progress">
+                                <div style="width:100%"></div>
+                            </div>
+                        </div>
+                        <div class="flow-gap"><b>83,038</b><small>Ready for input</small><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="pipeline-step purple-step">
+                            <div class="step-label">INPUT</div><strong>1,198,375</strong><small>92% of cutting</small>
+                            <div class="progress">
+                                <div style="width:92%"></div>
+                            </div>
+                        </div>
+                        <div class="flow-gap"><b>140,118</b><small>Sewing WIP</small><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="pipeline-step teal-step">
+                            <div class="step-label">SEWING</div><strong>1,097,034</strong><small>84% of cutting</small>
+                            <div class="progress">
+                                <div style="width:84%"></div>
+                            </div>
+                        </div>
+                        <div class="flow-gap"><b>214,632</b><small>Finishing backlog</small><i class="fa-solid fa-arrow-right"></i></div>
+                        <div class="pipeline-step red-step">
+                            <div class="step-label">FINISHING</div><strong>976,067</strong><small>75% of cutting</small>
+                            <div class="progress">
+                                <div style="width:75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="gauge-grid">
+                    <article class="panel gauge-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Efficiency</h3><small>Earned ÷ available min</small></div>
+                        <div id="efficiencyGauge" class="gauge-chart"></div>
+                    </article>
+                    <article class="panel gauge-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Achievement</h3><small>Output ÷ target</small></div>
+                        <div id="achievementGauge" class="gauge-chart"></div>
+                    </article>
+                    <article class="panel latest-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Latest day</h3><small>20-Dec</small></div>
+                        <div class="latest-grid">
+                            <div><small>OUTPUT</small><b>33,011</b></div>
+                            <div><small>TARGET</small><b>53,579</b></div>
+                            <div><small>EFFICIENCY</small><b class="text-teal">64.6%</b></div>
+                            <div><small>ACHIEVE</small><b class="text-danger">61.6%</b></div>
+                            <div class="wide"><small>PROFIT / LOSS</small><b class="text-success">$9,802</b></div>
+                        </div><a href="#" class="report-link" data-page="Efficiency Report" data-module="Reports">Open efficiency report <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
+                </section>
+
+                <section class="panel chart-panel wide-chart">
+                    <div class="panel-heading">
+                        <h3><span class="heading-mark"></span>Daily production · target vs output · efficiency</h3>
+                        <div class="chart-legend"><span><i class="legend-dot target-dot"></i>Target</span><span><i class="legend-dot output-dot"></i>Output</span><span><i class="legend-line"></i>Efficiency %</span><span><i class="legend-dash"></i>Achievement %</span></div>
+                    </div>
+                    <div id="dailyChart" class="chart-lg"></div>
+                </section>
+
+                <section class="analytics-grid">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Stage flow · cutting · input · sewing · finishing</h3>
+                            <div class="mini-tabs"><button class="active" data-stage="bar">Bars</button><button data-stage="line">Lines</button><button data-stage="stack">Stacked</button></div>
+                        </div>
+                        <div id="stageChart" class="chart-md"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Profit / loss · daily & cumulative</h3><small>USD</small></div>
+                        <div id="profitChart" class="chart-md"></div>
+                    </article>
+                    <article class="panel ranking-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Line efficiency ranking</h3><small>Click a line to filter dashboard</small></div>
+                        <div id="rankingChart" class="chart-ranking"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Floor comparison</h3>
+                            <div class="chart-legend"><span><i class="legend-dot efficiency-dot"></i>Efficiency %</span><span><i class="legend-dot achievement-dot"></i>Achievement %</span></div>
+                        </div>
+                        <div id="floorChart" class="chart-md"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Buyer share of output</h3><small>Output mix</small></div>
+                        <div id="buyerChart" class="chart-md"></div>
+                    </article>
+                    <article class="panel heatmap-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Efficiency heatmap · line × day</h3><small>Last 10 days · darker green = higher efficiency</small></div>
+                        <div id="heatmapChart" class="chart-heat"></div>
+                    </article>
+                </section>
+
+                <section class="bottom-grid">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Hourly production curve</h3><small>All day · in range</small></div>
+                        <div id="hourlyChart" class="chart-sm"></div>
+                    </article>
+                    <article class="panel table-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Top 5 lines</h3><small>Efficiency ranking</small></div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>LINE</th>
+                                        <th>EFF.</th>
+                                        <th>ACHIEVE</th>
+                                        <th>OUTPUT</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2F-9</td>
+                                        <td class="text-success fw-bold">77.4%</td>
+                                        <td>75.5%</td>
+                                        <td>61,845</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2F-7</td>
+                                        <td class="text-success fw-bold">76.0%</td>
+                                        <td>77.3%</td>
+                                        <td>44,979</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2F-12</td>
+                                        <td class="text-success fw-bold">75.2%</td>
+                                        <td>81.5%</td>
+                                        <td>44,525</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2F-3</td>
+                                        <td class="text-success fw-bold">73.2%</td>
+                                        <td>77.0%</td>
+                                        <td>61,705</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1F-12</td>
+                                        <td class="text-success fw-bold">70.6%</td>
+                                        <td>83.1%</td>
+                                        <td>55,482</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-subhead">BOTTOM 5 LINES</div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td>1F-3</td>
+                                        <td class="text-danger fw-bold">31.2%</td>
+                                        <td>69.1%</td>
+                                        <td>4,806</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1F-4</td>
+                                        <td class="text-danger fw-bold">34.0%</td>
+                                        <td>69.2%</td>
+                                        <td>38,095</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1F-7</td>
+                                        <td class="text-danger fw-bold">39.4%</td>
+                                        <td>62.9%</td>
+                                        <td>31,549</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1F-11</td>
+                                        <td class="text-warning fw-bold">40.0%</td>
+                                        <td>68.4%</td>
+                                        <td>34,693</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1F-8</td>
+                                        <td class="text-warning fw-bold">43.0%</td>
+                                        <td>62.0%</td>
+                                        <td>26,550</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                    <article class="panel alerts-panel">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span>Live production alerts</h3><span class="alert-count">77</span></div>
+                        <div class="alerts-list">
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-10:</b> achievement 75.5% (target 69,990 / output 52,805)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-11:</b> achievement 68.4% (target 50,750 / output 34,693)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-12:</b> efficiency 63.1% (target 67,783 / output 55,482)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 2F-3:</b> achievement 69.1% (target 69,985 / output 4,806)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-4:</b> efficiency 34.0% (target 55,035 / output 38,095)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-5:</b> achievement 79.8% (target 49,424 / output 55,430)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-7:</b> achievement 62.9% (target 50,142 / output 31,549)</span></div>
+                            <div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-8:</b> achievement 62.0% (target 42,845 / output 26,550)</span></div>
+                        </div>
+                    </article>
+                </section>
+                <footer class="app-footer"><span>© 2026 ST ERP · Garments ERP Suite</span><span>Demo dashboard · Static HTML data · API integration ready</span></footer>
+                <section class="module-workspace d-none" id="moduleWorkspace">
+                    <div class="workspace-breadcrumb">Workspace <i class="fa-solid fa-chevron-right"></i> <span id="workspaceModule">Module</span></div>
+                    <div class="workspace-head">
+                        <div>
+                            <div class="eyebrow">GARMENTS ERP · MODULE WORKSPACE</div>
+                            <h2 id="workspaceTitle">Module page</h2>
+                            <p>Module workspace preview. Connect your backend API to load live records.</p>
+                        </div>
+                        <div class="workspace-actions"><button class="btn btn-outline-secondary btn-sm" id="backDashboard"><i class="fa-solid fa-arrow-left me-1"></i>Dashboard</button><button class="btn btn-primary btn-sm" id="newRecord"><i class="fa-solid fa-plus me-1"></i>New entry</button></div>
+                    </div>
+                    <div class="workspace-stats">
+                        <div class="panel"><small>TOTAL RECORDS</small><strong>1,248</strong><span>Demo count</span></div>
+                        <div class="panel"><small>PENDING</small><strong class="text-warning">36</strong><span>Awaiting action</span></div>
+                        <div class="panel"><small>APPROVED</small><strong class="text-success">1,102</strong><span>Completed records</span></div>
+                        <div class="panel"><small>NEEDS REVIEW</small><strong class="text-danger">12</strong><span>Requires attention</span></div>
+                    </div>
+                    <div class="panel workspace-table">
+                        <div class="panel-heading">
+                            <h3><span class="heading-mark"></span><span id="tableTitle">Recent records</span></h3>
+                            <div class="d-flex gap-2"><input class="form-control form-control-sm" id="tableSearch" placeholder="Search records…"><button class="btn btn-outline-secondary btn-sm" id="workspaceExport"><i class="fa-solid fa-download"></i></button></div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>REFERENCE</th>
+                                        <th>DESCRIPTION</th>
+                                        <th>DATE</th>
+                                        <th>OWNER</th>
+                                        <th>STATUS</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="workspaceRows">
+                                    <tr>
+                                        <td>ERP-2026-001</td>
+                                        <td>Production planning sample</td>
+                                        <td>20 Dec 2026</td>
+                                        <td>Production Admin</td>
+                                        <td><span class="status-badge status-approved">Approved</span></td>
+                                        <td><button class="table-action"><i class="fa-regular fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>ERP-2026-002</td>
+                                        <td>Daily line output entry</td>
+                                        <td>20 Dec 2026</td>
+                                        <td>Line Supervisor</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td><button class="table-action"><i class="fa-regular fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>ERP-2026-003</td>
+                                        <td>Factory production summary</td>
+                                        <td>19 Dec 2026</td>
+                                        <td>System Admin</td>
+                                        <td><span class="status-badge status-review">In review</span></td>
+                                        <td><button class="table-action"><i class="fa-regular fa-eye"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="workspace-note"><i class="fa-solid fa-circle-info"></i> This is a reusable static module screen template. The menu items are sourced from Garments ERP.docx; module-specific screenshots and real workflows were not included in the supplied materials.</div>
+                </section>
+            </div>
+        </main>
     </div>
-    <div class="sidebar-footer"><div class="user-avatar">SA</div><div class="user-meta"><strong>System Administrator</strong><small>Administrator</small></div><button class="icon-btn sidebar-collapse d-none d-lg-inline-flex" id="sidebarCollapse" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button></div>
-  </aside>
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-  <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button><div><div class="eyebrow">ST ERP · LIVE PRODUCTION</div><h1 id="pageTitle">Production Command Center</h1></div></div>
-      <div class="topbar-actions">
-        <div class="theme-picker" aria-label="Choose dashboard theme">
-          <button class="theme-dot active" data-theme-choice="indigo" title="Indigo"></button><button class="theme-dot" data-theme-choice="blue" title="Ocean blue"></button><button class="theme-dot" data-theme-choice="teal" title="Teal"></button><button class="theme-dot" data-theme-choice="emerald" title="Emerald"></button><button class="theme-dot" data-theme-choice="violet" title="Violet"></button><button class="theme-dot" data-theme-choice="rose" title="Rose"></button><button class="theme-dot" data-theme-choice="slate" title="Slate"></button>
+    <div class="cmdk" id="cmdk" hidden>
+        <div class="cmdk-box"><input id="cmdkInput" placeholder="Search any page…  (Esc to close)" autocomplete="off">
+            <div class="cmdk-list" id="cmdkList"></div>
         </div>
-        <div class="clock-box"><i class="fa-regular fa-clock"></i><span id="liveClock">16:22</span></div>
-        <button class="btn btn-light btn-sm action-btn" id="printBtn"><i class="fa-solid fa-print me-1"></i><span>Print</span></button>
-        <button class="btn btn-success btn-sm action-btn" id="exportBtn"><i class="fa-solid fa-file-excel me-1"></i><span>Export Excel</span></button>
-      </div>
-    </header>
-    <div class="content-wrap">
-      <section class="welcome-strip">
-        <div><div class="eyebrow">PRODUCTION OVERVIEW</div><h2>01-Oct-2026 <span>—</span> 20-Dec-2026</h2><p>All factories <b>·</b> All floors <b>·</b> All production lines</p></div>
-        <div class="range-pills" role="group" aria-label="Quick date ranges"><button class="range-pill active" data-range="Today">Today</button><button class="range-pill" data-range="Yesterday">Yesterday</button><button class="range-pill" data-range="7D">7D</button><button class="range-pill" data-range="30D">30D</button><button class="range-pill" data-range="MTD">MTD</button><button class="range-pill" data-range="Last month">Last month</button></div>
-      </section>
-      <section class="filter-card">
-        <div class="filter-label"><i class="fa-solid fa-filter"></i> FILTER PRODUCTION DATA</div>
-        <div class="filter-controls">
-          <label class="filter-field"><span>From</span><input id="dateFrom" class="form-control form-control-sm date-input" value="01/10/2026"></label>
-          <label class="filter-field"><span>To</span><input id="dateTo" class="form-control form-control-sm date-input" value="12/20/2026"></label>
-          <label class="filter-field"><span>Factory</span><select id="factoryFilter" class="form-select form-select-sm"><option>All Factories</option><option>Shangyu Apparels Ltd.</option><option>ST Fashion Wear</option></select></label>
-          <label class="filter-field"><span>Floor</span><select id="floorFilter" class="form-select form-select-sm"><option>All floors</option><option>1st Floor</option><option>2nd Floor</option><option>3rd Floor</option></select></label>
-          <label class="filter-field"><span>Line</span><select id="lineFilter" class="form-select form-select-sm"><option>All lines</option><option>2F-9</option><option>2F-7</option><option>2F-12</option><option>2F-3</option><option>1F-12</option><option>1F-5</option></select></label>
-          <label class="filter-field"><span>Shift</span><select id="shiftFilter" class="form-select form-select-sm"><option>All shifts</option><option>Day</option><option>Night</option></select></label>
-          <button class="btn btn-primary btn-sm apply-btn" id="applyFilters"><i class="fa-solid fa-check me-1"></i>Apply</button>
-          <button class="btn btn-link btn-sm clear-btn" id="clearFilters">Clear filters</button>
-        </div>
-      </section>
-      <div class="filter-status" id="filterStatus" aria-live="polite">Showing production data for all factories, floors and lines.</div>
-
-      <section class="kpi-grid" aria-label="Production KPIs">
-        <article class="kpi-card" data-kpi="output"><div class="kpi-head"><span>Output</span><i class="fa-solid fa-arrow-trend-up"></i></div><div class="kpi-value">1,097,034</div><div class="kpi-foot"><span class="trend positive">+4.7%</span><span>vs last period</span></div><div class="sparkline" data-values="8,12,10,17,14,20,18,24,21,29,26,34"></div></article>
-        <article class="kpi-card" data-kpi="target"><div class="kpi-head"><span>Target</span><i class="fa-solid fa-bullseye"></i></div><div class="kpi-value">1,505,866</div><div class="kpi-foot"><span class="trend positive">+6.0%</span><span>planned output</span></div><div class="sparkline" data-values="12,15,13,18,17,21,20,24,22,28,26,32"></div></article>
-        <article class="kpi-card accent-orange" data-kpi="achievement"><div class="kpi-head"><span>Achievement</span><i class="fa-solid fa-chart-column"></i></div><div class="kpi-value">72.8%</div><div class="kpi-foot"><span class="trend negative">−3.9%</span><span>vs target</span></div><div class="sparkline" data-values="30,28,31,25,27,22,24,20,23,18,20,16"></div></article>
-        <article class="kpi-card accent-teal" data-kpi="efficiency"><div class="kpi-head"><span>Efficiency</span><i class="fa-solid fa-gauge-high"></i></div><div class="kpi-value">56.3%</div><div class="kpi-foot"><span class="trend positive">+10.8%</span><span>factory average</span></div><div class="sparkline" data-values="10,13,12,18,16,22,20,25,24,30,29,35"></div></article>
-        <article class="kpi-card accent-violet" data-kpi="cm"><div class="kpi-head"><span>CM Earned</span><i class="fa-solid fa-sack-dollar"></i></div><div class="kpi-value">$1,184,494</div><div class="kpi-foot"><span class="trend negative">−0.9%</span><span>earned CM</span></div><div class="sparkline" data-values="15,14,18,17,22,20,25,24,28,26,31,30"></div></article>
-        <article class="kpi-card" data-kpi="cost"><div class="kpi-head"><span>Cost</span><i class="fa-solid fa-coins"></i></div><div class="kpi-value">$945,703</div><div class="kpi-foot"><span class="trend positive">+3.5%</span><span>total cost</span></div><div class="sparkline" data-values="25,22,24,20,23,19,21,17,20,16,18,14"></div></article>
-        <article class="kpi-card accent-green" data-kpi="profit"><div class="kpi-head"><span>Profit / Loss</span><i class="fa-solid fa-arrow-trend-up"></i></div><div class="kpi-value">$238,791</div><div class="kpi-foot"><span class="trend positive">+19.1%</span><span>CM earned − cost</span></div><div class="sparkline" data-values="5,8,7,13,12,18,16,23,22,28,27,35"></div></article>
-        <article class="kpi-card" data-kpi="manpower"><div class="kpi-head"><span>Avg Manpower</span><i class="fa-solid fa-people-group"></i></div><div class="kpi-value">42</div><div class="kpi-foot"><span class="trend neutral">per day</span><span>active workers</span></div><div class="sparkline" data-values="20,18,22,19,24,21,25,22,26,24,28,26"></div></article>
-      </section>
-
-      <section class="panel pipeline-panel">
-        <div class="panel-heading"><h3><span class="heading-mark"></span>Production pipeline</h3><small>Work in range · cumulative balance as of 20-Dec-2026</small></div>
-        <div class="pipeline-flow">
-          <div class="pipeline-step blue-step"><div class="step-label">CUTTING</div><strong>1,305,117</strong><small>100% of cutting</small><div class="progress"><div style="width:100%"></div></div></div><div class="flow-gap"><b>83,038</b><small>Ready for input</small><i class="fa-solid fa-arrow-right"></i></div>
-          <div class="pipeline-step purple-step"><div class="step-label">INPUT</div><strong>1,198,375</strong><small>92% of cutting</small><div class="progress"><div style="width:92%"></div></div></div><div class="flow-gap"><b>140,118</b><small>Sewing WIP</small><i class="fa-solid fa-arrow-right"></i></div>
-          <div class="pipeline-step teal-step"><div class="step-label">SEWING</div><strong>1,097,034</strong><small>84% of cutting</small><div class="progress"><div style="width:84%"></div></div></div><div class="flow-gap"><b>214,632</b><small>Finishing backlog</small><i class="fa-solid fa-arrow-right"></i></div>
-          <div class="pipeline-step red-step"><div class="step-label">FINISHING</div><strong>976,067</strong><small>75% of cutting</small><div class="progress"><div style="width:75%"></div></div></div>
-        </div>
-      </section>
-
-      <section class="gauge-grid">
-        <article class="panel gauge-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Efficiency</h3><small>Earned ÷ available min</small></div><div id="efficiencyGauge" class="gauge-chart"></div></article>
-        <article class="panel gauge-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Achievement</h3><small>Output ÷ target</small></div><div id="achievementGauge" class="gauge-chart"></div></article>
-        <article class="panel latest-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Latest day</h3><small>20-Dec</small></div><div class="latest-grid"><div><small>OUTPUT</small><b>33,011</b></div><div><small>TARGET</small><b>53,579</b></div><div><small>EFFICIENCY</small><b class="text-teal">64.6%</b></div><div><small>ACHIEVE</small><b class="text-danger">61.6%</b></div><div class="wide"><small>PROFIT / LOSS</small><b class="text-success">$9,802</b></div></div><a href="#" class="report-link" data-page="Efficiency Report" data-module="Reports">Open efficiency report <i class="fa-solid fa-arrow-up-right-from-square"></i></a></article>
-      </section>
-
-      <section class="panel chart-panel wide-chart"><div class="panel-heading"><h3><span class="heading-mark"></span>Daily production · target vs output · efficiency</h3><div class="chart-legend"><span><i class="legend-dot target-dot"></i>Target</span><span><i class="legend-dot output-dot"></i>Output</span><span><i class="legend-line"></i>Efficiency %</span><span><i class="legend-dash"></i>Achievement %</span></div></div><div id="dailyChart" class="chart-lg"></div></section>
-
-      <section class="analytics-grid">
-        <article class="panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Stage flow · cutting · input · sewing · finishing</h3><div class="mini-tabs"><button class="active" data-stage="bar">Bars</button><button data-stage="line">Lines</button><button data-stage="stack">Stacked</button></div></div><div id="stageChart" class="chart-md"></div></article>
-        <article class="panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Profit / loss · daily & cumulative</h3><small>USD</small></div><div id="profitChart" class="chart-md"></div></article>
-        <article class="panel ranking-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Line efficiency ranking</h3><small>Click a line to filter dashboard</small></div><div id="rankingChart" class="chart-ranking"></div></article>
-        <article class="panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Floor comparison</h3><div class="chart-legend"><span><i class="legend-dot efficiency-dot"></i>Efficiency %</span><span><i class="legend-dot achievement-dot"></i>Achievement %</span></div></div><div id="floorChart" class="chart-md"></div></article>
-        <article class="panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Buyer share of output</h3><small>Output mix</small></div><div id="buyerChart" class="chart-md"></div></article>
-        <article class="panel heatmap-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Efficiency heatmap · line × day</h3><small>Last 10 days · darker green = higher efficiency</small></div><div id="heatmapChart" class="chart-heat"></div></article>
-      </section>
-
-      <section class="bottom-grid">
-        <article class="panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Hourly production curve</h3><small>All day · in range</small></div><div id="hourlyChart" class="chart-sm"></div></article>
-        <article class="panel table-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Top 5 lines</h3><small>Efficiency ranking</small></div><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>LINE</th><th>EFF.</th><th>ACHIEVE</th><th>OUTPUT</th></tr></thead><tbody><tr><td>2F-9</td><td class="text-success fw-bold">77.4%</td><td>75.5%</td><td>61,845</td></tr><tr><td>2F-7</td><td class="text-success fw-bold">76.0%</td><td>77.3%</td><td>44,979</td></tr><tr><td>2F-12</td><td class="text-success fw-bold">75.2%</td><td>81.5%</td><td>44,525</td></tr><tr><td>2F-3</td><td class="text-success fw-bold">73.2%</td><td>77.0%</td><td>61,705</td></tr><tr><td>1F-12</td><td class="text-success fw-bold">70.6%</td><td>83.1%</td><td>55,482</td></tr></tbody></table></div><div class="table-subhead">BOTTOM 5 LINES</div><div class="table-responsive"><table class="table table-sm align-middle mb-0"><tbody><tr><td>1F-3</td><td class="text-danger fw-bold">31.2%</td><td>69.1%</td><td>4,806</td></tr><tr><td>1F-4</td><td class="text-danger fw-bold">34.0%</td><td>69.2%</td><td>38,095</td></tr><tr><td>1F-7</td><td class="text-danger fw-bold">39.4%</td><td>62.9%</td><td>31,549</td></tr><tr><td>1F-11</td><td class="text-warning fw-bold">40.0%</td><td>68.4%</td><td>34,693</td></tr><tr><td>1F-8</td><td class="text-warning fw-bold">43.0%</td><td>62.0%</td><td>26,550</td></tr></tbody></table></div></article>
-        <article class="panel alerts-panel"><div class="panel-heading"><h3><span class="heading-mark"></span>Live production alerts</h3><span class="alert-count">77</span></div><div class="alerts-list"><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-10:</b> achievement 75.5% (target 69,990 / output 52,805)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-11:</b> achievement 68.4% (target 50,750 / output 34,693)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-12:</b> efficiency 63.1% (target 67,783 / output 55,482)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 2F-3:</b> achievement 69.1% (target 69,985 / output 4,806)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-4:</b> efficiency 34.0% (target 55,035 / output 38,095)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-5:</b> achievement 79.8% (target 49,424 / output 55,430)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-7:</b> achievement 62.9% (target 50,142 / output 31,549)</span></div><div class="alert-item"><i class="fa-solid fa-circle-exclamation"></i><span><b>Line 1F-8:</b> achievement 62.0% (target 42,845 / output 26,550)</span></div></div></article>
-      </section>
-      <footer class="app-footer"><span>© 2026 ST ERP · Garments ERP Suite</span><span>Demo dashboard · Static HTML data · API integration ready</span></footer>
-      <section class="module-workspace d-none" id="moduleWorkspace"><div class="workspace-breadcrumb">Workspace <i class="fa-solid fa-chevron-right"></i> <span id="workspaceModule">Module</span></div><div class="workspace-head"><div><div class="eyebrow">GARMENTS ERP · MODULE WORKSPACE</div><h2 id="workspaceTitle">Module page</h2><p>Module workspace preview. Connect your backend API to load live records.</p></div><div class="workspace-actions"><button class="btn btn-outline-secondary btn-sm" id="backDashboard"><i class="fa-solid fa-arrow-left me-1"></i>Dashboard</button><button class="btn btn-primary btn-sm" id="newRecord"><i class="fa-solid fa-plus me-1"></i>New entry</button></div></div><div class="workspace-stats"><div class="panel"><small>TOTAL RECORDS</small><strong>1,248</strong><span>Demo count</span></div><div class="panel"><small>PENDING</small><strong class="text-warning">36</strong><span>Awaiting action</span></div><div class="panel"><small>APPROVED</small><strong class="text-success">1,102</strong><span>Completed records</span></div><div class="panel"><small>NEEDS REVIEW</small><strong class="text-danger">12</strong><span>Requires attention</span></div></div><div class="panel workspace-table"><div class="panel-heading"><h3><span class="heading-mark"></span><span id="tableTitle">Recent records</span></h3><div class="d-flex gap-2"><input class="form-control form-control-sm" id="tableSearch" placeholder="Search records…"><button class="btn btn-outline-secondary btn-sm" id="workspaceExport"><i class="fa-solid fa-download"></i></button></div></div><div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>REFERENCE</th><th>DESCRIPTION</th><th>DATE</th><th>OWNER</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="workspaceRows"><tr><td>ERP-2026-001</td><td>Production planning sample</td><td>20 Dec 2026</td><td>Production Admin</td><td><span class="status-badge status-approved">Approved</span></td><td><button class="table-action"><i class="fa-regular fa-eye"></i></button></td></tr><tr><td>ERP-2026-002</td><td>Daily line output entry</td><td>20 Dec 2026</td><td>Line Supervisor</td><td><span class="status-badge status-pending">Pending</span></td><td><button class="table-action"><i class="fa-regular fa-eye"></i></button></td></tr><tr><td>ERP-2026-003</td><td>Factory production summary</td><td>19 Dec 2026</td><td>System Admin</td><td><span class="status-badge status-review">In review</span></td><td><button class="table-action"><i class="fa-regular fa-eye"></i></button></td></tr></tbody></table></div></div><div class="workspace-note"><i class="fa-solid fa-circle-info"></i> This is a reusable static module screen template. The menu items are sourced from Garments ERP.docx; module-specific screenshots and real workflows were not included in the supplied materials.</div></section>
     </div>
-  </main>
-</div>
-<script type="application/json" id="chart-data">{"days":["1-Oct","4-Oct","7-Oct","10-Oct","13-Oct","16-Oct","19-Oct","22-Oct","25-Oct","28-Oct","31-Oct","3-Nov","6-Nov","9-Nov","12-Nov","15-Nov","18-Nov","20-Dec"],"output":[22,23,19,21,25,27,29,28,30,31,32,34,30,32,31,29,28,33],"target":[28,27,25,30,31,32,34,35,36,37,39,40,38,39,37,36,35,38],"efficiency":[52,51,45,50,56,54,58,55,60,61,63,65,59,62,61,58,55,64],"achievement":[78,75,72,68,80,77,82,74,79,85,88,83,80,82,78,74,76,81],"stage":{"cut":[12,18,24,32,45,39,52,44,36,31,25,18],"input":[9,15,22,28,35,41,46,38,32,26,19,13],"sewing":[7,13,18,25,33,40,43,39,35,29,22,16],"finish":[4,8,13,19,25,31,34,30,26,21,15,10]},"profit":[-3,-4,-2,1,3,4,5,7,9,11,13,12,10,8,9],"cumulative":[-3,-7,-9,-8,-5,-1,4,11,20,31,44,56,66,74,83],"lineNames":["2F-9","2F-7","2F-12","2F-3","1F-12","1F-5","2F-14","2F-15","2F-10","2F-8","2F-2","2F-6","2F-5","2F-4","2F-13","2F-11","2F-1","1F-9","1F-10","1F-6","1F-11","1F-7","1F-4","1F-3"],"lineRates":[77.4,76,75.2,73.2,70.6,70.1,69.3,67.9,63.4,61.8,58.7,58.2,56.8,52.6,52.2,50.7,48.9,47.2,44.3,43.1,40,39.4,34,31.2],"floorEfficiency":[47.2,63.1,54.6],"floorAchievement":[70.8,75,59.5],"buyers":[["PEPCO (POLAND)",38],["FASHION LINK",18],["DELTEX",12],["UCM SPORTSWEAR",9],["PLATEX GLOBAL",7],["TAGAZ PLAZA",6],["RELIANCE RETAIL",5],["PULL&BEAR",3],["Others",2]],"heatDays":["11-Dec","12-Dec","13-Dec","14-Dec","15-Dec","16-Dec","17-Dec","18-Dec","19-Dec","20-Dec"],"heatLines":["2F-9","2F-7","2F-12","2F-3","1F-12","1F-5","1F-10","1F-11"],"hourly":[4,6,9,14,18,21,26,32,35,39,45,420]}</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="assets/js/main.js"></script>
-</body></html>
+
+    <script type="application/json" id="chart-data">
+        {
+            "days": ["1-Oct", "4-Oct", "7-Oct", "10-Oct", "13-Oct", "16-Oct", "19-Oct", "22-Oct", "25-Oct", "28-Oct", "31-Oct", "3-Nov", "6-Nov", "9-Nov", "12-Nov", "15-Nov", "18-Nov", "20-Dec"],
+            "output": [22, 23, 19, 21, 25, 27, 29, 28, 30, 31, 32, 34, 30, 32, 31, 29, 28, 33],
+            "target": [28, 27, 25, 30, 31, 32, 34, 35, 36, 37, 39, 40, 38, 39, 37, 36, 35, 38],
+            "efficiency": [52, 51, 45, 50, 56, 54, 58, 55, 60, 61, 63, 65, 59, 62, 61, 58, 55, 64],
+            "achievement": [78, 75, 72, 68, 80, 77, 82, 74, 79, 85, 88, 83, 80, 82, 78, 74, 76, 81],
+            "stage": {
+                "cut": [12, 18, 24, 32, 45, 39, 52, 44, 36, 31, 25, 18],
+                "input": [9, 15, 22, 28, 35, 41, 46, 38, 32, 26, 19, 13],
+                "sewing": [7, 13, 18, 25, 33, 40, 43, 39, 35, 29, 22, 16],
+                "finish": [4, 8, 13, 19, 25, 31, 34, 30, 26, 21, 15, 10]
+            },
+            "profit": [-3, -4, -2, 1, 3, 4, 5, 7, 9, 11, 13, 12, 10, 8, 9],
+            "cumulative": [-3, -7, -9, -8, -5, -1, 4, 11, 20, 31, 44, 56, 66, 74, 83],
+            "lineNames": ["2F-9", "2F-7", "2F-12", "2F-3", "1F-12", "1F-5", "2F-14", "2F-15", "2F-10", "2F-8", "2F-2", "2F-6", "2F-5", "2F-4", "2F-13", "2F-11", "2F-1", "1F-9", "1F-10", "1F-6", "1F-11", "1F-7", "1F-4", "1F-3"],
+            "lineRates": [77.4, 76, 75.2, 73.2, 70.6, 70.1, 69.3, 67.9, 63.4, 61.8, 58.7, 58.2, 56.8, 52.6, 52.2, 50.7, 48.9, 47.2, 44.3, 43.1, 40, 39.4, 34, 31.2],
+            "floorEfficiency": [47.2, 63.1, 54.6],
+            "floorAchievement": [70.8, 75, 59.5],
+            "buyers": [
+                ["PEPCO (POLAND)", 38],
+                ["FASHION LINK", 18],
+                ["DELTEX", 12],
+                ["UCM SPORTSWEAR", 9],
+                ["PLATEX GLOBAL", 7],
+                ["TAGAZ PLAZA", 6],
+                ["RELIANCE RETAIL", 5],
+                ["PULL&BEAR", 3],
+                ["Others", 2]
+            ],
+            "heatDays": ["11-Dec", "12-Dec", "13-Dec", "14-Dec", "15-Dec", "16-Dec", "17-Dec", "18-Dec", "19-Dec", "20-Dec"],
+            "heatLines": ["2F-9", "2F-7", "2F-12", "2F-3", "1F-12", "1F-5", "1F-10", "1F-11"],
+            "hourly": [4, 6, 9, 14, 18, 21, 26, 32, 35, 39, 45, 420]
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

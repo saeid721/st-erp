@@ -2270,7 +2270,7 @@ body {
     size: A4;
     margin: 10mm 8mm 12mm;
     @bottom-left {
-        content: "Shangu ERP";
+        content: "ST ERP";
         font: 8px Inter, Arial, sans-serif;
         color: #555
     }
@@ -3371,7 +3371,7 @@ body[data-theme]:not([data-theme=indigo]) .main-nav .nav-module { --dot: rgba(25
 
 
 
-/* ===== HERO CARD: filled color disc + ring band + edge glow (Shangu reference match) ===== */
+/* ===== HERO CARD: filled color disc + ring band + edge glow ===== */
 .hero-card {
     --ring-x: 100%;               /* circle center sits on the right edge, so the card clips half of it */
     --ring-y: 50%;                /* vertical center of the circle */
@@ -3509,7 +3509,7 @@ body[data-theme=violet]  .hero-card { --hero-rgb: 109, 40, 217; }
 
 
 
-/* ===== KPI cards + Production pipeline: Shangu reference match (screen only) ===== */
+/* ===== KPI cards + Production pipeline ===== */
 @media screen {
 
     /* ---------- KPI cards ---------- */
@@ -4154,7 +4154,7 @@ body[data-theme]:not([data-theme=indigo]) .main-nav .sub-link.active .sub-icon {
     user-select: none;
 }
 
-/* ===== Efficiency + Achievement gauges: Shangu reference ===== */
+/* ===== Efficiency + Achievement gauges ===== */
 @media screen {
     .gauge-grid { gap: 14px; margin-bottom: 14px; }
     .gauge-grid > .panel { padding: 14px 16px; }
@@ -4553,4 +4553,29 @@ body[data-theme]:not([data-theme=indigo]) .main-nav .sub-link.active .sub-icon {
 
 @media (prefers-reduced-motion: reduce) {
     .bottom-nav { transition: none; }
+}
+
+
+/* ===== Print: logo header + chart images ===== */
+.print-snap { display: none; }
+
+@media print {
+    body .ph-brand { display: block; min-width: 0; }
+    body .ph-logo { display: block; height: 42px; width: auto; max-width: 180px; object-fit: contain; object-position: left center; margin-bottom: 5px; }
+
+    /* text name: only when the logo is missing */
+    .ph-name { display: none; font-size: 20px; font-weight: 800; line-height: 42px; color: #0f1a33; }
+    .ph-brand.no-logo .ph-name { display: block; }
+
+    .ph-address { display: block; font-size: 8.5px; color: #555; line-height: 1.4; }
+    .ph-brand h4 { margin: 4px 0 1px; font-size: 13px; font-weight: 800; color: #111; }
+    .ph-brand small { display: block; font-size: 9.5px; color: #444; }
+
+    body .has-snapshot.has-snapshot { height: auto !important; }
+    .has-snapshot > :not(.print-snap) { display: none !important; }
+    .has-snapshot > .print-snap { display: block; width: 100%; height: auto; margin: 0 auto; break-inside: avoid; }
+    #efficiencyGauge > .print-snap,
+    #achievementGauge > .print-snap { max-width: 240px; }
+
+    .ranking-panel .panel-heading small { display: none; }
 }

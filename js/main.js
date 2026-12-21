@@ -275,7 +275,7 @@
         // double click / double tap on chart = reset zoom
         if (stage) stage.getZr().on('dblclick', () => stage.dispatchAction({ type: 'dataZoom', start: 0, end: 100 }));
         makeChart('profitChart', { tooltip: { trigger: 'axis' }, legend: { top: 0, textStyle: { fontSize: 8 } }, grid: { left: 40, right: 40, top: 28, bottom: 25 }, xAxis: { type: 'category', data: DATA.days.slice(0, 15), ...axis }, yAxis: [{ type: 'value', ...axis, axisLabel: {...axis.axisLabel, formatter: '${value}k' } }, { type: 'value', ...axis, splitLine: { show: false }, axisLabel: {...axis.axisLabel, formatter: '${value}k' } }], series: [{ name: 'Daily P/L', type: 'bar', data: DATA.profit, barMaxWidth: 12, itemStyle: { color: p => p.value < 0 ? '#e5535f' : '#20bd91', borderRadius: [3, 3, 0, 0] } }, { name: 'Cumulative', type: 'line', yAxisIndex: 1, data: DATA.cumulative, smooth: true, symbol: 'none', lineStyle: { color: '#1e293b', width: 2.2 }, areaStyle: { color: 'rgba(30,41,59,.07)' } }] });
-        const ranking = makeChart('rankingChart', { tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 48, right: 48, top: 8, bottom: 22 }, xAxis: { type: 'value', max: 85, ...axis }, yAxis: { type: 'category', inverse: true, data: DATA.lineNames, axisLabel: { fontSize: 9.5, color: '#64748b', fontWeight: 600 }, axisLine: { show: false }, axisTick: { show: false } }, series: [{ type: 'bar', data: DATA.lineRates, barWidth: '62%', barMaxWidth: 11, itemStyle: { borderRadius: [0, 6, 6, 0], color: p => p.value >= 55 ? grad('#9adcb4', '#1f9d5c') : p.value >= 40 ? grad('#f9d28c', '#f29d1f') : grad('#f6a9b1', '#dc4a5a') }, label: { show: true, position: 'right', fontSize: 9, fontWeight: 700, color: '#64748b', formatter: '{c}%' }, markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { type: 'dashed', color: '#475569', width: 1 }, data: [{ xAxis: 55 }] } }] });
+        const ranking = makeChart('rankingChart', { tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 48, right: 48, top: 8, bottom: 22 }, xAxis: { type: 'value', max: 85, ...axis }, yAxis: { type: 'category', inverse: true, data: DATA.lineNames, axisLabel: { fontSize: 9.5, color: '#64748b', fontWeight: 600 }, axisLine: { show: false }, axisTick: { show: false } }, series: [{ type: 'bar', data: DATA.lineRates, barWidth: '62%', barMaxWidth: 11, itemStyle: { borderRadius: [0, 6, 6, 0], color: p => p.value >= 55 ? grad('#9adcb4', '#1f9d5c') : p.value >= 40 ? grad('#f9d28c', '#f29d1f') : grad('#f6a9b1', '#dc4a5a') }, label: { show: true, position: 'right', fontSize: 9, fontWeight: 700, color: '#64748b', formatter: '{c}%' } }] });
         if (ranking) ranking.on('click', p => {
             const el = $('#lineFilter');
             if (el.tomselect) el.tomselect.setValue(p.name);
@@ -348,6 +348,44 @@
         });
     }
 
+        /* ===== Print: render charts at paper size, then swap in images ===== */
+    const PRINT_SIZE = {
+        efficiencyGauge: [240, 160], achievementGauge: [240, 160],
+        dailyChart: [720, 300], rankingChart: [720, 470], heatmapChart: [720, null],
+        stageChart: [360, 240], profitChart: [360, 240], floorChart: [360, 240],
+        buyerChart: [360, 240], hourlyChart: [360, 190]
+    };
+
+    function snapshotCharts() {
+        Object.entries(charts).forEach(([id, c]) => {
+            const el = c.getDom();
+            if (el.classList.contains('has-snapshot')) return;
+            const [width, height] = PRINT_SIZE[id] || [720, 300];
+            c.resize({ width, height: height || el.clientHeight, animation: { duration: 0 } });
+
+            const img = new Image();
+            img.className = 'print-snap';
+            img.alt = '';
+            img.src = c.getDataURL({ pixelRatio: 2, backgroundColor: '#fff', excludeComponents: ['dataZoom'] });
+
+            c.resize({ width: 'auto', height: 'auto' });
+            el.appendChild(img);
+            el.classList.add('has-snapshot');
+        });
+    }
+
+    function clearSnapshots() {
+        $$('.print-snap').forEach(img => img.remove());
+        $$('.has-snapshot').forEach(el => el.classList.remove('has-snapshot'));
+        resize();
+    }
+
+    async function printPage() {
+        snapshotCharts();
+        await Promise.all($$('.print-snap').map(img => img.decode().catch(() => {})));
+        print();
+    }
+
     function initPrint() {
         const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const p2 = n => String(n).padStart(2, '0');
@@ -373,17 +411,11 @@
             ].forEach(([n, id]) => { const v = val(id); if (v && !/^all/i.test(v)) parts.push(n + ': ' + v) });
             $('#phFilter').textContent = 'Filter: ' + parts.join(' · ');
         }
-        const redraw = () => {
-            resize();
-            setTimeout(resize, 150);
-            setTimeout(resize, 500)
-        };
         addEventListener('beforeprint', () => {
             fill();
-            redraw()
+            snapshotCharts();
         });
-        addEventListener('afterprint', redraw);
-        if (matchMedia) matchMedia('print').addEventListener ?.('change', redraw);
+        addEventListener('afterprint', clearSnapshots);
         fill();
     }
 
@@ -1006,7 +1038,7 @@
             stageMode = b.dataset.stage;
             charts.stageChart ?.setOption(stageOption(stageMode))
         }));
-        $('#printBtn').addEventListener('click', () => print());
+        $('#printBtn').addEventListener('click', printPage);
         $('#exportBtn').addEventListener('click', exportExcel);
         $('#workspaceExport').addEventListener('click', exportExcel);
         $('#newRecord').addEventListener('click', () => alert('Demo UI only. Connect this action to your create-record API/modal.'));

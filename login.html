@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="theme-color" content="#111a31"/>
+    <meta name="description" content="Sign in to the ST ERP production workspace."/>
+    <title>Sign in · ST ERP</title>
+    <link rel="icon" href="assets/images/favicon.png" type="image/png"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="login-page">
+    <main class="login-layout">
+        <section class="login-story" aria-label="About ST ERP">
+            <a class="login-brand" href="login.html" aria-label="ST ERP sign in">
+                <img src="assets/images/Logo-light.png" alt="ST ERP — Enterprise Resource Planning"/>
+            </a>
+
+            <div class="login-story-copy">
+                <span class="login-eyebrow"><span aria-hidden="true"></span> GARMENT OPERATIONS, CONNECTED</span>
+                <h1>Make every part <br/>of production <em>count.</em></h1>
+                <p>One clear view of your operations — from the first cut to the final shipment.</p>
+            </div>
+
+            <div class="login-visual" aria-hidden="true">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="visual-grid"></div>
+                <div class="visual-card">
+                    <div class="visual-card-heading"><span>Production overview</span><i></i></div>
+                    <div class="visual-metric"><strong>68.4%</strong><span>efficiency</span></div>
+                    <div class="visual-chart">
+                        <span style="--bar:35%"></span><span style="--bar:52%"></span>
+                        <span style="--bar:43%"></span><span style="--bar:70%"></span>
+                        <span style="--bar:58%"></span><span style="--bar:84%"></span>
+                        <span style="--bar:73%"></span><span style="--bar:96%"></span>
+                        <span style="--bar:78%"></span><span style="--bar:88%"></span>
+                        <span style="--bar:67%"></span><span style="--bar:100%"></span>
+                    </div>
+                    <div class="visual-card-footer"><span>Cutting</span><span>Sewing</span><span>Finishing</span></div>
+                </div>
+                <div class="visual-pill"><span aria-hidden="true"></span> Your factory, in sync</div>
+            </div>
+
+            <div class="login-story-footer">
+                <span>Built for better production.</span>
+                <span class="login-footer-mark">ST ERP <i aria-hidden="true">·</i> STIT BD</span>
+            </div>
+        </section>
+
+        <section class="login-panel" aria-labelledby="login-title">
+            <div class="login-form-wrap">
+                <div class="login-heading">
+                    <span class="login-kicker">YOUR WORKSPACE AWAITS</span>
+                    <h2 id="login-title">Welcome back</h2>
+                    <p>Sign in with your organization account to continue.</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <label for="username">Username</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i>
+                        <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required/>
+                    </div>
+
+                    <div class="login-password-label">
+                        <label for="password">Password</label>
+                    </div>
+                    <div class="login-input-wrap">
+                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required/>
+                        <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <p class="login-caps" id="capsHint" role="status" hidden>Caps Lock is on</p>
+                    <p class="login-demo-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Demo preview — account verification is not connected.</p>
+                    <button class="login-submit" id="loginSubmit" type="submit">
+                        <span>Continue to workspace</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="login-security-note">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>For account access, contact your system administrator.</span>
+                </div>
+                <p class="login-copyright">© 2026 ST ERP <span aria-hidden="true">·</span> Garments ERP Suite</p>
+            </div>
+        </section>
+    </main>
+    <script src="js/login.js" defer></script>
+</body>
+</html>

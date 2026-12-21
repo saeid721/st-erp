@@ -918,9 +918,14 @@
         watch.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
         watch.observe($('#cmdk'), { attributes: true, attributeFilter: ['hidden'] });
 
-        // logout had no action before: change 'login.html' to your login page
         $('#logoutBtn').addEventListener('click', () => {
-            if (confirm('Are you sure you want to logout?')) location.href = 'login.html';
+            if (!confirm('Are you sure you want to logout?')) return;
+            try {
+                sessionStorage.removeItem('st-erp-demo-session');
+            } catch (error) {
+                console.error('Unable to clear demo session:', error);
+            }
+            location.href = 'login.html';
         });
 
         // scroll down = hide, scroll up = show

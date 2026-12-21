@@ -4657,6 +4657,115 @@ body.cmdk-open { overflow: hidden; }
 /* fa-file-chart-column is Pro only: use the free chart icon */
 .main-nav .fa-file-chart-column::before { content: "\e0e3"; }
 
+
+/* ===== Date picker ===== */
+.flatpickr-calendar.st-cal {
+    width: 308px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(15, 26, 51, .2);
+    font-family: Inter, system-ui, sans-serif;
+}
+.st-cal::before, .st-cal::after { display: none; }
+
+/* month header */
+.st-cal .flatpickr-months { position: relative; align-items: center; }
+.st-cal .flatpickr-months .flatpickr-month { height: 36px; }
+.st-cal .flatpickr-current-month { left: 0; width: 100%; padding: 7px 0 0; font-size: 15px; }
+.st-cal .flatpickr-current-month span.cur-month,
+.st-cal .flatpickr-current-month input.cur-year { font-weight: 600; color: #1e293b; }
+.st-cal .flatpickr-current-month input.cur-year { color: var(--brand); font-weight: 800; }
+.st-cal .numInputWrapper span { display: none; }
+.st-cal .flatpickr-months .flatpickr-prev-month,
+.st-cal .flatpickr-months .flatpickr-next-month {
+    top: 0;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+.st-cal .flatpickr-months .flatpickr-prev-month:hover,
+.st-cal .flatpickr-months .flatpickr-next-month:hover { background: #f1f4f9; }
+
+/* grid */
+.st-cal .flatpickr-innerContainer,
+.st-cal .flatpickr-rContainer,
+.st-cal .flatpickr-weekdays,
+.st-cal .flatpickr-days,
+.st-cal .dayContainer { width: 100%; min-width: 100%; max-width: 100%; }
+.st-cal .flatpickr-weekdays { height: 34px; }
+.st-cal span.flatpickr-weekday {
+    color: #8a95a7;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.st-cal span.flatpickr-weekday:nth-child(7) { color: #e11d48; }
+.st-cal .flatpickr-day {
+    flex-basis: 14.2857%;
+    max-width: 14.2857%;
+    height: 38px;
+    line-height: 36px;
+    border-radius: 11px;
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 500;
+}
+.st-cal .flatpickr-day.is-fri { color: #e11d48; }
+.st-cal .flatpickr-day.prevMonthDay,
+.st-cal .flatpickr-day.nextMonthDay { color: #c5ccd8; }
+.st-cal .flatpickr-day.is-fri.prevMonthDay,
+.st-cal .flatpickr-day.is-fri.nextMonthDay { color: #f5aebc; }
+.st-cal .flatpickr-day:hover { background: #eef1fb; border-color: transparent; }
+.st-cal .flatpickr-day.today { border-color: var(--brand); }
+.st-cal .flatpickr-day.selected,
+.st-cal .flatpickr-day.selected:hover {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    border-color: transparent;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 8px 16px rgba(79, 70, 229, .35);
+}
+
+/* footer */
+.st-cal-foot {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+.st-cal-foot button {
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9px;
+    background: #eef0fe;
+    color: #4f46e5;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.st-cal-foot button:hover { filter: brightness(.96); }
+.st-cal-foot button[data-cal=clear] { margin-left: auto; background: none; color: #7b8799; }
+
+/* phone: open in the middle of the screen */
+@media (max-width: 575.98px) {
+    .flatpickr-calendar.st-cal.open {
+        position: fixed;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translate(-50%, -50%);
+        animation: none;
+        z-index: 3000;
+    }
+    .st-cal .flatpickr-day { height: 42px; line-height: 40px; }
+    .st-cal-foot button { height: 40px; }
+}
+
 /* ===== Sign-in screen ===== */
 .login-page {
     min-width: 320px;

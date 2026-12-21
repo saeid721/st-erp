@@ -31,10 +31,53 @@
 
     function resize() { Object.values(charts).forEach(c => c.resize()) }
 
+    /* live update of the hero date when From / To changes */
+    function onDateChange() {
+        const from = $('#dateFrom')._flatpickr?.selectedDates[0];
+        const to = $('#dateTo')._flatpickr?.selectedDates[0];
+        if (!from || !to) return;
+        if (from > to) {
+            $('#filterStatus').textContent = '"From" date is after "To" date. Please correct it.';
+            return;
+        }
+        updateHero();
+        $$('.range-pill').forEach(b => b.classList.remove('active'));
+        $('#filterStatus').textContent = 'Date range updated. Press Apply to keep this filter.';
+    }
+
     function initDates() {
         if (window.flatpickr) {
-            flatpickr('#dateFrom', { dateFormat: 'm/d/Y', defaultDate: '10/01/2026' });
-            flatpickr('#dateTo', { dateFormat: 'm/d/Y', defaultDate: '12/20/2026' })
+            const options = fallback => ({
+                dateFormat: 'm/d/Y',
+                defaultDate: fallback,
+                disableMobile: true,          // same design on phones
+                monthSelectorType: 'static',
+                locale: { firstDayOfWeek: 6 },  // week starts on Saturday
+                onChange: onDateChange,
+                onDayCreate: (dates, str, fp, day) => {
+                    if (day.dateObj.getDay() === 5) day.classList.add('is-fri');
+                },
+                onReady: (dates, str, fp) => {
+                    fp.calendarContainer.classList.add('st-cal');
+                    const foot = document.createElement('div');
+                    foot.className = 'st-cal-foot';
+                    foot.innerHTML = '<button type="button" data-cal="0">Today</button>' +
+                        '<button type="button" data-cal="1">Yesterday</button>' +
+                        '<button type="button" data-cal="clear">Clear</button>';
+                    foot.addEventListener('click', e => {
+                        const key = e.target.dataset.cal;
+                        if (!key) return;
+                        const date = new Date();
+                        if (key !== 'clear') date.setDate(date.getDate() - Number(key));
+                        // Clear = back to the default date
+                        fp.setDate(key === 'clear' ? fallback : date, true);
+                        fp.close();
+                    });
+                    fp.calendarContainer.appendChild(foot);
+                }
+            });
+            flatpickr('#dateFrom', options('10/01/2026'));
+            flatpickr('#dateTo', options('12/20/2026'));
         }
         ['factoryFilter', 'floorFilter', 'lineFilter', 'shiftFilter'].forEach(id => { const el = $('#' + id); if (el && window.TomSelect) new TomSelect(el, { create: false, allowEmptyOption: true, controlInput: null }) })
     }
@@ -530,7 +573,7 @@
         $('.welcome-strip .chip-row').innerHTML =
             chips.map(c => `<span class="chip">${c}</span>`).join('') +
             `<span class="chip chip-soft">vs ${short(prevFrom)} — ${short(prevTo)}</span>`;
-        $('#pageSub').textContent = `${full(from)} → ${full(to)} · ${days} ${days > 1 ? 'days' : 'day'} selected`;
+        $('#pageSub').textContent = `${full(from)} → ${full(to)} · ${days} ${days > 1 ? 'days' : 'day'} with data`;
     }
 
     /* ===== Filter state: keep, restore, clear ===== */

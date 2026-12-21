@@ -7,7 +7,7 @@
         sidebar = $('#sidebar'),
         backdrop = $('#sidebarBackdrop');
     const DATA = JSON.parse($('#chart-data').textContent);
-    const dashboardSections = $$('.content-wrap > section, .content-wrap > .filter-status, .content-wrap > .app-footer');
+    const dashboardSections = $$('.content-wrap > section:not(#moduleWorkspace), .content-wrap > .filter-status, .content-wrap > .app-footer');
     let charts = {},
         stageMode = 'bar';
     const grad = (a, b, vert) => new echarts.graphic.LinearGradient(0, 0, vert ? 0 : 1, vert ? 1 : 0, [{ offset: 0, color: a }, { offset: 1, color: b }]);
@@ -131,7 +131,7 @@
         const box = $('#cmdk'),
             input = $('#cmdkInput'),
             list = $('#cmdkList'),
-            pages = $$('.sub-link').map(a => ({ m: a.dataset.module, p: a.dataset.page }));
+            pages = $$('.sub-link').map(a => ({ m: a.dataset.module, p: a.dataset.page, href: a.getAttribute('href') }));
         let shown = [];
         const render = q => {
             q = q.trim().toLowerCase();
@@ -150,7 +150,7 @@
         input.addEventListener('input', () => render(input.value));
         input.addEventListener('keydown', e => {
             if (e.key === 'Enter' && shown[0]) {
-                openModule(shown[0].m, shown[0].p);
+                location.href = shown[0].href;
                 close()
             }
         });
@@ -158,7 +158,7 @@
             const b = e.target.closest('button');
             if (!b) return;
             const x = shown[b.dataset.i];
-            openModule(x.m, x.p);
+            location.href = x.href;
             close()
         });
         addEventListener('keydown', e => {
@@ -225,27 +225,88 @@
         fill();
     }
 
+    function updateHero() {
+        const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const p2 = n => String(n).padStart(2, '0');
+        const short = d => `${p2(d.getDate())}-${MON[d.getMonth()]}`;
+        const full = d => `${short(d)}-${d.getFullYear()}`;
+        const from = $('#dateFrom')._flatpickr?.selectedDates[0];
+        const to = $('#dateTo')._flatpickr?.selectedDates[0];
+        if (!from || !to || from > to) return;
+
+        const days = Math.round((to - from) / 864e5) + 1;
+        const prevTo = new Date(from);
+        prevTo.setDate(prevTo.getDate() - 1);
+        const prevFrom = new Date(prevTo);
+        prevFrom.setDate(prevFrom.getDate() - days + 1);
+
+        const pick = (id, all) => {
+            const e = $('#' + id);
+            const v = e?.tomselect ? e.tomselect.getValue() : e?.value;
+            return !v || /^all/i.test(v) ? all : v;
+        };
+        const chips = [
+            pick('factoryFilter', ''),
+            pick('floorFilter', 'All floors'),
+            pick('lineFilter', 'All lines'),
+            pick('shiftFilter', '')
+        ].filter(Boolean);
+
+        $('.welcome-strip h2').innerHTML = `<time>${full(from)}</time> <span>→</span> <time>${full(to)}</time>`;
+        $('.welcome-strip .chip-row').innerHTML =
+            chips.map(c => `<span class="chip">${c}</span>`).join('') +
+            `<span class="chip chip-soft">vs ${short(prevFrom)} — ${short(prevTo)}</span>`;
+        $('#pageSub').textContent = `${full(from)} → ${full(to)} · ${days} ${days > 1 ? 'days' : 'day'} selected`;
+    }
+
     function applyFilters() {
-        const values = ['factoryFilter', 'floorFilter', 'lineFilter', 'shiftFilter'].map(id => { const e = $('#' + id); return e ?.tomselect ? e.tomselect.getValue() : e ?.value });
-        $('#filterStatus').textContent = `Filters applied · ${values.join(' · ')} · ${$('#dateFrom').value} to ${$('#dateTo').value}. Demo values remain illustrative until API integration.`;
-        $$('.range-pill').forEach(b => b.classList.remove('active'))
+        const from = $('#dateFrom')._flatpickr?.selectedDates[0];
+        const to = $('#dateTo')._flatpickr?.selectedDates[0];
+        if (from && to && from > to) {
+            $('#filterStatus').textContent = '"From" date is after "To" date. Please correct it and press Apply.';
+            return;
+        }
+        updateHero();
+        $('#filterStatus').textContent = 'Filters applied. KPI values are demo data until API integration.';
+        $$('.range-pill').forEach(b => b.classList.remove('active'));
     }
 
     function clearFilters() {
-        ['factoryFilter', 'floorFilter', 'lineFilter', 'shiftFilter'].forEach(id => {
+        const defaults = {
+            factoryFilter: 'All Factories',
+            floorFilter: 'All floors',
+            lineFilter: 'All lines',
+            shiftFilter: 'All shifts'
+        };
+        Object.entries(defaults).forEach(([id, value]) => {
             const e = $('#' + id);
-            if (e ?.tomselect) e.tomselect.clear();
-            else if (e) e.selectedIndex = 0
+            if (e?.tomselect) e.tomselect.setValue(value);
+            else if (e) e.value = value;
         });
         $('#dateFrom')._flatpickr ?.setDate('10/01/2026');
         $('#dateTo')._flatpickr ?.setDate('12/20/2026');
         $('#filterStatus').textContent = 'Showing production data for all factories, floors and lines.';
-        $$('.range-pill').forEach(b => b.classList.toggle('active', b.dataset.range === 'Today'))
+        $$('.range-pill').forEach(b => b.classList.remove('active'));
+        updateHero();
     }
 
     function closeMobile() {
         sidebar.classList.remove('mobile-open');
-        backdrop.classList.remove('show')
+        backdrop.classList.remove('show');
+        body.classList.remove('menu-open')
+    }
+
+    function markCurrentPage() {
+        const file = location.pathname.split('/').pop();
+        const link = $$('.sub-link').find(a => a.getAttribute('href').split('/').pop() === file);
+        if (!link) return;
+        const section = link.closest('.nav-module');
+        $$('.module-link').forEach(a => a.classList.remove('active'));
+        section.classList.add('open');
+        $('.module-toggle', section).setAttribute('aria-expanded', 'true');
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+        link.scrollIntoView({ block: 'center' })
     }
 
     function openModule(module, page) {
@@ -263,7 +324,7 @@
     }
 
     function showDashboard() {
-        $('#pageSub').textContent = '01-Oct-2026 → 20-Dec-2026 · 39 days with data';
+        updateHero();
         $('#moduleWorkspace').classList.add('d-none');
         dashboardSections.forEach(e => e.classList.remove('d-none'));
         $('#pageTitle').textContent = 'Production Command Center';
@@ -291,8 +352,9 @@
         menuBtn.setAttribute('aria-expanded', String(!body.classList.contains('sidebar-hidden')));
         menuBtn.addEventListener('click', () => {
             if (innerWidth < 992) {
-                sidebar.classList.toggle('mobile-open');
-                backdrop.classList.toggle('show')
+                const isOpen = sidebar.classList.toggle('mobile-open');
+                backdrop.classList.toggle('show', isOpen);
+                body.classList.toggle('menu-open', isOpen)
             } else {
                 const hidden = body.classList.toggle('sidebar-hidden');
                 menuBtn.setAttribute('aria-expanded', String(!hidden));
@@ -307,41 +369,74 @@
             setTimeout(resize, 280)
         });
         $$('.module-toggle').forEach(btn => btn.addEventListener('click', () => {
-            const section = btn.closest('.nav-module'),
-                was = section.classList.contains('open');
+            const section = btn.closest('.nav-module');
+            const collapsed = body.classList.contains('sidebar-collapsed');
+            if (collapsed) body.classList.remove('sidebar-collapsed');
+            const was = !collapsed && section.classList.contains('open');
+            // Keep only one module submenu expanded at a time.
             $$('.nav-module').forEach(m => {
                 m.classList.remove('open');
-                $('.module-toggle', m).setAttribute('aria-expanded', 'false')
+                $('.module-toggle', m).setAttribute('aria-expanded', 'false');
             });
             if (!was) {
                 section.classList.add('open');
-                btn.setAttribute('aria-expanded', 'true')
+                btn.setAttribute('aria-expanded', 'true');
             }
-            $$('.nav-link').forEach(a => a.classList.remove('active'));
-            btn.classList.add('active');
-            if (!was) openModule(btn.dataset.module, btn.dataset.module)
+            $$('.module-toggle').forEach(a => a.classList.toggle('active', a === btn && !was));
         }));
         $$('.module-link').forEach(a => a.addEventListener('click', e => {
-            e.preventDefault();
-            openModule(a.dataset.module, a.dataset.module)
-        }));
-        $$('.sub-link').forEach(a => a.addEventListener('click', e => {
-            e.preventDefault();
-            openModule(a.dataset.module, a.dataset.page)
+            if (a.dataset.module === 'Dashboard') {
+                e.preventDefault();
+                showDashboard();
+                $$('.nav-module').forEach(m => {
+                    m.classList.remove('open');
+                    $('.module-toggle', m).setAttribute('aria-expanded', 'false');
+                    $('.module-toggle', m).classList.remove('active');
+                });
+                if (innerWidth < 992) closeMobile();
+            }
         }));
         $('#backDashboard').addEventListener('click', showDashboard);
         $('#applyFilters').addEventListener('click', applyFilters);
         $('#clearFilters').addEventListener('click', clearFilters);
         $$('.range-pill').forEach(b => b.addEventListener('click', () => {
-            $$('.range-pill').forEach(x => x.classList.remove('active'));
+            const now = new Date();
+            const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+            const day = (n = 0) => new Date(y, m, d - n);
+            const ranges = {
+                'Today': [day(), day()],
+                'Yesterday': [day(1), day(1)],
+                '7D': [day(6), day()],
+                '30D': [day(29), day()],
+                'MTD': [new Date(y, m, 1), day()],
+                'Last month': [new Date(y, m - 1, 1), new Date(y, m, 0)]
+            };
+            const [from, to] = ranges[b.dataset.range];
+            $('#dateFrom')._flatpickr?.setDate(from, true);
+            $('#dateTo')._flatpickr?.setDate(to, true);
+            applyFilters();
             b.classList.add('active');
-            $('#filterStatus').textContent = `Quick range selected: ${b.dataset.range}. Press Apply to refresh the selected view.`
         }));
-        $$('[data-theme-choice]').forEach(b => b.addEventListener('click', () => {
-            body.dataset.theme = b.dataset.themeChoice;
+        const sideThemes = $('.theme-picker').cloneNode(true);
+        sideThemes.classList.add('side-themes');
+        sidebar.appendChild(sideThemes);
+        const setTheme = name => {
+            body.dataset.theme = name;
             initSparklines();
-            $$('[data-theme-choice]').forEach(x => x.classList.toggle('active', x === b))
+            $$('[data-theme-choice]').forEach(x => {
+                const on = x.dataset.themeChoice === name;
+                x.classList.toggle('active', on);
+                x.setAttribute('aria-pressed', String(on))
+            })
+        };
+        $$('[data-theme-choice]').forEach(b => b.addEventListener('click', () => {
+            setTheme(b.dataset.themeChoice);
+            try { localStorage.setItem('st-theme', b.dataset.themeChoice) } catch (e) {}
         }));
+        let savedTheme;
+        try { savedTheme = localStorage.getItem('st-theme') } catch (e) {}
+        const known = $(`[data-theme-choice="${savedTheme}"]`);
+        setTheme(known ? savedTheme : 'indigo');
         $$('.mini-tabs button').forEach(b => b.addEventListener('click', () => {
             $$('.mini-tabs button').forEach(x => x.classList.toggle('active', x === b));
             stageMode = b.dataset.stage;
@@ -362,6 +457,9 @@
         initSparklines();
         initCharts();
         bind();
+        showDashboard();
+        markCurrentPage();
+        addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile() });
         initExtras();
         initPrint();
         addEventListener('load', () => setTimeout(resize, 150));

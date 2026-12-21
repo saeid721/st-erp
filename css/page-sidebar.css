@@ -1,4 +1,7 @@
-/* Static sidebar layout for standalone module pages. */
+/* Shared dashboard shell for all standalone ERP module pages. */
+.module-page-wrap{margin-left:0!important;padding-top:clamp(18px,4vw,42px)!important}
+.module-page-wrap .module-page-card{max-width:1100px}
+@media(max-width:991.98px){.module-page-wrap{margin-left:0!important;padding-top:18px!important}}
 .page-menu-toggle {
   display: none;
   position: fixed;
@@ -20,4 +23,39 @@
 @media print {
   .sidebar, .sidebar-backdrop, .page-menu-toggle { display: none !important; }
   .module-page-wrap { margin: 0 !important; padding-top: 0 !important; }
+}
+
+
+/* ===== Inner pages: header buttons (no Bootstrap here) ===== */
+.topbar .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter .18s, transform .18s;
+}
+.topbar .btn:hover { transform: translateY(-1px); }
+.topbar .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.topbar .search-btn { height: 36px; cursor: pointer; font-family: inherit; }
+.d-none { display: none !important; }
+@media (min-width: 992px) {
+  .d-lg-none { display: none !important; }
+  .d-lg-inline-flex { display: inline-flex !important; }
+}
+
+/* ===== Inner pages: content card ===== */
+body .module-page-card { border-radius: 18px; }
+@media (max-width: 575.98px) {
+  body .module-page-wrap { padding: 12px 10px 90px !important; }
+  body .module-page-card { padding: 18px 16px; }
+  body .module-page-top { margin-bottom: 22px; }
+  body .module-page-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  body .module-page-actions a { justify-content: center; min-height: 44px; }
 }

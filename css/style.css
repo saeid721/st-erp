@@ -3483,21 +3483,21 @@ body[data-theme=violet]  .hero-card { --hero-rgb: 109, 40, 217; }
     box-shadow: none !important;
 }
 
-/* laptop */
+/* laptop: same circle size as desktop */
 @media screen and (max-width: 1399.98px) {
-    .hero-card { --d: 480px; --band-w: 24px; }
+    .hero-card { --d: 300px; --band-w: 28px; }
 }
 
 /* tablet */
 @media screen and (max-width: 991.98px) {
-    .hero-card { --d: 380px; --band-w: 20px; }
+    .hero-card { --d: 260px; --band-w: 22px; }
 }
 
 /* mobile */
 @media screen and (max-width: 767.98px) {
     .hero-card {
-        --d: 280px;
-        --cy: 80px;
+        --d: 190px;
+        --cy: 70px;
         --band-w: 14px;
     }
 }
@@ -4652,6 +4652,10 @@ body.cmdk-open { overflow: hidden; }
     #floorChart { height: 172px; }
     #buyerChart { height: 200px; }
 }
+
+
+/* fa-file-chart-column is Pro only: use the free chart icon */
+.main-nav .fa-file-chart-column::before { content: "\e0e3"; }
 
 /* ===== Sign-in screen ===== */
 .login-page {

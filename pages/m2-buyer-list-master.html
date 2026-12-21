@@ -31,10 +31,10 @@
 <div class="sidebar-scroll">
 <div class="nav-section-label">WORKSPACE</div>
 <nav aria-label="Main navigation" class="main-nav"><a class="nav-link module-link active" data-icon="fa-gauge-high" data-module="Dashboard" href="../index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
-<a class="nav-link module-link" data-icon="fa-clock" data-module="Hourly Dashboard" href="#"><i class="fa-solid fa-clock"></i><span>Hourly Dashboard</span></a>
+<a class="nav-link module-link" data-icon="fa-clock" data-module="Hourly Dashboard" href="../pages/hourly-dashboard.html"><i class="fa-solid fa-clock"></i><span>Hourly Dashboard</span></a>
 <a class="nav-link module-link" data-icon="fa-tv" data-module="TV Dashboard" href="../index.html"><i class="fa-solid fa-tv"></i><span>TV Dashboard</span></a>
-<a class="nav-link module-link" data-icon="fa-circle-check" data-module="Approval Center" href="#"><i class="fa-solid fa-circle-check"></i><span>Approval Center</span></a>
-<a class="nav-link module-link" data-icon="fa-calendar-days" data-module="Production Planning" href="#"><i class="fa-solid fa-calendar-days"></i><span>Production Planning</span></a>
+<a class="nav-link module-link" data-icon="fa-circle-check" data-module="Approval Center" href="../pages/approval-center.html"><i class="fa-solid fa-circle-check"></i><span>Approval Center</span></a>
+<a class="nav-link module-link" data-icon="fa-calendar-days" data-module="Production Planning" href="../pages/production-planning.html"><i class="fa-solid fa-calendar-days"></i><span>Production Planning</span></a>
 <section class="nav-module" data-nav-module="Planning">
 <button aria-expanded="false" class="nav-link module-toggle" data-module="Planning" type="button">
 <i class="fa-solid fa-calendar-days"></i><span>Planning</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
@@ -375,8 +375,48 @@
 <div class="user-meta"><strong>System Administrator</strong><small>Administrator</small></div><button class="icon-btn sidebar-collapse d-none d-lg-inline-flex" id="sidebarCollapse" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button></div>
 </aside>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-<button class="page-menu-toggle" id="pageMenuToggle" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
 
+<main class="main-area">
+<header class="topbar">
+<div class="topbar-left">
+<button aria-label="Toggle sidebar" class="icon-btn menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+<a class="mobile-brand" href="../index.html" aria-label="ST ERP home">
+    <img src="../assets/images/favicon.png" alt="" width="26" height="26"/>
+</a>
+<div class="page-badge"><i class="fa-solid fa-table-columns"></i></div>
+<div class="topbar-title">
+<h1 id="pageTitle">M2 · Buyer List (Master)</h1>
+<small id="pageSub">ST ERP · M2 · Buyer List (Master)</small>
+</div>
+</div>
+<div class="topbar-actions">
+<div aria-label="Choose dashboard theme" class="theme-picker" role="group">
+<button type="button" class="theme-dot active" data-theme-choice="indigo" title="Dark" aria-label="Dark"></button>
+<button type="button" class="theme-dot" data-theme-choice="blue" title="Blue" aria-label="Blue"></button>
+<button type="button" class="theme-dot" data-theme-choice="navy" title="Navy" aria-label="Navy"></button>
+<button type="button" class="theme-dot" data-theme-choice="emerald" title="Green" aria-label="Green"></button>
+<button type="button" class="theme-dot" data-theme-choice="teal" title="Teal" aria-label="Teal"></button>
+<button type="button" class="theme-dot" data-theme-choice="rose" title="Maroon" aria-label="Maroon"></button>
+<button type="button" class="theme-dot" data-theme-choice="violet" title="Violet" aria-label="Violet"></button>
+</div>
+<button class="search-btn" id="searchBtn" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+
+<button class="icon-btn fs-btn" id="fullscreenBtn" type="button" title="Enter full screen" aria-label="Enter full screen" aria-pressed="false">
+    <i class="fa-solid fa-expand"></i>
+</button>
+
+<div class="user-chip" title="System Administrator">
+    <span class="user-avatar">
+        SY
+        <img src="../assets/images/Shaokat-Hossain.jpg" alt="System Administrator" width="36" height="36" loading="eager" onerror="this.remove()"/>
+    </span>
+    <span class="user-text"><b>System Administrator</b><small>Admin</small></span>
+</div>
+<button class="btn btn-outline-light btn-sm action-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket me-1"></i><span>Logout</span></button>
+<button class="btn btn-light btn-sm action-btn" id="printBtn"><i class="fa-solid fa-print me-1"></i><span>Print</span></button>
+<button class="btn btn-success btn-sm action-btn" id="exportBtn"><i class="fa-solid fa-file-excel me-1"></i><span>Export Excel</span></button>
+</div>
+</header>
 <main class="module-page-wrap">
 <section class="module-page-card">
 <div class="module-page-top">
@@ -390,6 +430,9 @@
 <div class="module-page-note"><i class="fa-solid fa-circle-info"></i> Page created and linked. No dashboard data or other module data is connected to this page.</div>
 </section>
 </main>
+<footer class="app-footer"><span>© 2026 ST ERP · Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
+</main>
 <script src="../js/page-sidebar.js" defer></script>
+<script src="../js/page-shell.js" defer></script>
 </body>
 </html>

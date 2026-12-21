@@ -1,9 +1,7 @@
 (() => {
   'use strict';
-
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebarBackdrop');
-  const menuButton = document.getElementById('pageMenuToggle');
   if (!sidebar || !backdrop) return;
 
   const closeMenu = () => {
@@ -11,19 +9,8 @@
     backdrop.classList.remove('show');
     document.body.classList.remove('menu-open');
   };
-
-  const openMenu = () => {
-    sidebar.classList.add('mobile-open');
-    backdrop.classList.add('show');
-    document.body.classList.add('menu-open');
-  };
-
-  menuButton?.addEventListener('click', () => {
-    sidebar.classList.contains('mobile-open') ? closeMenu() : openMenu();
-  });
   backdrop.addEventListener('click', closeMenu);
   sidebar.querySelector('.sidebar-close')?.addEventListener('click', closeMenu);
-
   sidebar.querySelectorAll('.module-toggle').forEach(toggle => {
     toggle.addEventListener('click', () => {
       const section = toggle.closest('.nav-module');
@@ -38,28 +25,25 @@
       }
     });
   });
-
-  sidebar.querySelectorAll('.sub-link').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+  sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
   const currentFile = window.location.pathname.split('/').pop();
-  const currentLink = [...sidebar.querySelectorAll('.sub-link')]
-    .find(link => link.getAttribute('href')?.split('/').pop() === currentFile);
-  if (currentLink) {
-    const section = currentLink.closest('.nav-module');
-    section?.classList.add('open');
-    section?.querySelector('.module-toggle')?.setAttribute('aria-expanded', 'true');
-    currentLink.classList.add('active');
-    currentLink.setAttribute('aria-current', 'page');
-    currentLink.scrollIntoView({ block: 'center', inline: 'nearest' });
-  }
-
+  sidebar.querySelectorAll('.module-link, .sub-link').forEach(link => {
+    const target = (link.getAttribute('href') || '').split('/').pop();
+    if (target && target === currentFile) {
+      sidebar.querySelectorAll('.module-link, .sub-link').forEach(item => item.classList.remove('active'));
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+      const section = link.closest('.nav-module');
+      if (section) {
+        section.classList.add('open');
+        section.querySelector('.module-toggle')?.setAttribute('aria-expanded', 'true');
+      }
+      link.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+  });
   sidebar.querySelector('.sidebar-collapse')?.addEventListener('click', () => {
     document.body.classList.toggle('sidebar-collapsed');
   });
-
-  window.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
+  window.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 })();

@@ -972,7 +972,7 @@ body {
 .app-footer {
     display: flex;
     justify-content: space-between;
-    color: #a0a9b8;
+    color: #777;
     font-size: calc(var(--font-scale) * 12px);
     padding: 14px 2px 0
 }

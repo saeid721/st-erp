@@ -802,9 +802,14 @@
     <button type="button" data-nav="login"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
     <button type="button" data-nav="menu" aria-expanded="false"><i class="fa-solid fa-bars-staggered"></i><span>Menu</span></button>
 </nav>
-<div class="cmdk" hidden="" id="cmdk">
-<div class="cmdk-box"><input autocomplete="off" id="cmdkInput" placeholder="Search any page…  (Esc to close)"/>
-<div class="cmdk-list" id="cmdkList"></div>
+<div class="cmdk" hidden id="cmdk">
+<div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Search pages">
+<div class="cmdk-head">
+<input id="cmdkInput" autocomplete="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="cmdkList" placeholder="Jump to… (type a screen or report name)"/>
+<button type="button" class="cmdk-close" id="cmdkClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div class="cmdk-list" id="cmdkList" role="listbox"></div>
+<div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
 </div>
 </div>
 <script id="chart-data" type="application/json">

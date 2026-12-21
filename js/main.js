@@ -282,53 +282,125 @@
             else el.value = p.name;
             applyFilters()
         });
-        makeChart('floorChart', { tooltip: { trigger: 'axis' }, legend: { top: 0, textStyle: { fontSize: 8 } }, grid: { left: 35, right: 10, top: 30, bottom: 24 }, xAxis: { type: 'category', data: ['1st Floor', '2nd Floor', '3rd Floor'], ...axis }, yAxis: { type: 'value', max: 100, ...axis }, series: [{ name: 'Efficiency %', type: 'bar', barWidth: 20, data: DATA.floorEfficiency, label: { show: true, position: 'top', fontSize: 9, fontWeight: 700, formatter: '{c}%' }, itemStyle: { color: grad('#7fe0d2', '#0fa293', true), borderRadius: [5, 5, 0, 0] } }, { name: 'Achievement %', type: 'bar', barWidth: 20, data: DATA.floorAchievement, label: { show: true, position: 'top', fontSize: 9, fontWeight: 700, formatter: '{c}%' }, itemStyle: { color: grad('#f9c57a', '#ec9416', true), borderRadius: [5, 5, 0, 0] } }] });
-        makeChart('buyerChart', { color: ['#3b78e7', '#19a99a', '#8b5cf6', '#f59e0b', '#ef4444', '#14b8a6', '#22a35f', '#b4701a', '#94a3b8'], tooltip: { trigger: 'item', formatter: '{b}: {d}%' }, legend: { orient: 'vertical', right: 0, top: 'middle', textStyle: { fontSize: 8, color: '#788397' }, itemWidth: 7, itemHeight: 7 }, graphic: [{ type: 'text', left: '28%', top: '47%', style: { text: '1.1M', fontSize: 16, fontWeight: 800, fill: '#253149' } }, { type: 'text', left: '31%', top: '59%', style: { text: 'PCS', fontSize: 8, fill: '#98a2b3' } }], series: [{ type: 'pie', radius: ['48%', '72%'], center: ['34%', '53%'], label: { show: false }, itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 }, data: DATA.buyers.map(([name, value]) => ({ name, value })) }] });
+        makeChart('floorChart', { tooltip: { trigger: 'axis' }, grid: { left: 35, right: 10, top: 22, bottom: 24 }, xAxis: { type: 'category', data: ['1st Floor', '2nd Floor', '3rd Floor'], ...axis }, yAxis: { type: 'value', max: 100, ...axis }, series: [{ name: 'Efficiency %', type: 'bar', barWidth: 20, data: DATA.floorEfficiency, label: { show: true, position: 'top', fontSize: 9, fontWeight: 700, formatter: '{c}%' }, itemStyle: { color: grad('#7fe0d2', '#0fa293', true), borderRadius: [5, 5, 0, 0] } }, { name: 'Achievement %', type: 'bar', barWidth: 20, data: DATA.floorAchievement, label: { show: true, position: 'top', fontSize: 9, fontWeight: 700, formatter: '{c}%' }, itemStyle: { color: grad('#f9c57a', '#ec9416', true), borderRadius: [5, 5, 0, 0] } }] });
+                makeChart('buyerChart', {
+            baseOption: {
+                color: ['#3b78e7', '#19a99a', '#8b5cf6', '#f59e0b', '#ef4444', '#14b8a6', '#22a35f', '#b4701a', '#94a3b8'],
+                tooltip: { trigger: 'item', confine: true, formatter: '{b}: {d}%' },
+                title: { text: '1.1M', subtext: 'PCS', textAlign: 'center', itemGap: 2, textStyle: { fontSize: 17, fontWeight: 800, color: '#253149' }, subtextStyle: { fontSize: 9, color: '#98a2b3' } },
+                legend: { textStyle: { fontSize: 10, color: '#64748b' }, itemWidth: 8, itemHeight: 8 },
+                series: [{ type: 'pie', label: { show: false }, itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 }, data: DATA.buyers.map(([name, value]) => ({ name, value })) }]
+            },
+            media: [
+                {   // narrow card: list below the donut
+                    query: { maxWidth: 420 },
+                    option: {
+                        title: { left: '50%', top: '29%' },
+                        legend: { orient: 'horizontal', left: 'center', right: 'auto', top: 'auto', bottom: 0, itemGap: 8 },
+                        series: [{ center: ['50%', '36%'], radius: ['40%', '60%'] }]
+                    }
+                },
+                {   // wide card: list on the right
+                    option: {
+                        title: { left: '32%', top: '41%' },
+                        legend: { orient: 'vertical', left: 'auto', right: 4, top: 'middle', bottom: 'auto', itemGap: 9 },
+                        series: [{ center: ['32%', '50%'], radius: ['52%', '78%'] }]
+                    }
+                }
+            ]
+        });
         initHeatmap();
         makeChart('hourlyChart', { tooltip: { trigger: 'axis' }, grid: { left: 30, right: 10, top: 10, bottom: 25 }, xAxis: { type: 'category', data: ['8', '9', '10', '11', '12', '1', '2', '3', '4', '5', '6', '7'], ...axis }, yAxis: { type: 'value', ...axis }, series: [{ type: 'line', data: DATA.hourly, smooth: true, symbol: 'circle', symbolSize: 4, lineStyle: { color: '#8158d8', width: 2 }, itemStyle: { color: '#8158d8' }, areaStyle: { color: 'rgba(129,88,216,.08)' } }] });
     }
 
     function initExtras() {
-        const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        const box = $('#cmdk'),
-            input = $('#cmdkInput'),
-            list = $('#cmdkList'),
-            pages = $$('.sub-link').map(a => ({ m: a.dataset.module, p: a.dataset.page, href: a.getAttribute('href') }));
-        let shown = [];
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const box = $('#cmdk'), input = $('#cmdkInput'), list = $('#cmdkList');
+        const pages = $$('.main-nav .module-link, .main-nav .sub-link').map(a => ({
+            name: a.dataset.page || a.dataset.module,
+            group: a.closest('.nav-module')?.dataset.navModule || '',
+            icon: a.querySelector('i').className,
+            href: a.getAttribute('href')
+        }));
+        let shown = [], active = 0, lastFocus = null;
+
+        const setActive = (i, scroll = true) => {
+            const items = $$('button', list);
+            if (!items.length) return input.removeAttribute('aria-activedescendant');
+            active = (i + items.length) % items.length;
+            items.forEach((b, n) => {
+                b.classList.toggle('is-active', n === active);
+                b.setAttribute('aria-selected', String(n === active));
+            });
+            input.setAttribute('aria-activedescendant', items[active].id);
+            if (scroll) items[active].scrollIntoView({ block: 'nearest' });
+        };
+
         const render = q => {
             q = q.trim().toLowerCase();
-            shown = pages.filter(x => (x.p + ' ' + x.m).toLowerCase().includes(q)).slice(0, 40);
-            list.innerHTML = shown.length ? shown.map((x, i) => `<button type="button" data-i="${i}"><b>${esc(x.p)}</b><small>${esc(x.m)}</small></button>`).join('') : '<p class="px-3 py-3 text-muted mb-0">No matching page</p>'
+            const words = q.split(/\s+/);
+            shown = pages.filter(x => words.every(w => (x.name + ' ' + x.group).toLowerCase().includes(w)));
+            if (q) shown.sort((a, b) => b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q));
+            list.innerHTML = shown.length
+                ? shown.map((x, i) => `<button type="button" role="option" tabindex="-1" id="cmdk-${i}" data-i="${i}"><i class="${x.icon}" aria-hidden="true"></i><span>${esc(x.name)}</span><small>${esc(x.group)}</small></button>`).join('')
+                : '<p class="cmdk-empty">No matching page. Try another name.</p>';
+            list.scrollTop = 0;
+            setActive(0, false);
+        };
+
+        const fit = () => {
+            if (window.visualViewport) box.style.setProperty('--vvh', visualViewport.height + 'px');
         };
         const open = () => {
-                box.hidden = false;
-                input.value = '';
-                render('');
-                input.focus()
-            },
-            close = () => { box.hidden = true };
+            if (!box.hidden) return;
+            lastFocus = document.activeElement;
+            box.hidden = false;
+            body.classList.add('cmdk-open');
+            input.value = '';
+            fit();
+            render('');
+            input.focus();
+        };
+        const close = () => {
+            if (box.hidden) return;
+            box.hidden = true;
+            body.classList.remove('cmdk-open');
+            lastFocus?.focus({ preventScroll: true });
+        };
+        const go = i => {
+            const x = shown[i];
+            if (!x) return;
+            close();
+            if (x.name === 'Dashboard' && !x.group) showDashboard();
+            else if (x.href === '#') openModule(x.name, x.name);
+            else location.href = x.href;
+        };
+
+        window.visualViewport?.addEventListener('resize', fit);
         $('#searchBtn').addEventListener('click', open);
-        box.addEventListener('click', e => { if (e.target === box) close() });
+        $('#cmdkClose').addEventListener('click', close);
+        box.addEventListener('click', e => { if (e.target === box) close(); });
         input.addEventListener('input', () => render(input.value));
         input.addEventListener('keydown', e => {
-            if (e.key === 'Enter' && shown[0]) {
-                location.href = shown[0].href;
-                close()
-            }
+            if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+            else if (e.key === 'Enter') { e.preventDefault(); go(active); }
+            else if (e.key === 'Tab') e.preventDefault();
+        });
+        list.addEventListener('mousemove', e => {
+            const b = e.target.closest('button');
+            if (b && +b.dataset.i !== active) setActive(+b.dataset.i, false);
         });
         list.addEventListener('click', e => {
             const b = e.target.closest('button');
-            if (!b) return;
-            const x = shown[b.dataset.i];
-            location.href = x.href;
-            close()
+            if (b) go(+b.dataset.i);
         });
         addEventListener('keydown', e => {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
-                open()
+                open();
             }
-            if (e.key === 'Escape') close()
+            if (e.key === 'Escape') close();
         });
         $$('[data-step]').forEach(b => b.addEventListener('click', () => {
             const fp = $('#' + b.dataset.target)._flatpickr;

@@ -399,7 +399,18 @@
 <button type="button" class="theme-dot" data-theme-choice="violet" title="Violet" aria-label="Violet"></button>
 </div>
 <button class="search-btn" id="searchBtn" type="button"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
-<div class="user-chip"><span class="user-avatar">SY</span><span class="user-text"><b>System Administrator</b><small>Admin</small></span></div>
+
+<button class="icon-btn fs-btn" id="fullscreenBtn" type="button" title="Enter full screen" aria-label="Enter full screen" aria-pressed="false">
+    <i class="fa-solid fa-expand"></i>
+</button>
+
+<div class="user-chip" title="System Administrator">
+    <span class="user-avatar">
+        SY
+        <img src="assets/images/Shaokat-Hossain.jpg" alt="System Administrator" width="36" height="36" loading="eager" onerror="this.remove()"/>
+    </span>
+    <span class="user-text"><b>System Administrator</b><small>Admin</small></span>
+</div>
 <button class="btn btn-outline-light btn-sm action-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket me-1"></i><span>Logout</span></button>
 <button class="btn btn-light btn-sm action-btn" id="printBtn"><i class="fa-solid fa-print me-1"></i><span>Print</span></button>
 <button class="btn btn-success btn-sm action-btn" id="exportBtn"><i class="fa-solid fa-file-excel me-1"></i><span>Export Excel</span></button>
@@ -417,7 +428,7 @@
 </div>
 <div class="welcome-right">
 <div class="clock-box"><span id="liveClock">16:22</span></div>
-<label class="auto-refresh"><input id="autoRefresh" type="checkbox"/> Auto-refresh 5 min</label>
+<label class="auto-refresh"><input id="autoRefresh" type="checkbox"/> Auto-refresh 2 min</label>
 </div>
 </section>
 <section class="filter-card">
@@ -703,7 +714,7 @@
 </div>
 </article>
 </section>
-<footer class="app-footer"><span>© 2026 ST ERP · Garments ERP Suite</span><span>Develop by STIT BD</span></footer>
+<footer class="app-footer"><span>© 2026 ST ERP · Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 <section class="module-workspace d-none" id="moduleWorkspace">
 <div class="workspace-breadcrumb">Workspace <i class="fa-solid fa-chevron-right"></i> <span id="workspaceModule">Module</span></div>
 <div class="workspace-head">

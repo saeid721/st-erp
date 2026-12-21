@@ -1619,7 +1619,7 @@ body {
 .topbar-title small {
     display: block;
     font-size: calc(var(--font-scale) * 10px);
-    color: #9fb0cf;
+    color: #ddd;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis
@@ -3642,4 +3642,437 @@ body[data-theme=violet]  .hero-card { --hero-rgb: 109, 40, 217; }
     .pipeline-step strong { font-size: 22px; }
     .flow-gap b { font-size: 14px; }
     .flow-gap small { font-size: 10px; }
+}
+
+
+/* ===== Header profile photo (all screens) ===== */
+.topbar .user-chip {
+    display: flex;                 /* stays visible on mobile too */
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 3px;
+    border-radius: 999px;
+}
+
+.topbar .user-chip .user-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .85);
+    background: #2c3b5d;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+}
+
+.topbar .user-chip .user-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    display: block;
+}
+
+/* online dot */
+.topbar .user-chip .user-avatar::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid var(--chrome-bg);
+}
+
+/* tablet */
+@media screen and (max-width: 991.98px) {
+    .topbar .user-chip .user-avatar {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+}
+
+/* mobile: photo only, name hidden */
+@media screen and (max-width: 767.98px) {
+    .topbar .user-chip {
+        padding: 0;
+    }
+    .topbar .user-chip .user-avatar {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+    .topbar .user-chip .user-avatar::after {
+        width: 9px;
+        height: 9px;
+    }
+}
+
+/* small phones */
+@media screen and (max-width: 390px) {
+    .topbar .user-chip .user-avatar {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+    }
+}
+
+
+/* ===== Header full screen button ===== */
+.topbar .fs-btn {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .18s;
+}
+.topbar .fs-btn:hover {
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    transform: translateY(-1px);
+}
+.topbar .fs-btn:active { transform: scale(.94); }
+.topbar .fs-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* active state while in full screen */
+body.is-fullscreen .topbar .fs-btn {
+    background: rgba(255, 255, 255, .2);
+    border-color: #facc15;
+    color: #facc15;
+}
+
+/* browser has no fullscreen support: stay hidden */
+.topbar .fs-btn[hidden] { display: none !important; }
+
+/* hint toast */
+.fs-toast {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    z-index: 3000;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100vw - 24px);
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(12, 17, 36, .94);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -12px);
+    transition: opacity .25s, transform .25s;
+}
+.fs-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+.fs-toast i { color: #facc15; }
+.fs-toast kbd {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    font-size: 11px;
+}
+
+/* tablet */
+@media screen and (max-width: 991.98px) {
+    .topbar .fs-btn { width: 34px; height: 34px; }
+}
+
+/* mobile */
+@media screen and (max-width: 767.98px) {
+    .topbar .fs-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+    .fs-toast { top: 66px; font-size: 11px; padding: 8px 14px; }
+}
+
+/* small phones: keep header on one line (delete this block if you want Print visible) */
+@media screen and (max-width: 420px) {
+    .topbar #printBtn { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .topbar .fs-btn,
+    .fs-toast { transition: none; }
+}
+
+@media print {
+    .fs-toast { display: none !important; }
+}
+
+/* ===== Sidebar icons: professional colour tiles ===== */
+
+/* 1) one accent colour per module group */
+.main-nav .nav-module[data-nav-module="Planning"]              { --dot: #818cf8; }
+.main-nav .nav-module[data-nav-module="Cutting"]               { --dot: #f472b6; }
+.main-nav .nav-module[data-nav-module="Merchandising"]         { --dot: #a78bfa; }
+.main-nav .nav-module[data-nav-module="Sample & Setup"]        { --dot: #2dd4bf; }
+.main-nav .nav-module[data-nav-module="Material Procurement"]  { --dot: #fbbf24; }
+.main-nav .nav-module[data-nav-module="Audit"]                 { --dot: #f87171; }
+.main-nav .nav-module[data-nav-module="Management & MIS"]      { --dot: #60a5fa; }
+.main-nav .nav-module[data-nav-module="Accounts"]              { --dot: #34d399; }
+.main-nav .nav-module[data-nav-module="Commercial"]            { --dot: #38bdf8; }
+.main-nav .nav-module[data-nav-module="Store"]                 { --dot: #fb923c; }
+.main-nav .nav-module[data-nav-module="Quality"]               { --dot: #4ade80; }
+.main-nav .nav-module[data-nav-module="HR & Payroll"]          { --dot: #e879f9; }
+.main-nav .nav-module[data-nav-module="Gate Pass"]             { --dot: #facc15; }
+.main-nav .nav-module[data-nav-module="Data Entry"]            { --dot: #22d3ee; }
+.main-nav .nav-module[data-nav-module="Registers"]             { --dot: #a3e635; }
+.main-nav .nav-module[data-nav-module="Reports"]               { --dot: #c084fc; }
+.main-nav .nav-module[data-nav-module="Efficiency"]            { --dot: #fb7185; }
+.main-nav .nav-module[data-nav-module="IE & SAM"]              { --dot: #5eead4; }
+.main-nav .nav-module[data-nav-module="Master Data Setup"]     { --dot: #fdba74; }
+.main-nav .nav-module[data-nav-module="Merchandising Masters"] { --dot: #d8b4fe; }
+.main-nav .nav-module[data-nav-module="Admin Panel"]           { --dot: #fda4af; }
+
+/* 2) top menu: Dashboard, Hourly, TV, Approval, Planning */
+.main-nav .module-link[data-module="Dashboard"]           { --ic: #818cf8; }
+.main-nav .module-link[data-module="Hourly Dashboard"]    { --ic: #38bdf8; }
+.main-nav .module-link[data-module="TV Dashboard"]        { --ic: #a78bfa; }
+.main-nav .module-link[data-module="Approval Center"]     { --ic: #34d399; }
+.main-nav .module-link[data-module="Production Planning"] { --ic: #fbbf24; }
+
+.main-nav .nav-link.module-link { padding-top: 5px; padding-bottom: 5px; }
+
+.main-nav .nav-link.module-link>i:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--ic, #818cf8);
+    background: rgba(255, 255, 255, .07);
+    background: color-mix(in srgb, var(--ic, #818cf8) 18%, transparent);
+    transition: background .18s, color .18s, transform .18s;
+}
+.main-nav .nav-link.module-link:hover>i:first-child { transform: scale(1.08); }
+.main-nav .nav-link.module-link.active>i:first-child {
+    background: rgba(255, 255, 255, .22);
+    color: #fff;
+}
+
+/* 3) group headings: icon tile instead of the small dot */
+.main-nav .nav-link.module-toggle {
+    min-height: 38px;
+    padding: 5px 6px 5px 4px;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: .5px;
+    color: #94a3b8;
+}
+.main-nav .nav-link.module-toggle:hover,
+.main-nav .nav-link.module-toggle[aria-expanded=true] { color: #e2e8f0; }
+
+.main-nav .module-toggle::before { display: none; }
+
+.main-nav .nav-link.module-toggle>i:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--dot);
+    background: rgba(255, 255, 255, .07);
+    background: color-mix(in srgb, var(--dot) 18%, transparent);
+    transition: background .18s, color .18s, transform .18s;
+}
+.main-nav .nav-link.module-toggle:hover>i:first-child { transform: scale(1.08); }
+
+/* open group = solid tile */
+.main-nav .nav-module.open>.module-toggle>i:first-child {
+    background: var(--dot);
+    color: #0c1124;
+}
+
+/* 4) sub menu: guide line + icon tiles */
+.main-nav .submenu {
+    margin: 2px 0 8px 15px;
+    padding: 2px 0 0 8px;
+    border-left: 1px solid rgba(255, 255, 255, .1);
+}
+.main-nav .sub-link {
+    min-height: 34px;
+    padding: 5px 8px 5px 6px;
+    gap: 10px;
+    font-size: 12.5px;
+}
+.main-nav .sub-link .sub-icon {
+    flex: 0 0 24px;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 11px;
+    color: var(--dot);
+    background: rgba(255, 255, 255, .06);
+    background: color-mix(in srgb, var(--dot) 16%, transparent);
+    transition: background .18s, color .18s, transform .18s;
+}
+.main-nav .sub-link:hover .sub-icon {
+    background: var(--dot);
+    color: #0c1124;
+    transform: scale(1.08);
+}
+.main-nav .sub-link.active {
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--dot);
+}
+.main-nav .sub-link.active .sub-icon {
+    background: var(--dot);
+    color: #0c1124;
+}
+
+/* touch screens: bigger tap area (must stay after the 34px rule above) */
+@media (pointer: coarse) {
+    .main-nav .sub-link { min-height: 42px; }
+}
+
+/* 5) coloured themes (everything except the dark one): white tiles */
+body[data-theme]:not([data-theme=indigo]) .main-nav .nav-link.module-link>i:first-child {
+    background: rgba(255, 255, 255, .14);
+}
+body[data-theme]:not([data-theme=indigo]) .main-nav .nav-link.module-link.active>i:first-child {
+    background: rgba(0, 0, 0, .06);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+body[data-theme]:not([data-theme=indigo]) .main-nav .nav-module.open>.module-toggle>i:first-child {
+    background: #fff;
+    color: var(--accent);
+}
+body[data-theme]:not([data-theme=indigo]) .main-nav .sub-link:hover .sub-icon,
+body[data-theme]:not([data-theme=indigo]) .main-nav .sub-link.active .sub-icon {
+    background: #fff;
+    color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-nav .nav-link>i:first-child,
+    .main-nav .sub-link .sub-icon { transition: none; transform: none !important; }
+}
+
+/* ===== Sidebar: compact size (smaller icons + tighter padding) ===== */
+
+/* size controls: change these numbers to tune the whole sidebar */
+.main-nav {
+    --nav-tile: 22px;        /* top menu + group icon tile */
+    --nav-sub-tile: 20px;    /* sub menu icon tile */
+    --nav-row: 32px;         /* top menu + group row height */
+    --nav-sub-row: 30px;     /* sub menu row height */
+    gap: 1px;
+}
+
+/* thinner scrollbar + less side padding = more room for text */
+.sidebar-scroll {
+    padding: 8px 8px 14px;
+    scrollbar-width: thin;
+}
+
+/* top menu: Dashboard, Hourly, TV, Approval, Planning */
+.main-nav .nav-link.module-link {
+    min-height: var(--nav-row);
+    padding: 3px 8px 3px 6px;
+    gap: 9px;
+    font-size: 12.5px;
+}
+.main-nav .nav-link.module-link>i:first-child {
+    flex: 0 0 var(--nav-tile);
+    width: var(--nav-tile);
+    min-width: var(--nav-tile);
+    height: var(--nav-tile);
+    border-radius: 6px;
+    font-size: 10.5px;
+}
+
+/* group headings: PLANNING, CUTTING ... */
+.main-nav .nav-link.module-toggle {
+    min-height: var(--nav-row);
+    padding: 3px 6px 3px 6px;
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: .25px;
+}
+.main-nav .nav-link.module-toggle>i:first-child {
+    flex: 0 0 var(--nav-tile);
+    width: var(--nav-tile);
+    min-width: var(--nav-tile);
+    height: var(--nav-tile);
+    border-radius: 6px;
+    font-size: 10.5px;
+}
+.main-nav .module-toggle::after {
+    flex: 0 0 8px;
+    font-size: 15px;
+}
+
+/* sub menu */
+.main-nav .submenu {
+    margin: 1px 0 6px 14px;
+    padding: 1px 0 0 6px;
+}
+.main-nav .nav-module.open .submenu { gap: 1px; }
+
+.main-nav .sub-link {
+    min-height: var(--nav-sub-row);
+    padding: 3px 8px 3px 5px;
+    gap: 8px;
+    font-size: 12px;
+    border-radius: 7px;
+}
+.main-nav .sub-link .sub-icon {
+    flex: 0 0 var(--nav-sub-tile);
+    width: var(--nav-sub-tile);
+    min-width: var(--nav-sub-tile);
+    height: var(--nav-sub-tile);
+    border-radius: 6px;
+    font-size: 9.5px;
+}
+
+/* touch screens (phone, tablet): still easy to tap, but not bulky */
+@media (pointer: coarse) {
+    .main-nav {
+        --nav-row: 36px;
+        --nav-sub-row: 34px;
+    }
+}
+
+/* small phones: even tighter */
+@media (max-width: 575.98px) {
+    .main-nav .nav-link.module-toggle { font-size: 9.8px; letter-spacing: .2px; }
+    .main-nav .sub-link { font-size: 11.8px; }
 }

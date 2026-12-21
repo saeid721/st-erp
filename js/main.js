@@ -57,44 +57,206 @@
         const s = DATA.stage,
             names = ['Cutting', 'Input', 'Sewing', 'Finishing'],
             values = [s.cut, s.input, s.sewing, s.finish],
-            colors = ['#4d82e8', '#9572df', '#19a99a', '#e46c79'];
-        return { tooltip: { trigger: 'axis' }, legend: { top: 0, textStyle: { fontSize: 8, color: '#8b96a8' } }, grid: { left: 35, right: 10, top: 30, bottom: 25 }, xAxis: { type: 'category', data: ['1', '3', '5', '7', '9', '11', '13', '15', '17', '19', '21', '23'], ...axis }, yAxis: { type: 'value', ...axis }, series: names.map((name, i) => ({ name, type: mode === 'line' ? 'line' : 'bar', stack: mode === 'stack' ? 'total' : undefined, smooth: true, symbol: 'none', barMaxWidth: 7, data: values[i], itemStyle: { color: colors[i] } })) }
+            colors = [
+                ['#8fb2fb', '#2f6be0'],
+                ['#c3b1fa', '#7446dc'],
+                ['#79e2d3', '#0f9b8c'],
+                ['#fc9fa8', '#d32f45']
+            ],
+            isLine = mode === 'line',
+            isStack = mode === 'stack';
+
+        return {
+            tooltip: {
+                trigger: 'axis',
+                confine: true,
+                backgroundColor: '#17233f',
+                borderWidth: 0,
+                padding: [10, 12],
+                textStyle: { color: '#fff', fontSize: 11 },
+                axisPointer: { type: 'line', lineStyle: { type: 'dashed', color: '#94a3b8' } },
+                valueFormatter: v => v + 'k'
+            },
+            legend: { top: 0, right: 0, itemWidth: isLine ? 16 : 10, itemHeight: isLine ? 8 : 7, itemGap: 10, textStyle: { fontSize: 10, color: '#64748b' } },
+            grid: { left: 38, right: 8, top: 36, bottom: 26 },
+            // mouse wheel / pinch = zoom, drag / swipe = move, double click = reset
+            dataZoom: [
+                { type: 'inside', minValueSpan: 3, zoomOnMouseWheel: true, moveOnMouseMove: true, preventDefaultMouseMove: false }
+            ],
+            xAxis: { type: 'category', data: s.days || ['1', '3', '5', '7', '9', '11', '13', '15', '17', '19', '21', '23'], ...axis },
+            yAxis: { type: 'value', ...axis, axisLabel: { ...axis.axisLabel, formatter: '{value}k' }, splitLine: { lineStyle: { color: '#eef1f6', type: 'dashed' } } },
+            series: names.map((name, i) => {
+                const main = colors[i][1];
+                return {
+                    name,
+                    type: isLine ? 'line' : 'bar',
+                    stack: isStack ? 'total' : null,
+                    smooth: .4,
+                    smoothMonotone: 'x',        // curve never goes below zero
+                    symbol: 'circle',
+                    symbolSize: 7,
+                    showSymbol: false,          // dot only on hover / tap
+                    lineStyle: { width: 2.5, color: main },
+                    areaStyle: isLine ? { color: grad(main + '2e', main + '05', true), opacity: 1 } : null,
+                    barMaxWidth: isStack ? 22 : 10,
+                    barGap: '15%',
+                    emphasis: { focus: 'series' },
+                    data: values[i],
+                    itemStyle: {
+                        color: isLine ? main : grad(colors[i][0], main, true),
+                        borderRadius: isStack ? 0 : [3, 3, 0, 0]
+                    }
+                };
+            })
+        };
     }
 
     function gaugeOption(value, c1, c2) {
+        // arc thickness + text size for each card width
+        const size = (width, fontSize) => ({
+            series: [{ progress: { width }, axisLine: { lineStyle: { width } }, detail: { fontSize } }]
+        });
+
         return {
+            baseOption: {
+                series: [{
+                    type: 'gauge',
+                    startAngle: 220,
+                    endAngle: -40,
+                    center: ['50%', '55%'],
+                    radius: '96%',
+                    min: 0,
+                    max: 100,
+                    progress: { show: true, roundCap: true, itemStyle: { color: grad(c1, c2) } },
+                    axisLine: { roundCap: true, lineStyle: { color: [[1, '#eef1f7']] } },
+                    pointer: { show: false },
+                    axisTick: { show: false },
+                    splitLine: { show: false },
+                    axisLabel: { show: false },
+                    title: { show: false },
+                    detail: {
+                        offsetCenter: [0, '6%'],
+                        valueAnimation: true,
+                        fontFamily: 'Inter, system-ui, sans-serif',
+                        fontWeight: 800,
+                        color: '#0f1a33',
+                        formatter: v => v.toFixed(1) + '%'
+                    },
+                    data: [{ value }]
+                }]
+            },
+            media: [
+                { query: { maxWidth: 220 }, option: size(11, 22) },
+                { option: size(14, 30) }
+            ]
+        };
+    }
+
+    /* ===== Efficiency heatmap: line × day ===== */
+    const isTouch = () => matchMedia('(pointer: coarse)').matches;
+
+    function heatValue(line, x, y) {
+        // real data: DATA.heat[lineIndex][dayIndex] (null = no production)
+        if (DATA.heat) return DATA.heat[y]?.[x] ?? null;
+        // demo data until API integration
+        const base = DATA.lineRates[DATA.lineNames.indexOf(line)] ?? 70;
+        return Math.max(0, Math.min(100, Math.round(base + ((x * 37 + y * 23) % 41) - 20)));
+    }
+
+    function heatOption(compact) {
+        const days = DATA.heatDays,
+            lines = DATA.heatLines,
+            cells = [];
+
+        lines.forEach((line, y) => days.forEach((day, x) => {
+            const v = heatValue(line, x, y);
+            if (v === null) return;
+            cells.push({ value: [x, y, v], label: { color: v >= 62 || v <= 30 ? '#fff' : '#334155' } });
+        }));
+
+        const label = { color: '#64748b', fontSize: compact ? 9 : 10.5 };
+
+        return {
+            tooltip: {
+                confine: true,
+                backgroundColor: '#17233f',
+                borderWidth: 0,
+                padding: [10, 12],
+                textStyle: { color: '#fff', fontSize: 11 },
+                formatter: p => `<b>Line ${lines[p.value[1]]} · ${days[p.value[0]]}</b><br>Efficiency: <b>${p.value[2]}%</b><br><span style="opacity:.7">${isTouch() ? 'Tap again' : 'Click'} to open efficiency report</span>`
+            },
+            grid: compact ? { left: 40, right: 2, top: 2, bottom: 72 } : { left: 44, right: 72, top: 2, bottom: 26 },
+            // small screen: 7 days at a time, swipe sideways for older days
+            dataZoom: compact ? [{
+                type: 'inside',
+                startValue: Math.max(0, days.length - 7),
+                endValue: days.length - 1,
+                zoomLock: true,
+                zoomOnMouseWheel: false,
+                moveOnMouseWheel: false,
+                preventDefaultMouseMove: false
+            }] : [],
+            xAxis: { type: 'category', data: days, axisLine: { show: false }, axisTick: { show: false }, axisLabel: label },
+            yAxis: { type: 'category', data: lines, inverse: true, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { ...label, fontWeight: 700, interval: 0 } },
+            visualMap: {
+                type: 'continuous',
+                min: 20,
+                max: 70,
+                calculable: true,
+                orient: compact ? 'horizontal' : 'vertical',
+                ...(compact ? { left: 'center', bottom: 4 } : { right: 6, top: 'middle' }),
+                itemWidth: compact ? 12 : 20,
+                itemHeight: compact ? 170 : 140,
+                text: ['High', 'Low'],
+                textStyle: { fontSize: 10, color: '#64748b' },
+                inRange: { color: ['#d32f45', '#f28c0f', '#fde68a', '#86efac', '#059669'] }
+            },
             series: [{
-                type: 'gauge',
-                startAngle: 225,
-                endAngle: -45,
-                center: ['50%', '56%'],
-                radius: '90%',
-                min: 0,
-                max: 100,
-                progress: { show: true, width: 12, roundCap: true, itemStyle: { color: grad(c1, c2) } },
-                axisLine: {
-                    roundCap: true,
-                    lineStyle: {
-                        width: 12,
-                        color: [
-                            [1, '#edf1f5']
-                        ]
-                    }
-                },
-                pointer: { show: false },
-                axisTick: { show: false },
-                splitLine: { show: false },
-                axisLabel: { show: false },
-                title: { show: false },
-                detail: { offsetCenter: [0, 0], fontSize: 24, fontWeight: 800, color: '#1e293b', formatter: '{value}%' },
-                data: [{ value }]
+                type: 'heatmap',
+                data: cells,
+                label: { show: true, fontSize: compact ? 9 : 10, fontWeight: 700, formatter: p => p.value[2] },
+                itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 4 },
+                emphasis: { itemStyle: { borderColor: '#0f1a33', borderWidth: 2 } }
             }]
-        }
+        };
+    }
+
+    function initHeatmap() {
+        const el = $('#heatmapChart');
+        if (!el) return;
+        const narrow = () => el.clientWidth < 600;
+        const fit = c => { el.style.height = DATA.heatLines.length * 22 + (c ? 76 : 30) + 'px' };
+        let compact = narrow(),
+            lastCell = '';
+        fit(compact);
+
+        const chart = makeChart('heatmapChart', heatOption(compact));
+        if (!chart) return;
+
+        chart.on('click', p => {
+            const key = p.value[0] + '-' + p.value[1];
+            // touch: first tap shows the value, second tap opens the report
+            if (isTouch() && key !== lastCell) {
+                lastCell = key;
+                return;
+            }
+            openModule('Reports', 'Efficiency Report');
+        });
+
+        if (window.ResizeObserver) new ResizeObserver(() => {
+            if (!el.clientWidth || narrow() === compact) return;
+            compact = narrow();
+            fit(compact);
+            chart.setOption(heatOption(compact), true);
+            chart.resize();
+        }).observe(el);
     }
 
     function initCharts() {
-        makeChart('efficiencyGauge', gaugeOption(56.3, '#86d8cb', '#12968a'));
-        makeChart('achievementGauge', gaugeOption(72.8, '#f8c372', '#ee9a1c'));
+        // value comes from the KPI card, so both always match
+        const kpi = key => parseFloat($(`.kpi-card[data-kpi="${key}"] .kpi-value`)?.textContent) || 0;
+        makeChart('efficiencyGauge', gaugeOption(kpi('efficiency'), '#63c2b6', '#0f9b8c'));
+        makeChart('achievementGauge', gaugeOption(kpi('achievement'), '#f0b45c', '#ee8a06'));
         const daily = makeChart('dailyChart', {
             tooltip: { trigger: 'axis' },
             grid: { left: 44, right: 40, top: 14, bottom: 58 },
@@ -109,7 +271,9 @@
             ]
         });
         if (daily) daily.on('click', () => openModule('Reports', 'Efficiency Report'));
-        makeChart('stageChart', stageOption(stageMode));
+        const stage = makeChart('stageChart', stageOption(stageMode));
+        // double click / double tap on chart = reset zoom
+        if (stage) stage.getZr().on('dblclick', () => stage.dispatchAction({ type: 'dataZoom', start: 0, end: 100 }));
         makeChart('profitChart', { tooltip: { trigger: 'axis' }, legend: { top: 0, textStyle: { fontSize: 8 } }, grid: { left: 40, right: 40, top: 28, bottom: 25 }, xAxis: { type: 'category', data: DATA.days.slice(0, 15), ...axis }, yAxis: [{ type: 'value', ...axis, axisLabel: {...axis.axisLabel, formatter: '${value}k' } }, { type: 'value', ...axis, splitLine: { show: false }, axisLabel: {...axis.axisLabel, formatter: '${value}k' } }], series: [{ name: 'Daily P/L', type: 'bar', data: DATA.profit, barMaxWidth: 12, itemStyle: { color: p => p.value < 0 ? '#e5535f' : '#20bd91', borderRadius: [3, 3, 0, 0] } }, { name: 'Cumulative', type: 'line', yAxisIndex: 1, data: DATA.cumulative, smooth: true, symbol: 'none', lineStyle: { color: '#1e293b', width: 2.2 }, areaStyle: { color: 'rgba(30,41,59,.07)' } }] });
         const ranking = makeChart('rankingChart', { tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: 48, right: 48, top: 8, bottom: 22 }, xAxis: { type: 'value', max: 85, ...axis }, yAxis: { type: 'category', inverse: true, data: DATA.lineNames, axisLabel: { fontSize: 9.5, color: '#64748b', fontWeight: 600 }, axisLine: { show: false }, axisTick: { show: false } }, series: [{ type: 'bar', data: DATA.lineRates, barWidth: '62%', barMaxWidth: 11, itemStyle: { borderRadius: [0, 6, 6, 0], color: p => p.value >= 55 ? grad('#9adcb4', '#1f9d5c') : p.value >= 40 ? grad('#f9d28c', '#f29d1f') : grad('#f6a9b1', '#dc4a5a') }, label: { show: true, position: 'right', fontSize: 9, fontWeight: 700, color: '#64748b', formatter: '{c}%' }, markLine: { silent: true, symbol: 'none', label: { show: false }, lineStyle: { type: 'dashed', color: '#475569', width: 1 }, data: [{ xAxis: 55 }] } }] });
         if (ranking) ranking.on('click', p => {
@@ -120,9 +284,7 @@
         });
         makeChart('floorChart', { tooltip: { trigger: 'axis' }, legend: { top: 0, textStyle: { fontSize: 8 } }, grid: { left: 35, right: 10, top: 30, bottom: 24 }, xAxis: { type: 'category', data: ['1st Floor', '2nd Floor', '3rd Floor'], ...axis }, yAxis: { type: 'value', max: 100, ...axis }, series: [{ name: 'Efficiency %', type: 'bar', barWidth: 20, data: DATA.floorEfficiency, label: { show: true, position: 'top', fontSize: 9, fontWeight: 700, formatter: '{c}%' }, itemStyle: { color: grad('#7fe0d2', '#0fa293', true), borderRadius: [5, 5, 0, 0] } }, { name: 'Achievement %', type: 'bar', barWidth: 20, data: DATA.floorAchievement, label: { show: true, position: 'top', fontSize: 9, fontWeight: 700, formatter: '{c}%' }, itemStyle: { color: grad('#f9c57a', '#ec9416', true), borderRadius: [5, 5, 0, 0] } }] });
         makeChart('buyerChart', { color: ['#3b78e7', '#19a99a', '#8b5cf6', '#f59e0b', '#ef4444', '#14b8a6', '#22a35f', '#b4701a', '#94a3b8'], tooltip: { trigger: 'item', formatter: '{b}: {d}%' }, legend: { orient: 'vertical', right: 0, top: 'middle', textStyle: { fontSize: 8, color: '#788397' }, itemWidth: 7, itemHeight: 7 }, graphic: [{ type: 'text', left: '28%', top: '47%', style: { text: '1.1M', fontSize: 16, fontWeight: 800, fill: '#253149' } }, { type: 'text', left: '31%', top: '59%', style: { text: 'PCS', fontSize: 8, fill: '#98a2b3' } }], series: [{ type: 'pie', radius: ['48%', '72%'], center: ['34%', '53%'], label: { show: false }, itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 5 }, data: DATA.buyers.map(([name, value]) => ({ name, value })) }] });
-        const heat = [];
-        DATA.heatLines.forEach((line, y) => DATA.heatDays.forEach((day, x) => heat.push([x, y, Math.max(20, Math.min(90, 35 + ((x * 13 + y * 17) % 53)))])));
-        makeChart('heatmapChart', { tooltip: { position: 'top', formatter: p => `${DATA.heatLines[p.data[1]]} · ${DATA.heatDays[p.data[0]]}: ${p.data[2]}%` }, grid: { left: 55, right: 35, top: 8, bottom: 28 }, xAxis: { type: 'category', data: DATA.heatDays, ...axis }, yAxis: { type: 'category', data: DATA.heatLines, ...axis }, visualMap: { min: 20, max: 90, orient: 'vertical', right: 0, top: 'center', itemHeight: 85, text: ['High', 'Low'], textStyle: { fontSize: 7, color: '#8b96a8' }, inRange: { color: ['#df5b68', '#f2bd58', '#5bc7a0'] } }, series: [{ type: 'heatmap', data: heat, itemStyle: { borderColor: '#fff', borderWidth: 2, borderRadius: 2 } }] });
+        initHeatmap();
         makeChart('hourlyChart', { tooltip: { trigger: 'axis' }, grid: { left: 30, right: 10, top: 10, bottom: 25 }, xAxis: { type: 'category', data: ['8', '9', '10', '11', '12', '1', '2', '3', '4', '5', '6', '7'], ...axis }, yAxis: { type: 'value', ...axis }, series: [{ type: 'line', data: DATA.hourly, smooth: true, symbol: 'circle', symbolSize: 4, lineStyle: { color: '#8158d8', width: 2 }, itemStyle: { color: '#8158d8' }, areaStyle: { color: 'rgba(129,88,216,.08)' } }] });
     }
 
@@ -259,6 +421,61 @@
         $('#pageSub').textContent = `${full(from)} → ${full(to)} · ${days} ${days > 1 ? 'days' : 'day'} selected`;
     }
 
+    /* ===== Filter state: keep, restore, clear ===== */
+    const FILTER_KEY = 'st-erp-filters';
+    const FILTER_IDS = ['factoryFilter', 'floorFilter', 'lineFilter', 'shiftFilter'];
+    // default state: when filters equal this, the "Filter kept · Clear" chip stays hidden
+    const FILTER_DEFAULT = {
+        from: '10/01/2026',
+        to: '12/20/2026',
+        factoryFilter: 'All Factories',
+        floorFilter: 'All floors',
+        lineFilter: 'All lines',
+        shiftFilter: 'All shifts'
+    };
+
+    function readFilters() {
+        const val = id => {
+            const e = $('#' + id);
+            return e?.tomselect ? e.tomselect.getValue() : (e?.value || '');
+        };
+        const s = { from: val('dateFrom'), to: val('dateTo') };
+        FILTER_IDS.forEach(id => { s[id] = val(id); });
+        return s;
+    }
+
+    function isFiltered(s = readFilters()) {
+        return Object.keys(FILTER_DEFAULT).some(k => s[k] !== FILTER_DEFAULT[k]);
+    }
+
+    // show the chip only when a filter differs from default
+    function syncFilterKept() {
+        const chip = $('.filter-kept');
+        if (chip) chip.hidden = !isFiltered();
+    }
+
+    function saveFilters() {
+        try {
+            if (isFiltered()) localStorage.setItem(FILTER_KEY, JSON.stringify(readFilters()));
+            else localStorage.removeItem(FILTER_KEY);
+        } catch (e) {}
+    }
+
+    // bring back the kept filters after a page reload
+    function restoreFilters() {
+        let s = null;
+        try { s = JSON.parse(localStorage.getItem(FILTER_KEY) || 'null'); } catch (e) {}
+        if (!s || typeof s !== 'object') return;
+        $('#dateFrom')._flatpickr?.setDate(s.from || FILTER_DEFAULT.from, false);
+        $('#dateTo')._flatpickr?.setDate(s.to || FILTER_DEFAULT.to, false);
+        FILTER_IDS.forEach(id => {
+            const e = $('#' + id);
+            if (!e || s[id] == null) return;
+            if (e.tomselect) e.tomselect.setValue(s[id], true);
+            else e.value = s[id];
+        });
+    }
+
     function applyFilters() {
         const from = $('#dateFrom')._flatpickr?.selectedDates[0];
         const to = $('#dateTo')._flatpickr?.selectedDates[0];
@@ -267,27 +484,27 @@
             return;
         }
         updateHero();
-        $('#filterStatus').textContent = 'Filters applied. KPI values are demo data until API integration.';
+        saveFilters();
+        syncFilterKept();
+        $('#filterStatus').textContent = isFiltered()
+            ? 'Filters applied and kept · KPI values are demo data until API integration.'
+            : 'Showing production data for all factories, floors and lines.';
         $$('.range-pill').forEach(b => b.classList.remove('active'));
     }
 
     function clearFilters() {
-        const defaults = {
-            factoryFilter: 'All Factories',
-            floorFilter: 'All floors',
-            lineFilter: 'All lines',
-            shiftFilter: 'All shifts'
-        };
-        Object.entries(defaults).forEach(([id, value]) => {
+        FILTER_IDS.forEach(id => {
             const e = $('#' + id);
-            if (e?.tomselect) e.tomselect.setValue(value);
-            else if (e) e.value = value;
+            if (e?.tomselect) e.tomselect.setValue(FILTER_DEFAULT[id], true);
+            else if (e) e.value = FILTER_DEFAULT[id];
         });
-        $('#dateFrom')._flatpickr ?.setDate('10/01/2026');
-        $('#dateTo')._flatpickr ?.setDate('12/20/2026');
-        $('#filterStatus').textContent = 'Showing production data for all factories, floors and lines.';
+        $('#dateFrom')._flatpickr?.setDate(FILTER_DEFAULT.from, false);
+        $('#dateTo')._flatpickr?.setDate(FILTER_DEFAULT.to, false);
         $$('.range-pill').forEach(b => b.classList.remove('active'));
+        try { localStorage.removeItem(FILTER_KEY); } catch (e) {}
         updateHero();
+        syncFilterKept();
+        $('#filterStatus').textContent = 'Filters cleared. Showing production data for all factories, floors and lines.';
     }
 
     function closeMobile() {
@@ -631,6 +848,68 @@
         });
     }
 
+        /* ===== Mobile bottom navigation ===== */
+    function initBottomNav() {
+        const nav = $('.bottom-nav');
+        if (!nav) return;
+        const item = name => $(`[data-nav="${name}"]`, nav);
+
+        const actions = {
+            home: () => {
+                closeMobile();
+                const dash = $('.module-link[data-module="Dashboard"]');
+                if ($('#moduleWorkspace') && dash) dash.click();
+                else location.href = 'index.html';
+            },
+            search: () => $('#searchBtn').click(),
+            login: () => $('#logoutBtn').click(),
+            print: () => $('#printBtn').click(),
+            excel: () => $('#exportBtn').click(),
+            menu: () => $('#menuToggle').click()
+        };
+
+        nav.addEventListener('click', e => {
+            const b = e.target.closest('button');
+            if (b) actions[b.dataset.nav]?.();
+        });
+
+        // highlight follows what is open: menu, search or home
+        const sync = () => {
+            const menu = sidebar.classList.contains('mobile-open');
+            const search = !$('#cmdk').hidden;
+            item('menu').classList.toggle('active', menu);
+            item('menu').setAttribute('aria-expanded', String(menu));
+            item('search').classList.toggle('active', search);
+            item('home').classList.toggle('active', !menu && !search);
+        };
+        const watch = new MutationObserver(sync);
+        watch.observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+        watch.observe($('#cmdk'), { attributes: true, attributeFilter: ['hidden'] });
+
+        // logout had no action before: change 'login.html' to your login page
+        $('#logoutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout?')) location.href = 'login.html';
+        });
+
+        // scroll down = hide, scroll up = show
+        let lastY = Math.max(scrollY, 0);
+        addEventListener('scroll', () => {
+            // clamp so the iPhone bounce at top/bottom does not flicker the bar
+            const max = Math.max(document.documentElement.scrollHeight - innerHeight, 0);
+            const y = Math.min(Math.max(scrollY, 0), max);
+            const diff = y - lastY;
+
+            if (y < 20) nav.classList.remove('is-hidden');
+            else if (Math.abs(diff) < 6) return; // ignore tiny finger shakes
+            else nav.classList.toggle('is-hidden', diff > 0);
+
+            lastY = y;
+        }, { passive: true });
+
+        // keyboard users: show the bar when it receives focus
+        nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
+    }
+
     function bind() {
         const menuBtn = $('#menuToggle');
         try { if (localStorage.getItem('st-sidebar-hidden') === '1') body.classList.add('sidebar-hidden') } catch (e) {}
@@ -740,13 +1019,16 @@
     document.addEventListener('DOMContentLoaded', () => {
         initNavIcons();
         initDates();
+        restoreFilters();
         initSparklines();
         initCharts();
         bind();
         showDashboard();
+        syncFilterKept();
         markCurrentPage();
         addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile() });
         initExtras();
+        initBottomNav();
         initPrint();
         initFullscreen();
         addEventListener('load', () => setTimeout(resize, 150));

@@ -3,7 +3,7 @@
 <html lang="en">
 <head><link href="assets/images/favicon.png" rel="icon" type="image/png"/>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="Responsive Garments ERP production command center dashboard UI." name="description"/>
 <title>ST ERP · Production Command Center</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -382,6 +382,9 @@
 <header class="topbar">
 <div class="topbar-left">
 <button aria-label="Toggle sidebar" class="icon-btn menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+<a class="mobile-brand" href="index.html" aria-label="ST ERP home">
+    <img src="assets/images/favicon.png" alt="" width="26" height="26"/>
+</a>
 <div class="page-badge"><i class="fa-solid fa-table-columns"></i></div>
 <div class="topbar-title">
 <h1 id="pageTitle">Production Command Center</h1>
@@ -453,7 +456,7 @@
 <div aria-label="Quick date ranges" class="range-pills" role="group"><button class="range-pill" data-range="Today">Today</button><button class="range-pill" data-range="Yesterday">Yesterday</button><button class="range-pill" data-range="7D">7D</button><button class="range-pill" data-range="30D">30D</button>
 <button class="range-pill" data-range="MTD">MTD</button><button class="range-pill" data-range="Last month">Last month</button></div>
 </div>
-<div class="filter-foot"><span class="filter-kept"><i class="fa-solid fa-thumbtack"></i> Filter kept · <button id="clearFilters" type="button">Clear</button></span>
+<div class="filter-foot"><span class="filter-kept" hidden><i class="fa-solid fa-thumbtack"></i> <button id="clearFilters" type="button" title="Reset all filters">Filter kept · Clear</button></span>
 <div aria-live="polite" class="filter-status" id="filterStatus">Showing production data for all factories, floors and lines.</div></div>
 </section>
 
@@ -568,7 +571,10 @@
 <section class="panel chart-panel wide-chart">
 <div class="panel-heading">
 <h3><span class="heading-mark"></span>Daily production · target vs output · efficiency</h3>
+<div class="chart-side">
+<p class="chart-hint"><span class="hint-mouse">click</span><span class="hint-touch">tap</span> a day to open its Efficiency Report · drag the slider to zoom</p>
 <div class="chart-legend"><span><i class="legend-dot target-dot"></i>Target</span><span><i class="legend-dot output-dot"></i>Output</span><span><i class="legend-line"></i>Efficiency %</span><span><i class="legend-dash"></i>Achievement %</span></div>
+</div>
 </div>
 <div class="chart-lg" id="dailyChart"></div>
 </section>
@@ -604,7 +610,7 @@
 </article>
 <article class="panel heatmap-panel">
 <div class="panel-heading">
-<h3><span class="heading-mark"></span>Efficiency heatmap · line × day</h3><small>Last 10 days · darker green = higher efficiency</small></div>
+<h3><span class="heading-mark"></span>Efficiency heatmap · line × day</h3><small>Last 14 days of the range · darker green = higher efficiency</small></div>
 <div class="chart-heat" id="heatmapChart"></div>
 </article>
 </section>
@@ -782,6 +788,14 @@
 </div>
 </main>
 </div>
+<nav class="bottom-nav" aria-label="Mobile quick actions">
+    <button type="button" data-nav="home" class="active"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button type="button" data-nav="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></button>
+    <button type="button" data-nav="print"><i class="fa-solid fa-print"></i><span>Print</span></button>
+    <button type="button" data-nav="excel"><i class="fa-solid fa-file-excel"></i><span>Excel</span></button>
+    <button type="button" data-nav="login"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+    <button type="button" data-nav="menu" aria-expanded="false"><i class="fa-solid fa-bars-staggered"></i><span>Menu</span></button>
+</nav>
 <div class="cmdk" hidden="" id="cmdk">
 <div class="cmdk-box"><input autocomplete="off" id="cmdkInput" placeholder="Search any page…  (Esc to close)"/>
 <div class="cmdk-list" id="cmdkList"></div>
@@ -795,10 +809,11 @@
             "efficiency": [52, 51, 45, 50, 56, 54, 58, 55, 60, 61, 63, 65, 59, 62, 61, 58, 55, 64],
             "achievement": [78, 75, 72, 68, 80, 77, 82, 74, 79, 85, 88, 83, 80, 82, 78, 74, 76, 81],
             "stage": {
-                "cut": [12, 18, 24, 32, 45, 39, 52, 44, 36, 31, 25, 18],
-                "input": [9, 15, 22, 28, 35, 41, 46, 38, 32, 26, 19, 13],
-                "sewing": [7, 13, 18, 25, 33, 40, 43, 39, 35, 29, 22, 16],
-                "finish": [4, 8, 13, 19, 25, 31, 34, 30, 26, 21, 15, 10]
+                "days": ["27","28","29","30","31","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30"],
+                "cut": [39,49,36,0,54,38,32,45,49,45,0,0,26,41,39,38,43,0,42,42,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                "input": [29,34,44,0,61,36,47,7,48,22,0,0,29,40,36,36,47,0,26,34,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                "sewing": [33,33,33,0,36,34,33,33,34,33,0,0,33,34,31,27,32,0,31,32,33,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+                "finish": [34,35,31,0,33,25,34,35,39,39,0,0,27,32,36,31,25,0,26,28,24,0,15,0,0,0,0,0,0,0,0,0,0,0,0]
             },
             "profit": [-3, -4, -2, 1, 3, 4, 5, 7, 9, 11, 13, 12, 10, 8, 9],
             "cumulative": [-3, -7, -9, -8, -5, -1, 4, 11, 20, 31, 44, 56, 66, 74, 83],
@@ -817,8 +832,8 @@
                 ["PULL&BEAR", 3],
                 ["Others", 2]
             ],
-            "heatDays": ["11-Dec", "12-Dec", "13-Dec", "14-Dec", "15-Dec", "16-Dec", "17-Dec", "18-Dec", "19-Dec", "20-Dec"],
-            "heatLines": ["2F-9", "2F-7", "2F-12", "2F-3", "1F-12", "1F-5", "1F-10", "1F-11"],
+            "heatDays": ["7-Dec","8-Dec","9-Dec","10-Dec","11-Dec","12-Dec","13-Dec","14-Dec","15-Dec","16-Dec","17-Dec","18-Dec","19-Dec","20-Dec"],
+            "heatLines": ["3F-2","3F-1","2F-15","2F-14","2F-13","2F-12","2F-11","2F-10","2F-9","2F-8","2F-7","2F-6","2F-5","2F-4","2F-3","2F-2","2F-1","1F-12","1F-11","1F-10","1F-9","1F-8","1F-7","1F-6","1F-5","1F-4","1F-3"],
             "hourly": [4, 6, 9, 14, 18, 21, 26, 32, 35, 39, 45, 420]
         }
     </script>

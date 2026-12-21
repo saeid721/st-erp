@@ -1,0 +1,23 @@
+/* Static sidebar layout for standalone module pages. */
+.page-menu-toggle {
+  display: none;
+  position: fixed;
+  z-index: 1035;
+  top: 14px;
+  left: 14px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e5eaf2;
+  border-radius: 9px;
+  background: #fff;
+  color: #26344d;
+  box-shadow: 0 4px 16px rgba(20,35,60,.10);
+}
+.sidebar-backdrop { display: none; }
+@media (max-width: 991.98px) {
+  .page-menu-toggle { display: inline-grid; place-items: center; }
+}
+@media print {
+  .sidebar, .sidebar-backdrop, .page-menu-toggle { display: none !important; }
+  .module-page-wrap { margin: 0 !important; padding-top: 0 !important; }
+}

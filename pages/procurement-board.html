@@ -7,8 +7,9 @@
 <title>Procurement Board | ST ERP</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
 <link href="../css/style.css" rel="stylesheet"/>
+<link href="../css/page-sidebar.css" rel="stylesheet"/>
 <style>
-    .module-page-wrap{min-height:100vh;background:var(--body-bg,#f3f5f9);padding:clamp(18px,4vw,42px)}
+    .module-page-wrap{margin-left:var(--sidebar-w,245px);min-height:100vh;background:var(--body-bg,#f3f5f9);padding:clamp(18px,4vw,42px)}
     .module-page-card{max-width:1100px;margin:0 auto;background:var(--card-bg,#fff);border:1px solid var(--border-color,#e8edf4);border-radius:14px;padding:clamp(22px,4vw,38px);box-shadow:0 8px 28px rgba(20,35,60,.06)}
     .module-page-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:34px}
     .module-page-brand{display:flex;align-items:center;gap:12px;color:inherit;font-weight:800}
@@ -21,9 +22,361 @@
     .module-page-actions a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:8px;padding:10px 15px;font-size:13px;font-weight:700}
     .module-page-actions .primary{background:#315ee8;color:#fff}
     .module-page-actions .secondary{border:1px solid #dce3ed;color:#344054;background:#fff}
-  </style>
+  @media(max-width:991.98px){.module-page-wrap{margin-left:0!important;padding-top:76px!important;}}
+</style>
 </head>
-<body>
+<body data-theme="indigo">
+<aside class="sidebar" id="sidebar">
+<div class="brand-row"><img alt="ST ERP Garments ERP Suite" class="brand-logo" src="../assets/images/logo.png"/><button aria-label="Close menu" class="sidebar-close d-lg-none" id="sidebarClose"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="sidebar-scroll">
+<div class="nav-section-label">WORKSPACE</div>
+<nav aria-label="Main navigation" class="main-nav"><a class="nav-link module-link active" data-icon="fa-gauge-high" data-module="Dashboard" href="../index.html"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+<a class="nav-link module-link" data-icon="fa-clock" data-module="Hourly Dashboard" href="#"><i class="fa-solid fa-clock"></i><span>Hourly Dashboard</span></a>
+<a class="nav-link module-link" data-icon="fa-tv" data-module="TV Dashboard" href="../index.html"><i class="fa-solid fa-tv"></i><span>TV Dashboard</span></a>
+<a class="nav-link module-link" data-icon="fa-circle-check" data-module="Approval Center" href="#"><i class="fa-solid fa-circle-check"></i><span>Approval Center</span></a>
+<a class="nav-link module-link" data-icon="fa-calendar-days" data-module="Production Planning" href="#"><i class="fa-solid fa-calendar-days"></i><span>Production Planning</span></a>
+<section class="nav-module" data-nav-module="Planning">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Planning" type="button">
+<i class="fa-solid fa-calendar-days"></i><span>Planning</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu"><a class="sub-link" data-module="Production Planning" data-page="Order Status" href="../pages/order-status.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Order Status</a>
+<a class="sub-link" data-module="Production Planning" data-page="Production Month &amp; Unit" href="../pages/production-month-unit.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Production Month &amp; Unit</a>
+<a class="sub-link" data-module="Production Planning" data-page="Capacity Setup" href="../pages/capacity-setup.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-swatchbook"></i></span>Capacity Setup</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Cutting">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Cutting" type="button">
+<i class="fa-solid fa-scissors"></i><span>Cutting</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu"><a class="sub-link" data-module="Production Planning" data-page="Cut Entry" href="../pages/cut-entry.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cut Entry</a>
+<a class="sub-link" data-module="Production Planning" data-page="Cutting Register" href="../pages/cutting-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting Register</a>
+<a class="sub-link" data-module="Production Planning" data-page="Bundle Cards" href="../pages/bundle-cards.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Bundle Cards</a>
+<a class="sub-link" data-module="Production Planning" data-page="Bundle Register" href="../pages/bundle-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Bundle Register</a>
+<a class="sub-link" data-module="Production Planning" data-page="Print &amp; Embroidery" href="../pages/print-embroidery.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Print &amp; Embroidery</a>
+<a class="sub-link" data-module="Production Planning" data-page="Bundle to Line" href="../pages/bundle-to-line.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Bundle to Line</a>
+<a class="sub-link" data-module="Production Planning" data-page="Cut Plan (optional)" href="../pages/cut-plan-optional.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cut Plan (optional)</a>
+<a class="sub-link" data-module="Production Planning" data-page="Markers" href="../pages/markers.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Markers</a><a class="sub-link" data-module="Production Planning" data-page="Plan Approval" href="../pages/plan-approval.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>Plan Approval</a>
+<a class="sub-link" data-module="Production Planning" data-page="Cutting Reports" href="../pages/cutting-reports.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting Reports</a>
+<a class="sub-link" data-module="Production Planning" data-page="Remnants" href="../pages/remnants.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Remnants</a><a class="sub-link" data-module="Production Planning" data-page="Cutting Closing" href="../pages/cutting-closing.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting Closing</a>
+<a class="sub-link" data-module="Production Planning" data-page="Fabric Status" href="../pages/fabric-status.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Status</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Merchandising">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Merchandising" type="button">
+<i class="fa-solid fa-shirt"></i><span>Merchandising</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Merchandising" data-page="Order Entry" href="../pages/order-entry.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Order Entry</a>
+<a class="sub-link" data-module="Merchandising" data-page="Quotation Entry" href="../pages/quotation-entry.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Quotation Entry</a>
+<a class="sub-link" data-module="Merchandising" data-page="Quotation Register" href="../pages/quotation-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Quotation Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Quotation Fabric &amp; Acc." href="../pages/quotation-fabric-acc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Quotation Fabric &amp; Acc.</a>
+<a class="sub-link" data-module="Merchandising" data-page="Order Projection" href="../pages/order-projection.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Order Projection</a>
+<a class="sub-link" data-module="Merchandising" data-page="Order Register (Job No)" href="../pages/order-register-job-no.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Order Register (Job No)</a>
+<a class="sub-link" data-module="Merchandising" data-page="Budget" href="../pages/budget.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget</a><a class="sub-link" data-module="Merchandising" data-page="Budget Amendment" href="../pages/budget-amendment.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget Amendment</a>
+<a class="sub-link" data-module="Merchandising" data-page="Budget Approval Register" href="../pages/budget-approval-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget Approval Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Budget Final Approval" href="../pages/budget-final-approval.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget Final Approval</a>
+<a class="sub-link" data-module="Merchandising" data-page="Budget Reconciliation" href="../pages/budget-reconciliation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget Reconciliation</a>
+<a class="sub-link" data-module="Merchandising" data-page="Financial Target" href="../pages/financial-target.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Financial Target</a>
+<a class="sub-link" data-module="Merchandising" data-page="TNA Register" href="../pages/tna-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>TNA Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="TnA Details Register" href="../pages/tna-details-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>TnA Details Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Plan Status Register" href="../pages/plan-status-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Plan Status Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Fabric Estimation" href="../pages/fabric-estimation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Estimation</a>
+<a class="sub-link" data-module="Merchandising" data-page="Accessories Estimation" href="../pages/accessories-estimation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-user-shield"></i></span>Accessories Estimation</a>
+<a class="sub-link" data-module="Merchandising" data-page="Fabric Est. Approve Register" href="../pages/fabric-est-approve-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Est. Approve Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Acc. Est. Approve Register" href="../pages/acc-est-approve-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>Acc. Est. Approve Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Fabric Booking" href="../pages/fabric-booking.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Booking</a>
+<a class="sub-link" data-module="Merchandising" data-page="Accessories Booking" href="../pages/accessories-booking.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-user-shield"></i></span>Accessories Booking</a>
+<a class="sub-link" data-module="Merchandising" data-page="Booking Register" href="../pages/booking-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Booking Register</a>
+<a class="sub-link" data-module="Merchandising" data-page="Booking Schedule" href="../pages/booking-schedule.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Booking Schedule</a>
+<a class="sub-link" data-module="Merchandising" data-page="Country-wise Booking" href="../pages/country-wise-booking.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Country-wise Booking</a>
+<a class="sub-link" data-module="Merchandising" data-page="PI Desk" href="../pages/pi-desk.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>PI Desk</a><a class="sub-link" data-module="Merchandising" data-page="PI" href="../pages/pi.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>PI</a>
+<a class="sub-link" data-module="Merchandising" data-page="PI Approval" href="../pages/pi-approval.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>PI Approval</a><a class="sub-link" data-module="Merchandising" data-page="Service Bill" href="../pages/service-bill.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Service Bill</a>
+<a class="sub-link" data-module="Merchandising" data-page="Internal PI" href="../pages/internal-pi.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Internal PI</a>
+<a class="sub-link" data-module="Merchandising" data-page="Local Document / Bill" href="../pages/local-document-bill.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Local Document / Bill</a>
+<a class="sub-link" data-module="Merchandising" data-page="Purchase History" href="../pages/purchase-history.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Purchase History</a>
+<a class="sub-link" data-module="Merchandising" data-page="Approval Steps" href="../pages/approval-steps.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>Approval Steps</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Sample &amp; Setup">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Sample &amp; Setup" type="button">
+<i class="fa-solid fa-flask"></i><span>Sample &amp; Setup</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Sample Requisition" href="../pages/sample-requisition.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-swatchbook"></i></span>Sample Requisition</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Sample Receive" href="../pages/sample-receive.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Sample Receive</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Sample Production" href="../pages/sample-production.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Sample Production</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Sample QC" href="../pages/sample-qc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Sample QC</a><a class="sub-link" data-module="Sample &amp; Setup" data-page="Sample Status" href="../pages/sample-status.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Sample Status</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Buyer Approval Result" href="../pages/buyer-approval-result.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Buyer Approval Result</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Mini Marker" href="../pages/mini-marker.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Mini Marker</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Sample History" href="../pages/sample-history.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Sample History</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Daily Sample Report" href="../pages/daily-sample-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Daily Sample Report</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Monthly Sample Report" href="../pages/monthly-sample-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Monthly Sample Report</a>
+<a class="sub-link" data-module="Sample &amp; Setup" data-page="Merchandising Setup" href="../pages/merchandising-setup.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Merchandising Setup</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Material Procurement">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Material Procurement" type="button">
+<i class="fa-solid fa-boxes-stacked"></i><span>Material Procurement</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Material Procurement" data-page="Procurement Board" href="../pages/procurement-board.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Procurement Board</a><a class="sub-link" data-module="Material Procurement" data-page="Booking to Receive" href="../pages/booking-to-receive.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Booking to Receive</a><a class="sub-link" data-module="Material Procurement" data-page="Material Requirement" href="../pages/material-requirement.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Material Requirement</a>
+<a class="sub-link" data-module="Material Procurement" data-page="Supplier-wise Pending" href="../pages/supplier-wise-pending.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Supplier-wise Pending</a>
+<a class="sub-link" data-module="Material Procurement" data-page="Purchase Requisition" href="../pages/purchase-requisition.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Purchase Requisition</a>
+<a class="sub-link" data-module="Material Procurement" data-page="Work Order" href="../pages/work-order.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Work Order</a>
+<a class="sub-link" data-module="Material Procurement" data-page="Purchase Bill" href="../pages/purchase-bill.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Purchase Bill</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Audit">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Audit" type="button">
+<i class="fa-solid fa-clipboard-check"></i><span>Audit</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Audit" data-page="Budget Audit Register" href="../pages/budget-audit-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget Audit Register</a>
+<a class="sub-link" data-module="Audit" data-page="Quotation Audit" href="../pages/quotation-audit.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Quotation Audit</a><a class="sub-link" data-module="Audit" data-page="PI / Bill Register" href="../pages/pi-bill-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>PI / Bill Register</a>
+<a class="sub-link" data-module="Audit" data-page="PI vs Budget" href="../pages/pi-vs-budget.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>PI vs Budget</a><a class="sub-link" data-module="Audit" data-page="BBLC, Receive &amp; Bill Match" href="../pages/bblc-receive-bill-match.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>BBLC, Receive &amp; Bill Match</a>
+<a class="sub-link" data-module="Audit" data-page="Work Order &amp; Bill Match" href="../pages/work-order-bill-match.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Work Order &amp; Bill Match</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Management &amp; MIS">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Management &amp; MIS" type="button">
+<i class="fa-solid fa-chart-line"></i><span>Management &amp; MIS</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Management Dashboard" href="../pages/management-dashboard.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Management Dashboard</a><a class="sub-link" data-module="Management &amp; MIS" data-page="Approval Limits" href="../pages/approval-limits.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>Approval Limits</a><a class="sub-link" data-module="Management &amp; MIS" data-page="Job / Style Balance" href="../pages/job-style-balance.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-swatchbook"></i></span>Job / Style Balance</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Order Reconciliation" href="../pages/order-reconciliation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Order Reconciliation</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Job No on Production" href="../pages/job-no-on-production.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Job No on Production</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="BTB Use by File" href="../pages/btb-use-by-file.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>BTB Use by File</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="BBLC Payable" href="../pages/bblc-payable.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>BBLC Payable</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Export vs Realisation" href="../pages/export-vs-realisation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-truck-fast"></i></span>Export vs Realisation</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Exception Report" href="../pages/exception-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Exception Report</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Budget vs Booking" href="../pages/budget-vs-booking.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Budget vs Booking</a>
+<a class="sub-link" data-module="Management &amp; MIS" data-page="Production MIS" href="../pages/production-mis.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Production MIS</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Accounts">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Accounts" type="button">
+<i class="fa-solid fa-calculator"></i><span>Accounts</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Accounts" data-page="Vouchers" href="../pages/vouchers.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Vouchers</a><a class="sub-link" data-module="Accounts" data-page="Auto Vouchers" href="../pages/auto-vouchers.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Auto Vouchers</a>
+<a class="sub-link" data-module="Accounts" data-page="Opening Balance (Excel)" href="../pages/opening-balance-excel.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Opening Balance (Excel)</a>
+<a class="sub-link" data-module="Accounts" data-page="Trial Balance &amp; Ledger" href="../pages/trial-balance-ledger.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Trial Balance &amp; Ledger</a>
+<a class="sub-link" data-module="Accounts" data-page="Profit &amp; Loss" href="../pages/profit-loss.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Profit &amp; Loss</a><a class="sub-link" data-module="Accounts" data-page="Cash Flow" href="../pages/cash-flow.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Cash Flow</a>
+<a class="sub-link" data-module="Accounts" data-page="Payment Advice" href="../pages/payment-advice.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Payment Advice</a><a class="sub-link" data-module="Accounts" data-page="Balance Sheet" href="../pages/balance-sheet.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-keyboard"></i></span>Balance Sheet</a>
+<a class="sub-link" data-module="Accounts" data-page="Chart of Accounts" href="../pages/chart-of-accounts.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Chart of Accounts</a><a class="sub-link" data-module="Accounts" data-page="Periods &amp; Lock" href="../pages/periods-lock.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Periods &amp; Lock</a></div>
+</section>
+<section class="nav-module" data-nav-module="Commercial">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Commercial" type="button">
+<i class="fa-solid fa-ship"></i><span>Commercial</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Commercial" data-page="Commercial Desk" href="../pages/commercial-desk.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Commercial Desk</a>
+<a class="sub-link" data-module="Commercial" data-page="LC File Status" href="../pages/lc-file-status.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>LC File Status</a><a class="sub-link" data-module="Commercial" data-page="Export LC / SC" href="../pages/export-lc-sc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-truck-fast"></i></span>Export LC / SC</a>
+<a class="sub-link" data-module="Commercial" data-page="BBLC (Back-to-Back LC)" href="../pages/bblc-back-to-back-lc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>BBLC (Back-to-Back LC)</a>
+<a class="sub-link" data-module="Commercial" data-page="Local Document / Bill" href="../pages/local-document-bill-2.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Local Document / Bill</a>
+<a class="sub-link" data-module="Commercial" data-page="Shipment Register (FOB / CM)" href="../pages/shipment-register-fob-cm.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Shipment Register (FOB / CM)</a>
+<a class="sub-link" data-module="Commercial" data-page="Maturity Calendar" href="../pages/maturity-calendar.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Maturity Calendar</a><a class="sub-link" data-module="Commercial" data-page="Export Invoice" href="../pages/export-invoice.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Export Invoice</a>
+<a class="sub-link" data-module="Commercial" data-page="Bank Submission" href="../pages/bank-submission.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Bank Submission</a>
+<a class="sub-link" data-module="Commercial" data-page="Realisation" href="../pages/realisation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Realisation</a><a class="sub-link" data-module="Commercial" data-page="Outstanding Realisation" href="../pages/outstanding-realisation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Outstanding Realisation</a>
+<a class="sub-link" data-module="Commercial" data-page="Export Files &amp; BTB Limit" href="../pages/export-files-btb-limit.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-truck-fast"></i></span>Export Files &amp; BTB Limit</a>
+<a class="sub-link" data-module="Commercial" data-page="Commercial Settings" href="../pages/commercial-settings.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Commercial Settings</a>
+<a class="sub-link" data-module="Commercial" data-page="Commercial Masters" href="../pages/commercial-masters.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Commercial Masters</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Store">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Store" type="button">
+<i class="fa-solid fa-warehouse"></i><span>Store</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Store" data-page="Store Desk" href="../pages/store-desk.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Store Desk</a><a class="sub-link" data-module="Store" data-page="Receive (MRR)" href="../pages/receive-mrr.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Receive (MRR)</a>
+<a class="sub-link" data-module="Store" data-page="Fabric Rolls &amp; Stickers" href="../pages/fabric-rolls-stickers.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Rolls &amp; Stickers</a>
+<a class="sub-link" data-module="Store" data-page="Roll Inventory &amp; QC" href="../pages/roll-inventory-qc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Roll Inventory &amp; QC</a><a class="sub-link" data-module="Store" data-page="Fabric Status" href="../pages/fabric-status-2.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Status</a>
+<a class="sub-link" data-module="Store" data-page="Bundles to Print &amp; Embroidery" href="../pages/bundles-to-print-embroidery.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Bundles to Print &amp; Embroidery</a>
+<a class="sub-link" data-module="Store" data-page="Cutting Closing (Store check)" href="../pages/cutting-closing-store-check.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting Closing (Store check)</a>
+<a class="sub-link" data-module="Store" data-page="Fabric Waiting for QC" href="../pages/fabric-waiting-for-qc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Waiting for QC</a><a class="sub-link" data-module="Store" data-page="Fabric QC" href="../pages/fabric-qc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric QC</a>
+<a class="sub-link" data-module="Store" data-page="Purchase Return" href="../pages/purchase-return.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Purchase Return</a>
+<a class="sub-link" data-module="Store" data-page="Delivery Challan" href="../pages/delivery-challan.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Delivery Challan</a><a class="sub-link" data-module="Store" data-page="Finished Goods Receive" href="../pages/finished-goods-receive.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Finished Goods Receive</a>
+<a class="sub-link" data-module="Store" data-page="Shipment by Store" href="../pages/shipment-by-store.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Shipment by Store</a><a class="sub-link" data-module="Store" data-page="Shipment Register" href="../pages/shipment-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Shipment Register</a>
+<a class="sub-link" data-module="Store" data-page="Opening Balance" href="../pages/opening-balance.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Opening Balance</a><a class="sub-link" data-module="Store" data-page="Requisition" href="../pages/requisition.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Requisition</a>
+<a class="sub-link" data-module="Store" data-page="Issue" href="../pages/issue.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Issue</a><a class="sub-link" data-module="Store" data-page="Stock Adjustment" href="../pages/stock-adjustment.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Stock Adjustment</a>
+<a class="sub-link" data-module="Store" data-page="Store Transfer" href="../pages/store-transfer.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Store Transfer</a><a class="sub-link" data-module="Store" data-page="Inter-Company Transfer" href="../pages/inter-company-transfer.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>Inter-Company Transfer</a>
+<a class="sub-link" data-module="Store" data-page="Return from Floor" href="../pages/return-from-floor.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Return from Floor</a><a class="sub-link" data-module="Store" data-page="Material Loan" href="../pages/material-loan.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Material Loan</a>
+<a class="sub-link" data-module="Store" data-page="Loan Return" href="../pages/loan-return.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Loan Return</a><a class="sub-link" data-module="Store" data-page="Loan Opening Balance" href="../pages/loan-opening-balance.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Loan Opening Balance</a>
+<a class="sub-link" data-module="Store" data-page="Item Conversion" href="../pages/item-conversion.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Item Conversion</a>
+<a class="sub-link" data-module="Store" data-page="Requisitions Still to Issue" href="../pages/requisitions-still-to-issue.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Requisitions Still to Issue</a>
+<a class="sub-link" data-module="Store" data-page="Negative Stock" href="../pages/negative-stock.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Negative Stock</a><a class="sub-link" data-module="Store" data-page="Received Without a Rate" href="../pages/received-without-a-rate.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Received Without a Rate</a>
+<a class="sub-link" data-module="Store" data-page="Rate Changed After Receive" href="../pages/rate-changed-after-receive.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Rate Changed After Receive</a>
+<a class="sub-link" data-module="Store" data-page="Rate Correction" href="../pages/rate-correction.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Rate Correction</a><a class="sub-link" data-module="Store" data-page="Store Location" href="../pages/store-location.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Store Location</a>
+<a class="sub-link" data-module="Store" data-page="Item Location" href="../pages/item-location.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Item Location</a>
+<a class="sub-link" data-module="Store" data-page="Movement" href="../pages/movement.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Movement</a><a class="sub-link" data-module="Store" data-page="Stock" href="../pages/stock.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Stock</a>
+<a class="sub-link" data-module="Store" data-page="Fabric Requisition" href="../pages/fabric-requisition.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric Requisition</a>
+<a class="sub-link" data-module="Store" data-page="Accessories Requisition" href="../pages/accessories-requisition.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-user-shield"></i></span>Accessories Requisition</a>
+<a class="sub-link" data-module="Store" data-page="Requisition Approval" href="../pages/requisition-approval.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>Requisition Approval</a>
+<a class="sub-link" data-module="Store" data-page="Requisition Register (QC)" href="../pages/requisition-register-qc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Requisition Register (QC)</a>
+<a class="sub-link" data-module="Store" data-page="Inventory Control" href="../pages/inventory-control.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Inventory Control</a>
+<a class="sub-link" data-module="Store" data-page="Item Master" href="../pages/item-master.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>Item Master</a><a class="sub-link" data-module="Store" data-page="Stores" href="../pages/stores.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Stores</a></div>
+</section>
+<section class="nav-module" data-nav-module="Quality">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Quality" type="button">
+<i class="fa-solid fa-award"></i><span>Quality</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Quality" data-page="Quality Desk" href="../pages/quality-desk.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Quality Desk</a>
+<a class="sub-link" data-module="Quality" data-page="Final Inspection Register" href="../pages/final-inspection-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Final Inspection Register</a>
+<a class="sub-link" data-module="Quality" data-page="Defect Analysis" href="../pages/defect-analysis.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Defect Analysis</a><a class="sub-link" data-module="Quality" data-page="Defect List" href="../pages/defect-list.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Defect List</a>
+<a class="sub-link" data-module="Quality" data-page="AQL Setup" href="../pages/aql-setup.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-swatchbook"></i></span>AQL Setup</a><a class="sub-link" data-module="Quality" data-page="Line QC Report" href="../pages/line-qc-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Line QC Report</a>
+<a class="sub-link" data-module="Quality" data-page="Fabric QC" href="../pages/fabric-qc-2.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Fabric QC</a><a class="sub-link" data-module="Quality" data-page="Sample QC" href="../pages/sample-qc-2.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Sample QC</a></div>
+</section>
+<section class="nav-module" data-nav-module="HR &amp; Payroll">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="HR &amp; Payroll" type="button">
+<i class="fa-solid fa-users"></i><span>HR &amp; Payroll</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="HR &amp; Payroll" data-page="HR Setup" href="../pages/hr-setup.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>HR Setup</a>
+<a class="sub-link" data-module="HR &amp; Payroll" data-page="Salary Rules" href="../pages/salary-rules.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>Salary Rules</a><a class="sub-link" data-module="HR &amp; Payroll" data-page="Manpower Budget" href="../pages/manpower-budget.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Manpower Budget</a>
+<a class="sub-link" data-module="HR &amp; Payroll" data-page="Manpower Status" href="../pages/manpower-status.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>Manpower Status</a><a class="sub-link" data-module="HR &amp; Payroll" data-page="Employees" href="../pages/employees.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>Employees</a></div>
+</section>
+<section class="nav-module" data-nav-module="Gate Pass">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Gate Pass" type="button">
+<i class="fa-solid fa-ticket"></i><span>Gate Pass</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Gate Pass" data-page="Gate Scan" href="../pages/gate-scan.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-id-card"></i></span>Gate Scan</a><a class="sub-link" data-module="Gate Pass" data-page="Gate Pass Receive" href="../pages/gate-pass-receive.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Gate Pass Receive</a>
+<a class="sub-link" data-module="Gate Pass" data-page="Goods Out (Return)" href="../pages/goods-out-return.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-boxes-stacked"></i></span>Goods Out (Return)</a>
+<a class="sub-link" data-module="Gate Pass" data-page="Gate Pass Register" href="../pages/gate-pass-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-id-card"></i></span>Gate Pass Register</a>
+<a class="sub-link" data-module="Gate Pass" data-page="Gate Pass Approval" href="../pages/gate-pass-approval.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-circle-check"></i></span>Gate Pass Approval</a>
+<a class="sub-link" data-module="Gate Pass" data-page="Returnable / Overdue" href="../pages/returnable-overdue.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-id-card"></i></span>Returnable / Overdue</a>
+<a class="sub-link" data-module="Gate Pass" data-page="Gate Pass Types" href="../pages/gate-pass-types.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-id-card"></i></span>Gate Pass Types</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Data Entry">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Data Entry" type="button">
+<i class="fa-solid fa-keyboard"></i><span>Data Entry</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Data Entry" data-page="Order Sheet" href="../pages/order-sheet.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Order Sheet</a><a class="sub-link" data-module="Data Entry" data-page="Cutting" href="../pages/cutting.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting</a>
+<a class="sub-link" data-module="Data Entry" data-page="Sewing Input" href="../pages/sewing-input.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Sewing Input</a><a class="sub-link" data-module="Data Entry" data-page="Input" href="../pages/input.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Input</a>
+<a class="sub-link" data-module="Data Entry" data-page="Sewing Output" href="../pages/sewing-output.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Sewing Output</a><a class="sub-link" data-module="Data Entry" data-page="Sewing" href="../pages/sewing.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Sewing</a>
+<a class="sub-link" data-module="Data Entry" data-page="Hourly Entry" href="../pages/hourly-entry.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Hourly Entry</a><a class="sub-link" data-module="Data Entry" data-page="Daily Manpower" href="../pages/daily-manpower.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>Daily Manpower</a>
+<a class="sub-link" data-module="Data Entry" data-page="Daily Target" href="../pages/daily-target.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Daily Target</a><a class="sub-link" data-module="Data Entry" data-page="Finishing by Size" href="../pages/finishing-by-size.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Finishing by Size</a>
+<a class="sub-link" data-module="Data Entry" data-page="Final Packing List" href="../pages/final-packing-list.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-truck-fast"></i></span>Final Packing List</a>
+<a class="sub-link" data-module="Data Entry" data-page="Packing List Register" href="../pages/packing-list-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Packing List Register</a>
+<a class="sub-link" data-module="Data Entry" data-page="Finishing" href="../pages/finishing.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Finishing</a><a class="sub-link" data-module="Data Entry" data-page="Outsourcing Work" href="../pages/outsourcing-work.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Outsourcing Work</a></div>
+</section>
+<section class="nav-module" data-nav-module="Registers">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Registers" type="button">
+<i class="fa-solid fa-book"></i><span>Registers</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Registers" data-page="Cutting Register" href="../pages/cutting-register-2.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting Register</a>
+<a class="sub-link" data-module="Registers" data-page="Input Register" href="../pages/input-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Input Register</a><a class="sub-link" data-module="Registers" data-page="Sewing Register" href="../pages/sewing-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Sewing Register</a>
+<a class="sub-link" data-module="Registers" data-page="Finishing Register" href="../pages/finishing-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Finishing Register</a>
+<a class="sub-link" data-module="Registers" data-page="WIP / Balance Register" href="../pages/wip-balance-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>WIP / Balance Register</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Reports">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Reports" type="button">
+<i class="fa-solid fa-file-chart-column"></i><span>Reports</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Reports" data-page="Efficiency Report" href="../pages/efficiency-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Efficiency Report</a>
+<a class="sub-link" data-module="Reports" data-page="Daily Target Report" href="../pages/daily-target-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Daily Target Report</a><a class="sub-link" data-module="Reports" data-page="Cutting Report" href="../pages/cutting-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Cutting Report</a>
+<a class="sub-link" data-module="Reports" data-page="Input Report" href="../pages/input-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Input Report</a><a class="sub-link" data-module="Reports" data-page="Sewing Report" href="../pages/sewing-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Sewing Report</a>
+<a class="sub-link" data-module="Reports" data-page="Finishing Report" href="../pages/finishing-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Finishing Report</a><a class="sub-link" data-module="Reports" data-page="Style Wise Report" href="../pages/style-wise-report.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Style Wise Report</a>
+<a class="sub-link" data-module="Reports" data-page="Style Wise Profit / Loss" href="../pages/style-wise-profit-loss.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Style Wise Profit / Loss</a>
+<a class="sub-link" data-module="Reports" data-page="Style Summary" href="../pages/style-summary.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-swatchbook"></i></span>Style Summary</a>
+<a class="sub-link" data-module="Reports" data-page="Monthly Summary" href="../pages/monthly-summary.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Monthly Summary</a><a class="sub-link" data-module="Reports" data-page="Buyer-wise Sewing" href="../pages/buyer-wise-sewing.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>Buyer-wise Sewing</a>
+<a class="sub-link" data-module="Reports" data-page="Yearly Summary" href="../pages/yearly-summary.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Yearly Summary</a><a class="sub-link" data-module="Reports" data-page="Hourly Production" href="../pages/hourly-production.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Hourly Production</a>
+<a class="sub-link" data-module="Reports" data-page="Quality Report (QC)" href="../pages/quality-report-qc.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Quality Report (QC)</a>
+<a class="sub-link" data-module="Reports" data-page="Tech Pack &amp; Measurement" href="../pages/tech-pack-measurement.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Tech Pack &amp; Measurement</a>
+<a class="sub-link" data-module="Reports" data-page="Shipment Alert" href="../pages/shipment-alert.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-truck-fast"></i></span>Shipment Alert</a><a class="sub-link" data-module="Reports" data-page="Mechanic Calls" href="../pages/mechanic-calls.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Mechanic Calls</a>
+<a class="sub-link" data-module="Reports" data-page="Capacity Study (IE)" href="../pages/capacity-study-ie.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Capacity Study (IE)</a>
+<a class="sub-link" data-module="Reports" data-page="Production Study (IE)" href="../pages/production-study-ie.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Production Study (IE)</a>
+<a class="sub-link" data-module="Reports" data-page="Operator Assessment (IE)" href="../pages/operator-assessment-ie.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Operator Assessment (IE)</a>
+<a class="sub-link" data-module="Reports" data-page="Profit / Loss" href="../pages/profit-loss-2.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-calculator"></i></span>Profit / Loss</a><a class="sub-link" data-module="Reports" data-page="Style &amp; Line P/L" href="../pages/style-line-p-l.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Style &amp; Line P/L</a>
+<a class="sub-link" data-module="Reports" data-page="Data Check &amp; Fix" href="../pages/data-check-fix.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-keyboard"></i></span>Data Check &amp; Fix</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Efficiency">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Efficiency" type="button">
+<i class="fa-solid fa-bullseye"></i><span>Efficiency</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Efficiency" data-page="Line-wise" href="../pages/line-wise.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Line-wise</a><a class="sub-link" data-module="Efficiency" data-page="Floor-wise" href="../pages/floor-wise.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Floor-wise</a>
+<a class="sub-link" data-module="Efficiency" data-page="Line Ranking" href="../pages/line-ranking.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Line Ranking</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="IE &amp; SAM">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="IE &amp; SAM" type="button">
+<i class="fa-solid fa-stopwatch"></i><span>IE &amp; SAM</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="IE &amp; SAM" data-page="IE Home" href="../pages/ie-home.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>IE Home</a><a class="sub-link" data-module="IE &amp; SAM" data-page="Operation Bulletin" href="../pages/operation-bulletin.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Operation Bulletin</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="SMV &amp; Bulletin Builder" href="../pages/smv-bulletin-builder.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>SMV &amp; Bulletin Builder</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="Machine Register" href="../pages/machine-register.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-table-list"></i></span>Machine Register</a><a class="sub-link" data-module="IE &amp; SAM" data-page="Thread Consumption" href="../pages/thread-consumption.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>Thread Consumption</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="Critical Operation" href="../pages/critical-operation.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Critical Operation</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="Layout Manpower" href="../pages/layout-manpower.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>Layout Manpower</a><a class="sub-link" data-module="IE &amp; SAM" data-page="Capacity Study" href="../pages/capacity-study.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Capacity Study</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="Production Study" href="../pages/production-study.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>Production Study</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="Operator Assessment" href="../pages/operator-assessment.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Operator Assessment</a>
+<a class="sub-link" data-module="IE &amp; SAM" data-page="Skill Matrix" href="../pages/skill-matrix.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Skill Matrix</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Master Data Setup">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Master Data Setup" type="button">
+<i class="fa-solid fa-sliders"></i><span>Master Data Setup</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Master Data Setup" data-page="Setup Guide" href="../pages/setup-guide.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-swatchbook"></i></span>Setup Guide</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="1 · Company / Factory" href="../pages/1-company-factory.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>1 · Company / Factory</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="2 · Floors" href="../pages/2-floors.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>2 · Floors</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="3 · PM / Supervisor" href="../pages/3-pm-supervisor.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>3 · PM / Supervisor</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="4 · Sewing Lines" href="../pages/4-sewing-lines.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>4 · Sewing Lines</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="5 · Buyers" href="../pages/5-buyers.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>5 · Buyers</a><a class="sub-link" data-module="Master Data Setup" data-page="6 · Items" href="../pages/6-items.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>6 · Items</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="7 · Merchandisers" href="../pages/7-merchandisers.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>7 · Merchandisers</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="8 · CPM &amp; Working Hour" href="../pages/8-cpm-working-hour.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>8 · CPM &amp; Working Hour</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="9 · Production Defaults" href="../pages/9-production-defaults.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>9 · Production Defaults</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="10 · Manpower (Employees)" href="../pages/10-manpower-employees.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-users"></i></span>10 · Manpower (Employees)</a>
+<a class="sub-link" data-module="Master Data Setup" data-page="11 · Line QR Codes" href="../pages/11-line-qr-codes.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-scissors"></i></span>11 · Line QR Codes</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Merchandising Masters">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Merchandising Masters" type="button">
+<i class="fa-solid fa-layer-group"></i><span>Merchandising Masters</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Merchandising Masters" data-page="M1 · Company" href="../pages/m1-company.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>M1 · Company</a><a class="sub-link" data-module="Merchandising Masters" data-page="M2 · Buyer List (Master)" href="../pages/m2-buyer-list-master.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>M2 · Buyer List (Master)</a><a class="sub-link" data-module="Merchandising Masters" data-page="M3 · Buyer Dept." href="../pages/m3-buyer-dept.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>M3 · Buyer Dept.</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M4 · Season" href="../pages/m4-season.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>M4 · Season</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M5 · Season Year" href="../pages/m5-season-year.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>M5 · Season Year</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M6 · A/C Holder" href="../pages/m6-a-c-holder.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>M6 · A/C Holder</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M7 · GMT Item" href="../pages/m7-gmt-item.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>M7 · GMT Item</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M8 · Pay Term" href="../pages/m8-pay-term.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>M8 · Pay Term</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M9 · Pack Type" href="../pages/m9-pack-type.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>M9 · Pack Type</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M10 · Unit (UOM)" href="../pages/m10-unit-uom.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>M10 · Unit (UOM)</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M11 · Currency" href="../pages/m11-currency.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>M11 · Currency</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M12 · Local Agent" href="../pages/m12-local-agent.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>M12 · Local Agent</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M13 · Order Type" href="../pages/m13-order-type.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>M13 · Order Type</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M14 · Order Process" href="../pages/m14-order-process.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-file-invoice"></i></span>M14 · Order Process</a>
+<a class="sub-link" data-module="Merchandising Masters" data-page="M15 · Wash Process" href="../pages/m15-wash-process.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-layer-group"></i></span>M15 · Wash Process</a>
+</div>
+</section>
+<section class="nav-module" data-nav-module="Admin Panel">
+<button aria-expanded="false" class="nav-link module-toggle" data-module="Admin Panel" type="button">
+<i class="fa-solid fa-user-shield"></i><span>Admin Panel</span><i class="fa-solid fa-chevron-down nav-chevron"></i>
+</button>
+<div class="submenu">
+<a class="sub-link" data-module="Admin Panel" data-page="Users" href="../pages/users.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-user-shield"></i></span>Users</a><a class="sub-link" data-module="Admin Panel" data-page="Roles &amp; Access" href="../pages/roles-access.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-user-shield"></i></span>Roles &amp; Access</a>
+<a class="sub-link" data-module="Admin Panel" data-page="Company, Backup &amp; Audit" href="../pages/company-backup-audit.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-clipboard-check"></i></span>Company, Backup &amp; Audit</a>
+<a class="sub-link" data-module="Admin Panel" data-page="Formula Check" href="../pages/formula-check.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>Formula Check</a><a class="sub-link" data-module="Admin Panel" data-page="Data Archive" href="../pages/data-archive.html"><span class="sub-icon"><i aria-hidden="true" class="fa-solid fa-user-shield"></i></span>Data Archive</a></div>
+</section>
+</nav>
+</div>
+<div class="sidebar-footer">
+<div class="user-avatar">SA</div>
+<div class="user-meta"><strong>System Administrator</strong><small>Administrator</small></div><button class="icon-btn sidebar-collapse d-none d-lg-inline-flex" id="sidebarCollapse" title="Collapse sidebar"><i class="fa-solid fa-angles-left"></i></button></div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<button class="page-menu-toggle" id="pageMenuToggle" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+
 <main class="module-page-wrap">
 <section class="module-page-card">
 <div class="module-page-top">
@@ -37,5 +390,6 @@
 <div class="module-page-note"><i class="fa-solid fa-circle-info"></i> Page created and linked. No dashboard data or other module data is connected to this page.</div>
 </section>
 </main>
+<script src="../js/page-sidebar.js" defer></script>
 </body>
 </html>

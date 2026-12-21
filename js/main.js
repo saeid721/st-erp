@@ -1,4 +1,4 @@
-/* ST ERP · UI behaviour and generic chart rendering only. Demo data is in index.html. */
+/* ST ERP · Dashboard logic, interactions, calculations and chart behavior. Static UI and icons are in index.html. */
 (() => {
     'use strict';
     const $ = (s, r = document) => r.querySelector(s),
@@ -298,6 +298,14 @@
                         title: { left: '50%', top: '29%' },
                         legend: { orient: 'horizontal', left: 'center', right: 'auto', top: 'auto', bottom: 0, itemGap: 8 },
                         series: [{ center: ['50%', '36%'], radius: ['40%', '60%'] }]
+                    }
+                },
+                {   // phone: smaller donut, list close under it
+                    query: { maxWidth: 420, maxHeight: 210 },
+                    option: {
+                        title: { left: '50%', top: 43 },
+                        legend: { itemGap: 6 },
+                        series: [{ center: ['50%', 64], radius: [40, 58] }]
                     }
                 },
                 {   // wide card: list on the right
@@ -737,222 +745,6 @@
         sync();
     }
 
-    /* ===== Sidebar icons: smart, meaningful icons by page name ===== */
-    function initNavIcons() {
-        const GROUP = {
-            'Planning': 'fa-calendar-check',
-            'Cutting': 'fa-scissors',
-            'Merchandising': 'fa-shirt',
-            'Sample & Setup': 'fa-flask',
-            'Material Procurement': 'fa-cart-shopping',
-            'Audit': 'fa-shield-halved',
-            'Management & MIS': 'fa-chart-pie',
-            'Accounts': 'fa-calculator',
-            'Commercial': 'fa-ship',
-            'Store': 'fa-warehouse',
-            'Quality': 'fa-award',
-            'HR & Payroll': 'fa-users',
-            'Gate Pass': 'fa-door-open',
-            'Data Entry': 'fa-keyboard',
-            'Registers': 'fa-book',
-            'Reports': 'fa-chart-column',
-            'Efficiency': 'fa-gauge-high',
-            'IE & SAM': 'fa-stopwatch',
-            'Master Data Setup': 'fa-database',
-            'Merchandising Masters': 'fa-layer-group',
-            'Admin Panel': 'fa-user-shield'
-        };
-
-        // first match wins, so keep specific rules above general ones
-        const RULES = [
-            /* gate pass */
-            [/gate scan/, 'fa-barcode'],
-            [/goods out/, 'fa-right-from-bracket'],
-            [/gate pass receive/, 'fa-right-to-bracket'],
-            [/gate pass type/, 'fa-tags'],
-            [/returnable|overdue/, 'fa-hourglass-half'],
-            [/gate pass register/, 'fa-id-card'],
-            /* approvals */
-            [/buyer approval/, 'fa-thumbs-up'],
-            [/approval limit/, 'fa-user-lock'],
-            [/approval step/, 'fa-list-check'],
-            [/approv/, 'fa-circle-check'],
-            /* checks, alerts, admin */
-            [/match|\bvs\b|reconcil/, 'fa-code-compare'],
-            [/shipment alert/, 'fa-bell'],
-            [/exception/, 'fa-triangle-exclamation'],
-            [/negative stock/, 'fa-circle-minus'],
-            [/mechanic/, 'fa-wrench'],
-            [/data check/, 'fa-screwdriver-wrench'],
-            [/formula/, 'fa-square-root-variable'],
-            [/archive/, 'fa-box-archive'],
-            [/backup/, 'fa-database'],
-            [/audit/, 'fa-magnifying-glass'],
-            [/roles/, 'fa-key'],
-            [/^users$/, 'fa-users'],
-            /* HR + IE */
-            [/layout manpower/, 'fa-sitemap'],
-            [/manpower|employee/, 'fa-people-group'],
-            [/salary/, 'fa-money-bill-wave'],
-            [/hr setup/, 'fa-user-gear'],
-            [/skill/, 'fa-table-cells'],
-            [/operator/, 'fa-user-check'],
-            [/merchandiser|supervisor|local agent/, 'fa-user-tie'],
-            [/ie home/, 'fa-house'],
-            [/operation bulletin/, 'fa-list-ol'],
-            [/smv|bulletin builder/, 'fa-pen-ruler'],
-            [/critical/, 'fa-bolt'],
-            [/thread/, 'fa-ruler-horizontal'],
-            [/machine/, 'fa-gears'],
-            [/capacity/, 'fa-gauge'],
-            [/production study/, 'fa-stopwatch'],
-            [/line ranking/, 'fa-ranking-star'],
-            [/line-wise|sewing lines/, 'fa-grip-lines'],
-            [/floors|floor-wise/, 'fa-layer-group'],
-            [/efficiency/, 'fa-gauge-high'],
-            [/dashboard|\bmis\b/, 'fa-chart-pie'],
-            [/inspection/, 'fa-clipboard-check'],
-            [/\btna\b/, 'fa-timeline'],
-            [/register/, 'fa-table-list'],
-            /* time */
-            [/hourly|cpm|working hour/, 'fa-clock'],
-            [/daily sample/, 'fa-calendar-day'],
-            [/season year|yearly/, 'fa-calendar'],
-            [/month|calendar|schedule/, 'fa-calendar-days'],
-            /* finance */
-            [/profit|loss|p\/l/, 'fa-chart-line'],
-            [/cash flow/, 'fa-money-bill-transfer'],
-            [/balance sheet/, 'fa-scale-balanced'],
-            [/trial balance|ledger/, 'fa-book'],
-            [/chart of accounts/, 'fa-folder-tree'],
-            [/period/, 'fa-lock'],
-            [/voucher/, 'fa-receipt'],
-            [/payment advice|pay term/, 'fa-money-check-dollar'],
-            [/opening balance/, 'fa-flag-checkered'],
-            [/budget amend/, 'fa-file-pen'],
-            [/budget/, 'fa-wallet'],
-            [/target/, 'fa-bullseye'],
-            [/payable/, 'fa-hand-holding-dollar'],
-            [/currency/, 'fa-coins'],
-            /* commercial + shipping */
-            [/bank/, 'fa-building-columns'],
-            [/lc file/, 'fa-file-circle-check'],
-            [/export lc/, 'fa-file-contract'],
-            [/export invoice/, 'fa-file-export'],
-            [/export file/, 'fa-folder-open'],
-            [/btb|bblc|back-to-back/, 'fa-link'],
-            [/outstanding/, 'fa-circle-exclamation'],
-            [/realisation/, 'fa-sack-dollar'],
-            [/^shipment register$|shipment by store/, 'fa-truck-fast'],
-            [/shipment/, 'fa-ship'],
-            /* procurement + store */
-            [/booking to receive/, 'fa-truck-ramp-box'],
-            [/procurement board/, 'fa-table-columns'],
-            [/material requirement/, 'fa-list-check'],
-            [/supplier/, 'fa-store'],
-            [/work order/, 'fa-clipboard-list'],
-            [/purchase requisition/, 'fa-cart-plus'],
-            [/purchase bill|service bill/, 'fa-file-invoice-dollar'],
-            [/purchase return|return from floor|loan return/, 'fa-rotate-left'],
-            [/loan/, 'fa-hand-holding-box'],
-            [/history/, 'fa-clock-rotate-left'],
-            [/delivery|challan/, 'fa-truck'],
-            [/local document/, 'fa-file-lines'],
-            [/desk/, 'fa-desktop'],
-            [/\bpi\b/, 'fa-file-signature'],
-            [/store transfer|inter-company/, 'fa-arrow-right-arrow-left'],
-            [/stock adjust/, 'fa-sliders'],
-            [/movement/, 'fa-right-left'],
-            [/item conversion/, 'fa-arrows-rotate'],
-            [/location/, 'fa-location-dot'],
-            [/^stores$/, 'fa-warehouse'],
-            [/^stock$|inventory control/, 'fa-boxes-stacked'],
-            [/still to issue|waiting/, 'fa-hourglass-half'],
-            [/^issue$/, 'fa-dolly'],
-            [/\brate\b/, 'fa-money-bill-transfer'],
-            [/sticker/, 'fa-tags'],
-            [/receiv|mrr/, 'fa-box-open'],
-            /* quality + reports */
-            [/defect list/, 'fa-list-ul'],
-            [/defect/, 'fa-bug'],
-            [/aql/, 'fa-vial'],
-            [/qc|quality/, 'fa-clipboard-check'],
-            [/tech pack|measurement/, 'fa-compass-drafting'],
-            [/report/, 'fa-chart-column'],
-            [/summary/, 'fa-chart-pie'],
-            [/buyer/, 'fa-handshake'],
-            [/job/, 'fa-briefcase'],
-            /* cutting */
-            [/closing/, 'fa-door-closed'],
-            [/print|embroidery/, 'fa-palette'],
-            [/bundle card/, 'fa-id-badge'],
-            [/bundle to line/, 'fa-route'],
-            [/bundle/, 'fa-layer-group'],
-            [/cut plan/, 'fa-diagram-project'],
-            [/marker/, 'fa-ruler-combined'],
-            [/remnant/, 'fa-recycle'],
-            [/cut/, 'fa-scissors'],
-            /* production data entry */
-            [/finishing by size/, 'fa-ruler-combined'],
-            [/finishing/, 'fa-check-double'],
-            [/packing/, 'fa-box'],
-            [/outsourcing/, 'fa-arrow-up-right-from-square'],
-            [/order sheet/, 'fa-file-lines'],
-            [/output/, 'fa-arrow-right-from-bracket'],
-            [/input/, 'fa-arrow-right-to-bracket'],
-            [/sewing|gmt/, 'fa-shirt'],
-            [/default/, 'fa-sliders'],
-            [/production/, 'fa-industry'],
-            /* merchandising */
-            [/order status/, 'fa-list-check'],
-            [/order entry/, 'fa-file-circle-plus'],
-            [/projection/, 'fa-arrow-trend-up'],
-            [/order/, 'fa-clipboard-list'],
-            [/quotation/, 'fa-file-invoice-dollar'],
-            [/estimation/, 'fa-calculator'],
-            [/country/, 'fa-earth-asia'],
-            [/booking/, 'fa-bookmark'],
-            [/requisition/, 'fa-clipboard-list'],
-            [/status/, 'fa-list-check'],
-            /* setup + masters */
-            [/guide/, 'fa-book-open'],
-            [/setting/, 'fa-gear'],
-            [/setup/, 'fa-sliders'],
-            [/item master/, 'fa-cubes'],
-            [/master/, 'fa-database'],
-            [/company/, 'fa-building'],
-            [/season/, 'fa-sun'],
-            [/a\/c holder/, 'fa-address-card'],
-            [/pack type/, 'fa-box'],
-            [/unit|uom/, 'fa-ruler'],
-            [/wash/, 'fa-droplet'],
-            [/item/, 'fa-cubes'],
-            [/fabric/, 'fa-swatchbook'],
-            [/accessor|acc\./, 'fa-tags'],
-            [/sample/, 'fa-flask']
-        ];
-
-        // group headings
-        $$('.nav-module').forEach(m => {
-            const icon = $('.module-toggle > i:first-child', m);
-            const name = GROUP[m.dataset.navModule];
-            if (icon && name) {
-                icon.className = 'fa-solid ' + name;
-                icon.setAttribute('aria-hidden', 'true');
-            }
-        });
-
-        // sub menu pages
-        $$('.sub-link').forEach(a => {
-            const icon = $('.sub-icon i', a);
-            if (!icon) return;
-            const key = (a.dataset.page || a.textContent).trim().toLowerCase();
-            const hit = RULES.find(r => r[0].test(key));
-            if (hit) icon.className = 'fa-solid ' + hit[1]; // no match: keep old icon
-        });
-    }
-
-        /* ===== Mobile bottom navigation ===== */
     function initBottomNav() {
         const nav = $('.bottom-nav');
         if (!nav) return;
@@ -1126,7 +918,6 @@
         });
     }
     document.addEventListener('DOMContentLoaded', () => {
-        initNavIcons();
         initDates();
         restoreFilters();
         initSparklines();

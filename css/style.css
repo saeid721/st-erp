@@ -4634,6 +4634,25 @@ body.cmdk-open { overflow: hidden; }
     .cmdk-foot { display: none; }
 }
 
+
+/* ===== Mobile only: compact Floor comparison + Buyer share ===== */
+@media screen and (max-width: 767.98px) {
+    .analytics-grid > :nth-child(4),
+    .analytics-grid > :nth-child(5) { padding: 9px 10px 6px; }
+
+    .analytics-grid > :nth-child(4) .panel-heading,
+    .analytics-grid > :nth-child(5) .panel-heading {
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        min-height: 0;
+        margin-bottom: 0;
+    }
+
+    #floorChart { height: 172px; }
+    #buyerChart { height: 200px; }
+}
+
 /* ===== Sign-in screen ===== */
 .login-page {
     min-width: 320px;

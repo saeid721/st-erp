@@ -35,7 +35,10 @@
     function onDateChange() {
         const from = $('#dateFrom')._flatpickr?.selectedDates[0];
         const to = $('#dateTo')._flatpickr?.selectedDates[0];
-        if (!from || !to) return;
+        if (!from || !to) {
+            $('#filterStatus').textContent = 'Select both From and To dates.';
+            return;
+        }
         if (from > to) {
             $('#filterStatus').textContent = '"From" date is after "To" date. Please correct it.';
             return;
@@ -59,6 +62,7 @@
                 },
                 onReady: (dates, str, fp) => {
                     fp.calendarContainer.classList.add('st-cal');
+                    fp.input.placeholder = 'mm/dd/yyyy';
                     const foot = document.createElement('div');
                     foot.className = 'st-cal-foot';
                     foot.innerHTML = '<button type="button" data-cal="0">Today</button>' +
@@ -67,10 +71,13 @@
                     foot.addEventListener('click', e => {
                         const key = e.target.dataset.cal;
                         if (!key) return;
-                        const date = new Date();
-                        if (key !== 'clear') date.setDate(date.getDate() - Number(key));
-                        // Clear = back to the default date
-                        fp.setDate(key === 'clear' ? fallback : date, true);
+                        if (key === 'clear') {
+                            fp.clear();              // empty field, shows mm/dd/yyyy
+                        } else {
+                            const date = new Date();
+                            date.setDate(date.getDate() - Number(key));
+                            fp.setDate(date, true);
+                        }
                         fp.close();
                     });
                     fp.calendarContainer.appendChild(foot);
@@ -79,7 +86,22 @@
             flatpickr('#dateFrom', options('10/01/2026'));
             flatpickr('#dateTo', options('12/20/2026'));
         }
-        ['factoryFilter', 'floorFilter', 'lineFilter', 'shiftFilter'].forEach(id => { const el = $('#' + id); if (el && window.TomSelect) new TomSelect(el, { create: false, allowEmptyOption: true, controlInput: null }) })
+        ['factoryFilter', 'floorFilter', 'lineFilter', 'shiftFilter'].forEach(id => {
+            const el = $('#' + id);
+            if (!el || !window.TomSelect) return;
+            // caption text click must not open the hidden native <select>
+            el.closest('label')?.addEventListener('click', e => e.preventDefault());
+            const select = new TomSelect(el, {
+                create: false,
+                allowEmptyOption: true,
+                controlInput: null,
+                maxOptions: null,            // show every line / floor
+                dropdownParent: 'body',      // never clipped by the hero card
+                dropdownClass: 'ts-dropdown st-drop'
+            });
+            // screen size / rotation changes: close so it does not float away
+            addEventListener('resize', () => { if (select.isOpen) select.close(); });
+        });
     }
 
     function initSparklines() {
@@ -634,6 +656,11 @@
     function applyFilters() {
         const from = $('#dateFrom')._flatpickr?.selectedDates[0];
         const to = $('#dateTo')._flatpickr?.selectedDates[0];
+        if (!from || !to) {
+            $('#filterStatus').textContent = 'Select both From and To dates, then press Apply.';
+            $(from ? '#dateTo' : '#dateFrom')._flatpickr?.open();
+            return;
+        }
         if (from && to && from > to) {
             $('#filterStatus').textContent = '"From" date is after "To" date. Please correct it and press Apply.';
             return;

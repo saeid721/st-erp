@@ -1449,7 +1449,7 @@ body[data-theme=slate] {
 }
 
 
-/* ===== ST ERP · Premium dashboard skin ===== */
+/* ===== ST G-ERP · Premium dashboard skin ===== */
 
 :root {
     /* Global design controls: adjust these tokens to tune the entire UI. */
@@ -2270,7 +2270,7 @@ body {
     size: A4;
     margin: 10mm 8mm 12mm;
     @bottom-left {
-        content: "ST ERP";
+        content: "ST G-ERP";
         font: 8px Inter, Arial, sans-serif;
         color: #555
     }

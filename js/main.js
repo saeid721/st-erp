@@ -1,4 +1,4 @@
-/* ST ERP · Dashboard logic, interactions, calculations and chart behavior. Static UI and icons are in index.html. */
+/* ST G-ERP · Dashboard logic, interactions, calculations and chart behavior. Static UI and icons are in index.html. */
 (() => {
     'use strict';
     const $ = (s, r = document) => r.querySelector(s),

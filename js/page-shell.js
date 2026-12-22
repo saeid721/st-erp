@@ -1,4 +1,4 @@
-/* ST ERP shared module-page shell interactions. All shell markup lives in each HTML page. */
+/* ST G-ERP shared module-page shell interactions. All shell markup lives in each HTML page. */
 (() => {
   'use strict';
   const $ = (selector) => document.querySelector(selector);

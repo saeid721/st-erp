@@ -8,6 +8,7 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
 <link href="../css/style.css" rel="stylesheet"/>
 <link href="../css/page-sidebar.css" rel="stylesheet"/>
+<link href="../css/module-workspace.css" rel="stylesheet"/>
 <style>
     .module-page-wrap{margin-left:var(--sidebar-w,245px);min-height:100vh;background:var(--body-bg,#f3f5f9);padding:clamp(18px,4vw,42px)}
     .module-page-card{max-width:1100px;margin:0 auto;background:var(--card-bg,#fff);border:1px solid var(--border-color,#e8edf4);border-radius:14px;padding:clamp(22px,4vw,38px);box-shadow:0 8px 28px rgba(20,35,60,.06)}
@@ -418,21 +419,53 @@
 </div>
 </header>
 <main class="module-page-wrap">
-<section class="module-page-card">
-<div class="module-page-top">
-<div class="module-page-brand"><img alt="ST G-ERP" src="../assets/images/logo.png"/></div>
-<div class="module-page-actions"><a class="secondary" href="../index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a><a class="primary" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to ERP</a></div>
+<div class="module-workspace" data-module-workspace data-title="Management Dashboard">
+  <section class="workspace-heading">
+    <div><div class="eyebrow">Planning · ST G-ERP</div><h2>Management Dashboard</h2><p>ST G-ERP · Management Dashboard · Manage, monitor and maintain management dashboard records.</p></div>
+    <div class="workspace-actions">
+      <button class="erp-btn" type="button" data-print><i class="fa-solid fa-print"></i> Print</button>
+      <button class="erp-btn" type="button" data-export><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+      <button class="erp-btn primary" type="button" data-add-record><i class="fa-solid fa-plus"></i> New Entry</button>
+    </div>
+  </section>
+  <section class="workspace-stats" aria-label="Module overview">
+    <article class="workspace-stat"><small>Total Records</small><strong data-visible-count>12 records</strong><em>Current workspace</em></article>
+    <article class="workspace-stat"><small>Completed</small><strong>08</strong><em>Verified entries</em></article>
+    <article class="workspace-stat"><small>Pending Review</small><strong>03</strong><em>Awaiting action</em></article>
+    <article class="workspace-stat"><small>Updated Today</small><strong>05</strong><em>Recent activity</em></article>
+  </section>
+  <section class="workspace-panel" data-entry-panel hidden>
+    <div class="panel-head"><div><h3>Create Management Dashboard Entry</h3><p>Complete the fields below and save the record.</p></div><span class="status-pill review">New record</span></div>
+    <form class="workspace-form" data-entry-form>
+      <div class="filter-field"><label>Reference / ID</label><input class="erp-control" placeholder="Enter reference / id" type=text></div><div class="filter-field"><label>Factory / Unit</label><input class="erp-control" placeholder="Enter factory / unit" type=text></div><div class="filter-field"><label>Date / Period</label><input class="erp-control" placeholder="Enter date / period" type=date></div><div class="filter-field"><label>Owner</label><input class="erp-control" placeholder="Enter owner" type=text></div>
+      <div class="form-footer form-span-all"><button class="erp-btn" type="button" data-cancel-form>Cancel</button><button class="erp-btn primary" type="submit"><i class="fa-solid fa-check"></i> Save Entry</button></div>
+    </form>
+  </section>
+  <section class="workspace-panel">
+    <div class="panel-head"><div><h3>Management Dashboard Records</h3><p>Search and filter the latest entries in this module.</p></div><span class="status-pill">Live workspace</span></div>
+    <div class="workspace-filters">
+      <div class="filter-field"><label>Search records</label><input class="erp-control" data-table-search type="search" placeholder="Search by reference, name or details…"></div>
+      <div class="filter-field"><label>Status</label><select class="erp-control" data-status-filter><option value="">All statuses</option><option value="completed">Completed</option><option value="pending">Pending</option><option value="review">In review</option></select></div>
+      <button class="erp-btn" type="button" data-reset><i class="fa-solid fa-rotate-left"></i> Reset</button>
+    </div>
+    <div class="workspace-table-wrap"><table class="workspace-table">
+      <thead><tr><th>Reference</th><th>Reference / ID</th><th>Factory / Unit</th><th>Date / Period</th><th>Last Updated</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr data-status="completed"><td>ERP-2026-001</td><td>Management Dashboard — Entry 01</td><td>Factory A</td><td>120</td><td>22 Dec 2026</td><td><span class="status-pill">Completed</span></td><td><button class="row-action" type="button" aria-label="More actions"><i class="fa-solid fa-ellipsis"></i></button></td></tr>
+        <tr data-status="pending"><td>ERP-2026-002</td><td>Management Dashboard — Entry 02</td><td>Factory B</td><td>85</td><td>22 Dec 2026</td><td><span class="status-pill pending">Pending</span></td><td><button class="row-action" type="button" aria-label="More actions"><i class="fa-solid fa-ellipsis"></i></button></td></tr>
+        <tr data-status="review"><td>ERP-2026-003</td><td>Management Dashboard — Entry 03</td><td>Factory A</td><td>64</td><td>21 Dec 2026</td><td><span class="status-pill review">In review</span></td><td><button class="row-action" type="button" aria-label="More actions"><i class="fa-solid fa-ellipsis"></i></button></td></tr>
+        <tr data-status="completed"><td>ERP-2026-004</td><td>Management Dashboard — Entry 04</td><td>Factory C</td><td>210</td><td>20 Dec 2026</td><td><span class="status-pill">Completed</span></td><td><button class="row-action" type="button" aria-label="More actions"><i class="fa-solid fa-ellipsis"></i></button></td></tr>
+        <tr data-status="pending"><td>ERP-2026-005</td><td>Management Dashboard — Entry 05</td><td>Factory B</td><td>42</td><td>19 Dec 2026</td><td><span class="status-pill pending">Pending</span></td><td><button class="row-action" type="button" aria-label="More actions"><i class="fa-solid fa-ellipsis"></i></button></td></tr>
+      </tbody>
+    </table></div>
+    <div class="form-footer"><span style="margin-right:auto;color:#8993a4;font-size:10px">Demo workspace data · Connect your API/database for live records</span><button class="erp-btn" type="button" disabled>Previous</button><button class="erp-btn primary" type="button" disabled>Page 1</button><button class="erp-btn" type="button" disabled>Next</button></div>
+  </section>
 </div>
-<div class="module-page-icon"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></div>
-<div class="eyebrow">ST G-ERP · Management &amp; MIS</div>
-<h1>Management Dashboard</h1>
-<p>This is the dedicated workspace page for <strong>Management Dashboard</strong>. Its module-specific UI, data and workflow can be implemented here independently.</p>
-<div class="module-page-note"><i class="fa-solid fa-circle-info"></i> Page created and linked. No dashboard data or other module data is connected to this page.</div>
-</section>
 </main>
 <footer class="app-footer"><span>© 2026 ST G-ERP · Garments ERP Suite</span><span>Developed by STIT BD</span></footer>
 </main>
 <script src="../js/page-sidebar.js" defer></script>
 <script src="../js/page-shell.js" defer></script>
+<script src="../js/module-workspace.js" defer></script>
 </body>
 </html>

@@ -782,6 +782,13 @@
             const on = isFull();
             const label = on ? 'Exit full screen' : 'Enter full screen';
             body.classList.toggle('is-fullscreen', on);
+
+            // full screen: hide sidebar; exit: bring back the saved state
+            let saved = false;
+            try { saved = localStorage.getItem('st-sidebar-hidden') === '1'; } catch (e) {}
+            body.classList.toggle('sidebar-hidden', on || saved);
+            $('#menuToggle')?.setAttribute('aria-expanded', String(!(on || saved)));
+
             icon.className = on ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
             btn.title = label;
             btn.setAttribute('aria-label', label);

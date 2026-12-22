@@ -35,13 +35,24 @@
     if (localStorage.getItem('st-sidebar-hidden') === '1') body.classList.add('sidebar-hidden');
   } catch (_) {}
 
-  $('#fullscreenBtn')?.addEventListener('click', async event => {
+  $('#fullscreenBtn')?.addEventListener('click', async () => {
     try {
       if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
       else await document.exitFullscreen();
     } catch (error) { console.warn('Fullscreen is unavailable:', error); }
-    const button = event.currentTarget;
+  });
+
+  // runs for both button and Esc key
+  document.addEventListener('fullscreenchange', () => {
+    const button = $('#fullscreenBtn');
     const active = !!document.fullscreenElement;
+
+    // full screen: hide sidebar; exit: bring back the saved state
+    let saved = false;
+    try { saved = localStorage.getItem('st-sidebar-hidden') === '1'; } catch (_) {}
+    body.classList.toggle('sidebar-hidden', active || saved);
+
+    if (!button) return;
     button.setAttribute('aria-pressed', String(active));
     button.title = active ? 'Exit full screen' : 'Enter full screen';
     button.setAttribute('aria-label', button.title);
